@@ -125,8 +125,12 @@ body.noNav #toast{bottom:20px}
 .rl li{margin:4px 0}
 .tags span.gold{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
 .tags span.draft{border:2px solid var(--ember);font-weight:700}
-.tabs button{font-size:10.5px;padding:0 2px;min-width:0}
-.tabs button svg{width:22px;height:22px}
+.tabs button{font-size:11px;padding:0 2px;min-width:0}
+.tabs button svg{width:24px;height:24px}
+.setrow{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:var(--tap);position:relative}
+.setrow b{display:block;font:700 17px var(--font-ui);color:var(--ink)}
+.setrow span{display:block;font:13px/1.4 var(--font-ui);color:var(--mute);margin-top:2px;padding-right:20px}
+.setrow::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--mute)}
 .hide{display:none!important}
 #qa{position:fixed;inset:0;background:rgba(20,40,63,.55);z-index:85;display:flex;align-items:flex-start;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto}
 #qaf{width:100%;max-width:480px;margin:0}
@@ -149,10 +153,9 @@ body.noNav #toast{bottom:20px}
 <p class="note" id="status"></p>
 <nav class="tabs" aria-label="Main">
   <button id="t1" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 4v13"/></svg>Log</button>
-  <button id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16"/><path d="M6 10a6 6 0 0 0 12 0"/><path d="M9 19l1-3M15 19l-1-3"/></svg>My Kitchen</button>
-  <button id="t3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z"/><path d="M7 6h10v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M7 11h10"/></svg>Rubs &amp; Sauces</button>
   <button id="t4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Full Recipes</button>
   <button id="t5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M15.5 14c3 0 5 1.8 5 4.5"/></svg>Community</button>
+  <button id="t6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Settings</button>
 </nav>
 
 <section id="v1">
@@ -273,7 +276,8 @@ body.noNav #toast{bottom:20px}
 </section>
 
 <section id="v2" class="hide">
-<h2 class="stitle">My Kitchen</h2>
+<button type="button" class="del" data-back>← Settings</button>
+<h2 class="stitle">My Kitchen Setup</h2>
 <form id="g">
   <label for="gname">Add gear</label>
   <input id="gname" placeholder="e.g. Weber Smokey Mountain 22&quot;" required>
@@ -315,21 +319,9 @@ body.noNav #toast{bottom:20px}
 </table>
 <p class="fine">Pull steaks and roasts 5–10°F before your target, since they keep rising while they rest. The USDA safe minimum for steaks, roasts and chops is 145°F with a 3-minute rest, so rare through medium is a personal-risk choice. Ground meat and poultry have no "rare."</p>
 </div>
-<div class="h3">Backup &amp; restore</div>
-<div class="entry">
-  <p class="fine" style="margin-top:0">Your journal is saved on this phone only. Download a backup now and then. After switching phones, tap Restore.</p>
-  <button class="go" type="button" id="bkBtn">Download backup</button>
-  <button class="add" type="button" id="rsBtn">Restore from a backup file</button>
-  <input id="rsFile" type="file" accept=".json,application/json" class="hide">
-  <p class="note" id="bkMsg"></p>
-</div>
-<div class="h3">About</div>
-<div class="entry about">
-  <img src="assets/logo-full.png" alt="EmberLog. Every fire tells a story. By Pebbles &amp; Ember.">
-  <p class="fine"><b>EmberLog</b>: BBQ &amp; Grilling Journal<br>by Pebbles &amp; Ember<br>Associated brand: Dr. Pebbles BBQ Sauce<br>Version 1.1</p>
-</div>
 </section>
 <section id="v3" class="hide">
+<button type="button" class="del" data-back>← Settings</button>
 <h2 class="stitle">My Rubs &amp; Sauces</h2>
 <button class="go" id="rnew" type="button">+ New rub or sauce</button>
 <form id="rf" class="hide">
@@ -428,6 +420,32 @@ body.noNav #toast{bottom:20px}
   <p class="note" id="cfmsg" style="text-align:left"></p>
 </form>
 </section>
+<section id="v6" class="hide">
+<h2 class="stitle">Settings</h2>
+<button type="button" class="setrow" id="sgKitchen"><b>My Kitchen Setup</b><span>Smokers, grills, burners and probes, plus your target temps and the doneness guide</span></button>
+<button type="button" class="setrow" id="sgRubs"><b>My Rubs &amp; Sauces</b><span>Your own rub, sauce and marinade recipes</span></button>
+<div class="h3">Backup &amp; restore</div>
+<div class="entry">
+  <p class="fine" style="margin-top:0">Your journal is saved on this device only, so a backup is your safety copy. Download one now and then. To move to another phone or computer, download a backup here, then open EmberLog there and tap Restore.</p>
+  <button class="go" type="button" id="bkBtn">Download backup</button>
+  <button class="add" type="button" id="rsBtn">Restore from a backup file</button>
+  <input id="rsFile" type="file" accept=".json,application/json" class="hide">
+  <p class="note" id="bkMsg"></p>
+</div>
+<div class="h3">Live cook preferences</div>
+<div class="entry">
+  <label class="opt"><input id="pfSound" type="checkbox"><span>Play a sound when a reminder goes off</span></label>
+  <label class="opt" id="pfWakeRow"><input id="pfWake" type="checkbox"><span>Keep the screen on during live cooks (uses more battery)</span></label>
+  <p class="fine hide" id="pfWakeNo">Keep-screen-on is not supported in this browser, so keep EmberLog open and the screen awake yourself.</p>
+  <button class="add" type="button" id="pfTest">Test the alert sound</button>
+  <p class="fine">Reminders only work while EmberLog is open on your screen.</p>
+</div>
+<div class="h3">About</div>
+<div class="entry about">
+  <img src="assets/logo-full.png" alt="EmberLog. Every fire tells a story. By Pebbles &amp; Ember.">
+  <p class="fine"><b>EmberLog</b>: BBQ &amp; Grilling Journal<br>by Pebbles &amp; Ember<br>Associated brand: Dr. Pebbles BBQ Sauce<br>Version 1.2</p>
+</div>
+</section>
 </main>
 <div id="qa" class="hide"><form id="qaf"><h2 id="qat" class="stitle" style="margin-top:0"></h2><label for="qn">Name</label><input id="qn" required><label for="qt">Type</label><select id="qt"></select><label for="qd" id="qdl"></label><textarea id="qd"></textarea><button class="go" type="submit">Save and use it</button><button class="del" type="button" id="qc">Cancel</button></form></div>
 <div id="alerts"></div>
@@ -478,7 +496,7 @@ body.noNav #toast{bottom:20px}
   var RESTNOTE = 'Temp keeps rising ~5°F while resting.';
   var STEAK = ['145°F + 3 min rest','Pull 5–10°F under your target, then rest','USDA minimum is 145°F with a 3-minute rest. '+RESTNOTE];
   var SLOW = function(s,p,t){ return [s,p,t||'Done by feel: a probe slides in with little resistance. Rest 30–60 min wrapped.']; };
-  var DG = 'Final temps: Rare 120–125 · Med-rare 130–135 · Medium 140–145 · Med-well 150–155 · Well 160+ (full guide in My Kitchen)';
+  var DG = 'Final temps: Rare 120–125 · Med-rare 130–135 · Medium 140–145 · Med-well 150–155 · Well 160+ (full guide in Settings, My Kitchen Setup)';
   var DONE = {'Tri-Tip':DG,'Ribeye / Steak':DG,'Leg of Lamb':DG,'Lamb Chops':DG};
   var TEMPS = {
     'Brisket':SLOW('145°F + 3 min rest','195–205°F'),
@@ -545,8 +563,8 @@ body.noNav #toast{bottom:20px}
   function uid(){ return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
   // ---- tabs ----
-  function tab(n){ for(var i=1;i<=5;i++){ $('v'+i).className=n==i?'':'hide'; $('t'+i).className=n==i?'on':''; } }
-  [1,2,3,4,5].forEach(function(i){ $('t'+i).onclick=function(){ tab(i); window.scrollTo({top:0}); }; });
+  function tab(n){ for(var i=1;i<=6;i++){ $('v'+i).className=n==i?'':'hide'; } var hi=(n==2||n==3)?6:n; [1,4,5,6].forEach(function(i){ $('t'+i).className=hi==i?'on':''; }); }
+  [1,4,5,6].forEach(function(i){ $('t'+i).onclick=function(){ tab(i); window.scrollTo({top:0}); }; });
 
   // ---- selects ----
   function fillMeats(sel, first){
@@ -1428,13 +1446,7 @@ body.noNav #toast{bottom:20px}
     // settings row
     var set=el('div','entry');
     set.appendChild(el('p','fine',NOTICE)); set.firstChild.style.marginTop='0';
-    var sl=el('label','opt'), sc=el('input'); sc.type='checkbox'; sc.checked=pref('sound',true); sc.onchange=function(){ setPref('sound',sc.checked); audio(); };
-    sl.appendChild(sc); sl.appendChild(document.createTextNode('Play a sound when a reminder goes off')); set.appendChild(sl);
-    if('wakeLock' in navigator){
-      var wlb=el('label','opt'), wc=el('input'); wc.type='checkbox'; wc.checked=pref('wake',false); wc.onchange=function(){ setPref('wake',wc.checked); syncWake(); };
-      wlb.appendChild(wc); wlb.appendChild(document.createTextNode('Keep the screen on during cooks (uses more battery)')); set.appendChild(wlb);
-    } else set.appendChild(el('p','fine','Keep-screen-on is not supported in this browser, so keep EmberLog open and the screen awake yourself.'));
-    var tb=btn('Test the alert sound','add',function(){ audio(); beep(); }); set.appendChild(tb);
+    set.appendChild(el('p','fine','Sound and keep-screen-on options are in Settings.'));
     // up next
     var all=[]; items.forEach(function(c){ (c.reminders||[]).forEach(function(r){ all.push({c:c,r:r}); }); });
     all.sort(function(a,b){ return a.r.dueTs-b.r.dueTs; });
@@ -1514,7 +1526,7 @@ body.noNav #toast{bottom:20px}
       note.textContent=a.note?('For your '+type.toLowerCase()+': '+a.note+(a.tempF?' Cook at '+a.tempF+'°F.':'')):(type===r.cookers[0]?'This is the recipe as written.':'');
     }
     if(opts.length){ p.appendChild(sel); sel.onchange=show; }
-    else p.appendChild(el('p','fine','Nothing in My Kitchen matches this recipe yet ('+r.cookers.join(', ')+'). You can cook it as written, or add equipment under My Kitchen first.'));
+    else p.appendChild(el('p','fine','Nothing in My Kitchen Setup matches this recipe yet ('+r.cookers.join(', ')+'). You can cook it as written, or add equipment under Settings, My Kitchen Setup first.'));
     p.appendChild(note); show();
     p.appendChild(btn('Start live cook','go',function(){ recCook[r.id]=false; cookRecipe(r,opts.length?sel.value:'',cur()); }));
     return p;
@@ -1664,6 +1676,15 @@ body.noNav #toast{bottom:20px}
   fillMeats($('prmeat'),'All meats'); fillMeats($('mrmeat'),'Choose a meat…'); fillMeats($('cfmeat'),'Choose a meat…');
   var pc=$('prcook'); opt(pc,'','Any equipment'); REC_COOKERS.forEach(function(t){ opt(pc,t); });
   var mc=$('mrcook'); ['Smoker','Grill','High butane burner','Griddle','Oven','Other'].forEach(function(t){ opt(mc,t); });
+
+  // ---- Settings screen ----
+  $('pfSound').checked=pref('sound',true); $('pfSound').onchange=function(){ setPref('sound',this.checked); audio(); };
+  if('wakeLock' in navigator){ $('pfWake').checked=pref('wake',false); $('pfWake').onchange=function(){ setPref('wake',this.checked); syncWake(); }; }
+  else { $('pfWakeRow').className='hide'; $('pfWakeNo').className='fine'; }
+  $('pfTest').onclick=function(){ audio(); beep(); };
+  $('sgKitchen').onclick=function(){ tab(2); window.scrollTo({top:0}); };
+  $('sgRubs').onclick=function(){ tab(3); window.scrollTo({top:0}); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'),function(b){ b.onclick=function(){ tab(6); window.scrollTo({top:0}); }; });
 
   // ---- quick add from dropdowns ("+ Add new…") ----
   var qaCtx = null;
