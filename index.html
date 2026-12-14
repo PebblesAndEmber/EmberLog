@@ -131,6 +131,15 @@ body.noNav #toast{bottom:20px}
 .setrow b{display:block;font:700 17px var(--font-ui);color:var(--ink)}
 .setrow span{display:block;font:13px/1.4 var(--font-ui);color:var(--mute);margin-top:2px;padding-right:20px}
 .setrow::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--mute)}
+.gsrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.gsrow:last-child{border-bottom:0}
+.gsck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font:700 15px var(--font-ui);color:var(--on);margin-top:2px}
+.gsck.on{background:var(--primary);border-color:var(--primary)}
+.gsrow .gt{flex:1 1 calc(100% - 40px);min-width:0;font:14px/1.4 var(--font-ui);color:var(--mute)}
+.gsrow .gt b{display:block;font-size:16px;color:var(--ink)}
+.gsrow .add{width:auto;margin:0 0 0 38px;padding:8px 12px;flex:none}
+.gsbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.gsbar i{display:block;height:100%;background:var(--ember)}
 .hide{display:none!important}
 #qa{position:fixed;inset:0;background:rgba(20,40,63,.55);z-index:85;display:flex;align-items:flex-start;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto}
 #qaf{width:100%;max-width:480px;margin:0}
@@ -163,7 +172,7 @@ body.noNav #toast{bottom:20px}
   <button type="button" class="del" id="backBtn">← Back to log</button>
   <div id="dnote" class="fine hide">Draft restored. Tap Save entry when you're done. <button type="button" class="del" id="dclear">Discard draft</button></div>
   <div id="lt" class="tcard hide"></div>
-  <label for="meat">Meat</label>
+  <label for="meat">Meat or dish</label>
   <select id="meat" required></select>
   <div id="tcard" class="tcard hide"></div>
   <label for="title">Name / cut (optional)</label>
@@ -221,7 +230,7 @@ body.noNav #toast{bottom:20px}
   <h2 class="stitle" style="margin-top:0">Start a live cook</h2>
   <div id="lnote" class="tcard"></div>
   <div id="lsrc" class="tcard hide"></div>
-  <label for="lmeat">Meat</label>
+  <label for="lmeat">Meat or dish</label>
   <select id="lmeat" required></select>
   <label for="ltitle">Name / cut (optional)</label>
   <input id="ltitle" placeholder="e.g. Packer brisket, Thanksgiving bird">
@@ -250,6 +259,7 @@ body.noNav #toast{bottom:20px}
   <button class="add hide" type="button" id="lplanBtn"></button>
 </form>
 <div id="lv">
+<div id="gsHome" class="hide"></div>
 <div id="livebox" class="hide"></div>
 <div class="btnrow"><button class="go" id="newBtn" type="button">+ New entry</button><button class="go alt" id="liveBtn" type="button">Start live cook</button></div>
 <div class="h3" id="lh">Last cook</div>
@@ -422,15 +432,17 @@ body.noNav #toast{bottom:20px}
 </section>
 <section id="v6" class="hide">
 <h2 class="stitle">Settings</h2>
+<div id="gs"></div>
 <button type="button" class="setrow" id="sgKitchen"><b>My Kitchen Setup</b><span>Smokers, grills, burners and probes, plus your target temps and the doneness guide</span></button>
 <button type="button" class="setrow" id="sgRubs"><b>My Rubs &amp; Sauces</b><span>Your own rub, sauce and marinade recipes</span></button>
 <div class="h3">Backup &amp; restore</div>
 <div class="entry">
-  <p class="fine" style="margin-top:0">Your journal is saved on this device only, so a backup is your safety copy. Download one now and then. To move to another phone or computer, download a backup here, then open EmberLog there and tap Restore.</p>
+  <p class="fine" style="margin-top:0">Your journal is saved only in this browser, on this device. If you clear Safari's history and website data, delete the Home Screen app, or lose or reset the phone, your cooks, kitchen, rubs and photos are erased and cannot be recovered. A backup is your safety copy, so download one regularly. To move to another phone or computer, download a backup here, then open EmberLog there and tap Restore.</p>
   <button class="go" type="button" id="bkBtn">Download backup</button>
   <button class="add" type="button" id="rsBtn">Restore from a backup file</button>
   <input id="rsFile" type="file" accept=".json,application/json" class="hide">
   <p class="note" id="bkMsg"></p>
+  <p class="fine" id="bkLast" style="text-align:center"></p>
 </div>
 <div class="h3">Live cook preferences</div>
 <div class="entry">
@@ -488,14 +500,16 @@ body.noNav #toast{bottom:20px}
     'Lamb':['Lamb Shoulder','Leg of Lamb','Lamb Chops'],
     'Sausage':['Sausage','Hot Dogs'],
     'Seafood':['Salmon','Shrimp'],
+    'Pizza':['Pizza'],
     'Other':['Other']
   };
-  var GEAR_TYPES = ['Smoker','Grill','High butane burner','Griddle','Oven','Probe / thermometer','Other'];
+  var GEAR_TYPES = ['Smoker','Grill','Pizza oven','High butane burner','Griddle','Oven','Probe / thermometer','Other'];
   var KINDS = [
     {label:'Smokers',cat:'Smoker',items:['Pellet smoker / grill','Offset (stick burner) smoker','Drum or barrel smoker','Vertical charcoal smoker (bullet or cabinet)','Kamado / ceramic cooker','Electric smoker','Propane / gas smoker','Other smoker']},
     {label:'Grills',cat:'Grill',items:['Charcoal grill','Gas grill','Portable / tabletop grill','Other grill']},
     {label:'Griddles & sear plates',cat:'Griddle',items:['Flat-top griddle','Cast iron griddle / sear plate']},
     {label:'Burners & stoves',cat:'High butane burner',items:['High butane burner','Propane burner / outdoor stove','Portable butane stove']},
+    {label:'Pizza ovens',cat:'Pizza oven',items:['Wood-fired pizza oven','Gas-fired pizza oven','Portable / countertop pizza oven','Other pizza oven']},
     {label:'Ovens',cat:'Oven',items:['Kitchen oven','Countertop oven / air fryer']},
     {label:'Thermometers & probes',cat:'Probe / thermometer',items:['Wireless leave-in probe','Instant-read thermometer','Wired multi-probe monitor']},
     {label:'Other',cat:'Other',items:['Other equipment']}
@@ -572,10 +586,10 @@ body.noNav #toast{bottom:20px}
       }, function(){ $('status').textContent=LOCALMSG; s.col=null; });
     };
   }
-  var cooks = new Store('bbq-journal','', function(){ renderCooks(); fillFilters(); });
-  var gear = new Store('bbq-gear','/lists/gear', function(){ renderGear(); fillCookers(); fillFilters(); fillProbes(); });
+  var cooks = new Store('bbq-journal','', function(){ renderCooks(); fillFilters(); renderGS(); });
+  var gear = new Store('bbq-gear','/lists/gear', function(){ renderGear(); fillCookers(); fillFilters(); fillProbes(); renderGS(); });
   var targets = new Store('bbq-targets','/lists/targets', function(){ renderTargets(); showTemps(); });
-  var rubs = new Store('bbq-rubs','/lists/rubs', function(){ renderRubs(); fillRubPicker(); renderCooks(); });
+  var rubs = new Store('bbq-rubs','/lists/rubs', function(){ renderRubs(); fillRubPicker(); renderCooks(); renderGS(); });
   var live = new Store('emberlog-live','/lists/live', function(){ renderLive(); });
   function uid(){ return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
@@ -1060,8 +1074,8 @@ body.noNav #toast{bottom:20px}
   // =====================================================================
   var finishing = null;           // id of the live cook being saved into the log
   var NOTICE = 'Reminders only work while EmberLog is open on your screen. For alerts on a locked phone, look for the EmberLog iPhone app.';
-  var DEFMIN = {'Brisket':720,'Beef Short Ribs':420,'Beef Chuck Roast':480,'Tri-Tip':90,'Ribeye / Steak':20,'Burgers':15,'Pork Butt / Shoulder':600,'Baby Back Ribs':300,'Spare Ribs':360,'St. Louis Ribs':360,'Pork Belly':360,'Pork Loin':120,'Whole Hog':900,'Whole Turkey':240,'Turkey Breast':150,'Whole Chicken':150,'Chicken Wings':75,'Chicken Thighs':90,'Lamb Shoulder':480,'Leg of Lamb':150,'Lamb Chops':20,'Sausage':60,'Hot Dogs':15,'Salmon':60,'Shrimp':15,'Other':120};
-  var DEFREST = {'Brisket':60,'Beef Short Ribs':30,'Beef Chuck Roast':30,'Tri-Tip':10,'Ribeye / Steak':8,'Burgers':3,'Pork Butt / Shoulder':45,'Baby Back Ribs':10,'Spare Ribs':10,'St. Louis Ribs':10,'Pork Belly':20,'Pork Loin':15,'Whole Hog':45,'Whole Turkey':30,'Turkey Breast':20,'Whole Chicken':15,'Chicken Wings':5,'Chicken Thighs':5,'Lamb Shoulder':30,'Leg of Lamb':20,'Lamb Chops':5,'Sausage':5,'Hot Dogs':0,'Salmon':5,'Shrimp':0,'Other':10};
+  var DEFMIN = {'Brisket':720,'Beef Short Ribs':420,'Beef Chuck Roast':480,'Tri-Tip':90,'Ribeye / Steak':20,'Burgers':15,'Pork Butt / Shoulder':600,'Baby Back Ribs':300,'Spare Ribs':360,'St. Louis Ribs':360,'Pork Belly':360,'Pork Loin':120,'Whole Hog':900,'Whole Turkey':240,'Turkey Breast':150,'Whole Chicken':150,'Chicken Wings':75,'Chicken Thighs':90,'Lamb Shoulder':480,'Leg of Lamb':150,'Lamb Chops':20,'Sausage':60,'Hot Dogs':15,'Salmon':60,'Shrimp':15,'Pizza':45,'Other':120};
+  var DEFREST = {'Brisket':60,'Beef Short Ribs':30,'Beef Chuck Roast':30,'Tri-Tip':10,'Ribeye / Steak':8,'Burgers':3,'Pork Butt / Shoulder':45,'Baby Back Ribs':10,'Spare Ribs':10,'St. Louis Ribs':10,'Pork Belly':20,'Pork Loin':15,'Whole Hog':45,'Whole Turkey':30,'Turkey Breast':20,'Whole Chicken':15,'Chicken Wings':5,'Chicken Thighs':5,'Lamb Shoulder':30,'Leg of Lamb':20,'Lamb Chops':5,'Sausage':5,'Hot Dogs':0,'Salmon':5,'Shrimp':0,'Pizza':1,'Other':10};
   var QUICK = ['Basted','Flipped','Rotated','Spritzed','Wrapped','Sauced','Added fuel'];
   var REMS = ['Check temp','Wrap','Baste','Flip','Add fuel','Spritz','Pull / probe test'];
   var REMACT = {'Check temp':'Temp check','Wrap':'Wrapped','Baste':'Basted','Flip':'Flipped','Add fuel':'Added fuel','Spritz':'Spritzed'};
@@ -1487,7 +1501,7 @@ body.noNav #toast{bottom:20px}
   var myrec = new Store('emberlog-recipes','/lists/recipes', function(){ renderRecipes(); renderMine(); });
   var tried = new Store('emberlog-tried','/lists/tried', function(){ renderRecipes(); renderMine(); });
   var recOpen = {}, recCook = {}, recTried = {}, recView = 1, editingMr = null;
-  var REC_COOKERS = ['Smoker','Grill','Oven','Griddle','High butane burner'];
+  var REC_COOKERS = ['Smoker','Grill','Pizza oven','Oven','Griddle','High butane burner'];
 
   function officialList(){ return (window.EMBER_RECIPES||[]).filter(function(r){ return r.approved || PREVIEW; }); }
   function mineList(){
@@ -1692,7 +1706,65 @@ body.noNav #toast{bottom:20px}
 
   fillMeats($('prmeat'),'All meats'); fillMeats($('mrmeat'),'Choose a meat…'); fillMeats($('cfmeat'),'Choose a meat…');
   var pc=$('prcook'); opt(pc,'','Any equipment'); REC_COOKERS.forEach(function(t){ opt(pc,t); });
-  var mc=$('mrcook'); ['Smoker','Grill','High butane burner','Griddle','Oven','Other'].forEach(function(t){ opt(mc,t); });
+  var mc=$('mrcook'); ['Smoker','Grill','Pizza oven','High butane burner','Griddle','Oven','Other'].forEach(function(t){ opt(mc,t); });
+
+  // ---- last backup bookkeeping ----
+  function lastBackup(){ try{ return +localStorage.getItem('el-lastbackup')||0; }catch(e){ return 0; } }
+  function showLastBackup(){
+    var t=lastBackup(), n=$('bkLast'); if(!n) return;
+    n.textContent=t?('Last backup: '+new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})):'No backup yet. Download one now so your journal is safe.';
+  }
+  function markBackup(){ try{ localStorage.setItem('el-lastbackup',String(Date.now())); }catch(e){} showLastBackup(); renderGS(); }
+  // ---- Getting started checklist ----
+  function isProbe(g){ return g.type==='Probe / thermometer'||g.type==='Thermometer'; }
+  function gsSteps(){
+    var rubList=rubs.items.filter(function(r){ return (r.type||'Rub')==='Rub'; }), sauceList=rubs.items.filter(function(r){ return (r.type||'Rub')!=='Rub'; });
+    return [
+      {done:gear.items.some(function(g){ return !isProbe(g); }),t:'Add your smokers, grills, pizza ovens and burners',d:'So you can pick what you cooked on with one tap, and recipes can match your equipment.',go:'Open My Kitchen Setup',fn:function(){ tab(2); }},
+      {done:gear.items.some(isProbe),t:'Add your thermometer or probe',d:'Like a Chef iQ or an instant-read. It is saved on each cook.',go:'Add a probe',fn:function(){ tab(2); }},
+      {done:rubList.length>0,t:'Add the rubs you use',d:'Your go-to rubs and brands. Ingredients can wait, the name is enough to start.',go:'Add a rub',fn:function(){ tab(3); }},
+      {done:sauceList.length>0,t:'Add your sauces and marinades',d:'Including store-bought brands, like Dr. Pebbles BBQ Sauce.',go:'Add a sauce',fn:function(){ tab(3); }},
+      {done:cooks.items.length>0,t:'Log your first cook',d:'Or tap Start live cook for timers and reminders.',go:'Go to Log',fn:function(){ tab(1); }},
+      {done:lastBackup()>0,t:'Download a backup',d:'Your journal lives only on this device. A backup is your safety copy.',go:'Backup & restore',fn:function(){ var t=$('bkBtn'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); }}
+    ];
+  }
+  function renderGS(){
+    var box=$('gs'), home=$('gsHome'); if(!box) return;
+    var st=gsSteps(), n=st.filter(function(x){ return x.done; }).length, all=n===st.length;
+    box.innerHTML='';
+    var wrap=all?document.createElement('details'):el('div'); wrap.className='entry';
+    var head=all?document.createElement('summary'):el('div');
+    head.appendChild(el('b',null,all?'Getting started: all done':'Getting started')); head.firstChild.style.cssText='font:700 18px var(--font-ui);color:var(--ink)';
+    wrap.appendChild(head);
+    var warn=el('div','tcard','Important: your journal is saved only in this browser, on this device. If you clear Safari\'s history and website data, delete the Home Screen app, or lose or reset your phone, your cooks, kitchen, rubs and photos are erased and cannot be recovered. Safari can also clear website data for sites you have not opened in a while, so add EmberLog to your Home Screen. Download a backup regularly.');
+    warn.style.fontWeight='600'; wrap.appendChild(warn);
+    if(!all){
+      wrap.appendChild(el('p','fine','None of this is required. You can log a cook right away and add things as you go. Setting up first just makes logging faster. '+n+' of '+st.length+' done.'));
+      var bar=el('div','gsbar'), fill=document.createElement('i'); fill.style.width=Math.round(n/st.length*100)+'%'; bar.appendChild(fill); wrap.appendChild(bar);
+    }
+    st.forEach(function(x){
+      var row=el('div','gsrow'), ck=el('span','gsck'+(x.done?' on':''),x.done?'✓':''); ck.setAttribute('aria-label',x.done?'Done':'Not done yet');
+      var tx=el('div','gt'); tx.appendChild(el('b',null,x.t)); tx.appendChild(document.createTextNode(x.d));
+      row.appendChild(ck); row.appendChild(tx);
+      if(!x.done){ var b=el('button','add',x.go); b.type='button'; b.onclick=function(){ x.fn(); window.scrollTo({top:0}); }; row.appendChild(b); }
+      wrap.appendChild(row);
+    });
+    var mv=el('div','gsrow'); mv.appendChild(el('span','gsck','↻'));
+    var mt=el('div','gt'); mt.appendChild(el('b',null,'Switching devices?')); mt.appendChild(document.createTextNode('Download a backup on the old one, then restore it here. Your journal is saved on each device separately.'));
+    mv.appendChild(mt); var mb=el('button','add','Backup & restore'); mb.type='button'; mb.onclick=function(){ var t=$('bkBtn'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); }; mv.appendChild(mb); wrap.appendChild(mv);
+    box.appendChild(wrap);
+    // gentle prompt on the Log screen for brand-new users
+    var dismissed=pref('gs-dismiss',false), fresh=!gear.items.length&&!rubs.items.length&&!cooks.items.length&&!live.items.length;
+    home.innerHTML='';
+    if(fresh&&!dismissed){
+      home.className='entry';
+      home.appendChild(el('b',null,'New to EmberLog?')); home.firstChild.style.cssText='font:700 17px var(--font-ui)';
+      home.appendChild(el('p','fine','Add your equipment and your go-to rubs first and logging gets faster. It takes a couple of minutes, and you can always do it later in Settings. Your journal is saved only on this device, so remember to download a backup now and then.'));
+      var r=el('div','bar'), go=el('button','pri','Set up my kitchen'), no=el('button',null,'Not now'); go.type='button'; no.type='button';
+      go.onclick=function(){ tab(6); window.scrollTo({top:0}); }; no.onclick=function(){ setPref('gs-dismiss',true); renderGS(); };
+      r.appendChild(go); r.appendChild(no); home.appendChild(r);
+    } else home.className='hide';
+  }
 
   // ---- Settings screen ----
   $('pfSound').checked=pref('sound',true); $('pfSound').onchange=function(){ setPref('sound',this.checked); audio(); };
@@ -1751,7 +1823,7 @@ body.noNav #toast{bottom:20px}
   hookQA('cooker','gear-cooker'); hookQA('probe','gear-probe'); hookQA('rub','rub'); hookQA('sauce','sauce');
   hookQA('lcooker','gear-cooker',true); hookQA('lprobe','gear-probe',true); hookQA('lrub','rub',true);
 
-  renderCooks(); renderGear(); renderTargets(); fillCookers(); fillFilters(); renderRubs(); fillRubPicker(); fillProbes(); renderLive(); tick(); renderRecipes(); renderMine();
+  renderCooks(); renderGear(); renderTargets(); fillCookers(); fillFilters(); renderRubs(); fillRubPicker(); fillProbes(); renderLive(); tick(); renderRecipes(); renderMine(); renderGS(); showLastBackup();
   loadDraft();
   (async function(){
     try{
@@ -1779,9 +1851,9 @@ body.noNav #toast{bottom:20px}
       var name='emberlog-backup-'+new Date().toISOString().slice(0,10)+'.json';
       var file=new File([JSON.stringify(data)],name,{type:'application/json'});
       if (navigator.canShare && navigator.canShare({files:[file]})){
-        try{ await navigator.share({files:[file],title:'EmberLog backup'}); msg('Backup ready.'); return; }catch(e){ if(e&&e.name==='AbortError') return; }
+        try{ await navigator.share({files:[file],title:'EmberLog backup'}); msg('Backup ready.'); markBackup(); return; }catch(e){ if(e&&e.name==='AbortError') return; }
       }
-      var a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); msg('Backup downloaded.');
+      var a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); msg('Backup downloaded.'); markBackup();
     }catch(e){ msg('Could not make a backup.'); }
   };
   $('rsBtn').onclick=function(){ $('rsFile').click(); };
@@ -1795,7 +1867,7 @@ body.noNav #toast{bottom:20px}
       });
       var ph=d.photos||{};
       for (var id in ph){ var b=await (await fetch(ph[id])).blob(); await putPhoto(b,id); }
-      renderCooks(); renderGear(); renderTargets(); renderRubs(); renderLive(); renderRecipes(); renderMine(); fillCookers(); fillFilters(); fillRubPicker(); fillProbes(); drawPForm();
+      renderCooks(); renderGear(); renderTargets(); renderRubs(); renderLive(); renderRecipes(); renderMine(); renderGS(); fillCookers(); fillFilters(); fillRubPicker(); fillProbes(); drawPForm();
       msg('Restored '+n+' items.');
     }catch(e){ msg('Could not read that file.'); }
   };

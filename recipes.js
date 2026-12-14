@@ -183,5 +183,23 @@ window.EMBER_RECIPES = [
   adapt:{
     'Grill':{note:'Use indirect heat at about 225°F with a foil packet of wood chips on the coals, and keep the lid closed.',tempF:225,mul:1},
     'Oven':{note:'Bake at 275°F on a rack, about 25–35 minutes to 145°F. No smoke flavor. A pinch of smoked paprika in the brine helps.',tempF:275,mul:0.55}}
+},
+{
+  id:'pe-pizza', approved:false, title:'Wood-Fired Neapolitan-Style Pizza', meat:'Pizza',
+  summary:'A 24-hour dough, simple toppings and a screaming-hot oven. Done in about 90 seconds.',
+  cookers:['Pizza oven','Oven','Grill'], tempF:800, cookMin:45, restMin:1, serves:'4 pizzas (10–12 inch)', wood:'Seasoned hardwood such as oak or beech (dry and split small)',
+  drPebbles:false,
+  ingredients:['Dough: 500 g (about 4 cups) 00 flour or bread flour','325 g (1 1/3 cups) room-temperature water','14 g (2 1/2 tsp) fine sea salt','1 g (1/4 tsp) instant dry yeast','Sauce: 1 can (14 oz) whole peeled tomatoes, crushed by hand, with 1/2 tsp salt (no cooking)','Toppings: 8 oz fresh mozzarella, torn and patted dry','Fresh basil and extra-virgin olive oil','Semolina or flour for the pizza peel'],
+  prep:['Day before: stir the flour and water until no dry flour remains. Rest 20 minutes.','Add the salt and yeast and knead 8–10 minutes until smooth and elastic. Cover and rest 1 hour.','Divide into 4 balls (about 210 g each). Place them in lightly oiled, covered containers and refrigerate 24–48 hours.','Take the dough out 2 hours before baking and keep it covered at room temperature.','Crush the tomatoes and stir in the salt. Tear the mozzarella and pat it dry so the pizzas do not turn soggy.'],
+  steps:[
+    {t:'Light the oven and let it preheat. A wood-fired oven takes about 30 minutes, a gas oven 15–20 minutes. Burn small, dry splits, and keep the area around the oven clear.',off:0},
+    {t:'Check the stone floor with an infrared thermometer. For Neapolitan-style pizza, aim for 750–850°F.',off:20,rem:'Check the stone temperature. Target 750–850°F (an infrared thermometer is best)'},
+    {t:'Stretch one dough ball by hand on a floured surface into a 10–12 inch round. Do not use a rolling pin. Top with 2–3 tablespoons of sauce and a few pieces of mozzarella. Keep toppings light.',off:30,rem:'Oven is ready. Stretch, top and launch the first pizza'},
+    {t:'Slide the pizza onto the stone with a floured or semolina-dusted peel. Turn it every 20–30 seconds. It is done in about 60–90 seconds, when the crust is puffed, blistered and spotted with char.',off:null},
+    {t:'Rest 1 minute. Add basil and a drizzle of olive oil, slice and serve. Let the floor heat back up for a minute between pizzas.',off:null}],
+  notes:'Pizza is done by look, not by thermometer: puffed, blistered crust and bubbling cheese. Do not use parchment paper at wood-fired temperatures, it burns above about 450°F. These oven surfaces are extremely hot, so use a long peel and keep children and pets away. Never leave a fire unattended.',
+  adapt:{
+    'Oven':{note:'Put a pizza steel or stone on the top-middle rack and preheat your oven to its highest setting, 500–550°F, for a full hour. Bake each pizza 6–8 minutes, using the broiler for the last minute or so to add color. The crust will be chewier than from a pizza oven.',tempF:550,mul:1},
+    'Grill':{note:'Preheat a pizza stone or steel on a covered grill over high heat, aiming for 550–650°F, for about 30 minutes. Bake 5–7 minutes per pizza with the lid closed, rotating once.',tempF:600,mul:1}}
 }
 ];
