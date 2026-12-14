@@ -1507,7 +1507,7 @@ body.noNav #bkAsk{bottom:20px}
   // =====================================================================
   // BATCH 3: Full Recipes, Cook this, Tried it, My Recipes, Community (Phase 1)
   // =====================================================================
-  var SUBMIT_EMAIL = '';   // the address that receives community recipe submissions (set this, then republish)
+  var SUBMIT_EMAIL = 'EmberLog@PebblesandEmber.com';   // the address that receives community recipe submissions (set this, then republish)
   var PREVIEW = /[?&]preview=1/.test(location.search);
   var myrec = new Store('emberlog-recipes','/lists/recipes', function(){ renderRecipes(); renderMine(); });
   var tried = new Store('emberlog-tried','/lists/tried', function(){ renderRecipes(); renderMine(); });
@@ -1700,7 +1700,7 @@ body.noNav #bkAsk{bottom:20px}
     return ['EMBERLOG RECIPE SUBMISSION','','Recipe: '+v('cft'),'Meat: '+v('cfmeat'),'Credit as: '+v('cfname'),'Reply email: '+v('cfmail'),'','INGREDIENTS',v('cfing'),'','STEPS',v('cfsteps'),'','WHY I LOVE IT',v('cfwhy'),'',
       'I confirm this is my own recipe, or I have the right to share it, and I am okay with Pebbles & Ember reviewing it and publishing it with the name above if it is picked.'].join('\n');
   }
-  function cmsg(t){ $('cfmsg').textContent=t; }
+  function cmsg(t){ var m=$('cfmsg'); m.textContent=t; m.className='tcard'; m.style.fontWeight='600'; m.scrollIntoView({behavior:'smooth',block:'center'}); }
   $('cf').addEventListener('submit',function(ev){
     ev.preventDefault();
     if(!$('cfok').checked){ cmsg('Please tick the box so we know we can review your recipe.'); return; }
@@ -1711,7 +1711,7 @@ body.noNav #bkAsk{bottom:20px}
   $('cfcopy').onclick=function(){
     if(!$('cft').value.trim()){ cmsg('Add a recipe name first.'); return; }
     var text=submissionText();
-    function done(ok){ cmsg(ok?('Your recipe was copied. '+(SUBMIT_EMAIL?'Paste it into an email to '+SUBMIT_EMAIL+'.':'Submissions are not switched on yet, so hold on to it and send it when we open them.')):'Could not copy. Select the text in the form and copy it by hand.'); }
+    function done(ok){ cmsg(ok?('Your recipe was copied. '+(SUBMIT_EMAIL?'Paste it into an email to '+SUBMIT_EMAIL+'.':'Your recipe is copied to your clipboard, but community submissions are not open yet, so nothing was sent. Hold on to it and send it when we open them.')):'Could not copy. Select the text in the form and copy it by hand.'); }
     try{ navigator.clipboard.writeText(text).then(function(){ done(true); },function(){ done(false); }); }catch(e){ done(false); }
   };
 
@@ -1784,7 +1784,7 @@ body.noNav #bkAsk{bottom:20px}
 
 
   // ---- Version ----
-  var APP_VERSION='1.4', APP_BUILD='December 14, 2026';
+  var APP_VERSION='1.4.1', APP_BUILD='December 14, 2026';
   var CHANGELOG=[
     ['1.4','Backup reminder after you save a cook, a progress bar on Getting started, version info, and an Add to Home Screen guide.'],
     ['1.3','Full Recipes with Cook this, Tried it ratings, Community picks, Settings screen, equipment types, Getting started checklist, pizza oven and pizza recipe.'],
