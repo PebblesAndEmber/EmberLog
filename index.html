@@ -1736,7 +1736,7 @@ body.noNav #bkAsk{bottom:20px}
       {done:rubList.length>0,t:'Add the rubs you use',d:'Your go-to rubs and brands. Ingredients can wait, the name is enough to start.',go:'Add a rub',fn:function(){ tab(3); }},
       {done:sauceList.length>0,t:'Add your sauces and marinades',d:'Including store-bought brands, like Dr. Pebbles BBQ Sauce.',go:'Add a sauce',fn:function(){ tab(3); }},
       {done:cooks.items.length>0,t:'Log your first cook',d:'Or tap Start live cook for timers and reminders.',go:'Go to Log',fn:function(){ tab(1); }},
-      {done:lastBackup()>0,t:'Download a backup',d:'Your journal lives only on this device. A backup is your safety copy.',go:'Backup & restore',fn:function(){ var t=$('bkBtn'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); }}
+      {done:lastBackup()>0,t:'Download a backup',d:'Your journal lives only on this device. A backup is your safety copy.',go:'Back up now',fn:function(){ $('bkBtn').onclick(); }}
     ];
     if(isMobileDev()) steps.unshift({done:isStandalone(),t:'Add EmberLog to your Home Screen',d:'Opens like an app, full screen. Back up first, since the Home Screen app keeps its own copy of your journal.',go:'Show me how',fn:function(){ tab(6); setTimeout(function(){ var t=$('inst'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); },50); }});
     return steps;
@@ -1784,7 +1784,7 @@ body.noNav #bkAsk{bottom:20px}
 
 
   // ---- Version ----
-  var APP_VERSION='1.4.1', APP_BUILD='December 14, 2026';
+  var APP_VERSION='1.4.2', APP_BUILD='December 14, 2026';
   var CHANGELOG=[
     ['1.4','Backup reminder after you save a cook, a progress bar on Getting started, version info, and an Add to Home Screen guide.'],
     ['1.3','Full Recipes with Cook this, Tried it ratings, Community picks, Settings screen, equipment types, Getting started checklist, pizza oven and pizza recipe.'],
