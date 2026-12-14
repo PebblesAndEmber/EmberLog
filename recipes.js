@@ -1,0 +1,187 @@
+/* EmberLog official recipes by Pebbles & Ember.
+   Every recipe starts as approved:false (a DRAFT). Drafts are hidden from the public.
+   To review them in the app, open the site with ?preview=1 at the end of the address.
+   To publish one, change approved:false to approved:true.
+   Community Picks: add community:true and by:'Their Name' to a recipe.
+   off = minutes into the cook (used for "Cook this" reminders). rem = short reminder text. */
+window.EMBER_RECIPES = [
+{
+  id:'pe-brisket', approved:false, title:'Texas-Style Smoked Brisket', meat:'Brisket',
+  summary:'Salt, pepper and patience. A big, bark-covered whole packer brisket.',
+  cookers:['Smoker','Grill','Oven'], tempF:250, cookMin:720, restMin:90, serves:'12–16', wood:'Oak or post oak',
+  drPebbles:false,
+  ingredients:['1 whole packer brisket, 12–14 lb','1/4 cup coarse kosher salt','1/4 cup coarse black pepper (16-mesh if you can find it)','1 tbsp garlic powder (optional)','Spritz: 1 cup apple cider vinegar + 1 cup water in a spray bottle','Butcher paper for wrapping (pink or peach, not waxed)'],
+  prep:['Trim the hard fat from the flat and cut the fat cap down to about 1/4 inch.','Mix the salt, pepper and garlic powder. Coat the brisket on every side.','Rest it on a rack in the fridge, uncovered, for 2 hours up to overnight.','Heat your smoker to 250°F with oak.'],
+  steps:[
+    {t:'Put the brisket on the smoker, fat side toward the main heat source.',off:0},
+    {t:'After 2 hours, spritz when any spots look dry. Keep the lid closed as much as you can.',off:120,rem:'Spritz and check the bark'},
+    {t:'Around 4 hours, check the bark. When it is dark, set and does not rub off, you are close to the wrap.',off:240,rem:'Check the bark and internal temp'},
+    {t:'Wrap in butcher paper when the internal temp is 165–170°F and the bark is set.',off:360,rem:'Temp check. Wrap in butcher paper if the bark is set (about 165–170°F)'},
+    {t:'Keep cooking until the probe slides in with almost no resistance, usually 195–205°F.',off:540,rem:'Start probing for tenderness (195–205°F)'},
+    {t:'Rest, still wrapped, in a cooler or a warm oven for at least 1 hour, up to 2.',off:null},
+    {t:'Slice against the grain, about as thick as a pencil.',off:null}],
+  notes:'Time is a guide only. Every brisket stalls around 150–170°F, so go by feel and temperature, not the clock. The USDA minimum is 145°F, but brisket needs to reach 195–205°F to turn tender.',
+  adapt:{
+    'Grill':{note:'Bank charcoal on one side with wood chunks on the coals and put the brisket on the cool side with the lid vents mostly closed. Add a handful of coals each hour to hold 250°F.',tempF:250,mul:1.05},
+    'Oven':{note:'Use a 250°F oven with the brisket on a rack over a pan with a little water. You will not get smoke flavor, and the bark will be softer. Wrap the same way.',tempF:250,mul:1}}
+},
+{
+  id:'pe-pulled-pork', approved:false, title:'Smoked Pulled Pork Shoulder', meat:'Pork Butt / Shoulder',
+  summary:'Juicy, pull-apart pork with a dark, sweet bark.',
+  cookers:['Smoker','Grill','Oven'], tempF:250, cookMin:600, restMin:60, serves:'10–14', wood:'Hickory, apple or cherry',
+  drPebbles:true, sauceNote:'Toss the pulled pork with Dr. Pebbles BBQ Sauce, or serve it on the side.',
+  ingredients:['1 bone-in pork butt (Boston butt), 8–10 lb','Yellow mustard for a binder (about 2 tbsp)','Rub: 1/4 cup brown sugar, 2 tbsp paprika, 2 tbsp kosher salt, 1 tbsp black pepper, 1 tbsp garlic powder, 1 tbsp onion powder, 1 tsp cayenne (optional)','Spritz: apple juice and apple cider vinegar, half and half','Dr. Pebbles BBQ Sauce, for finishing'],
+  prep:['Pat the pork dry. Rub the mustard over it, then coat well with the rub.','Let it sit at room temperature while the smoker heats to 250°F.'],
+  steps:[
+    {t:'Put the pork on, fat cap up.',off:0},
+    {t:'After the bark sets, about 3 hours in, spritz every hour or so.',off:180,rem:'Spritz and check the bark'},
+    {t:'The stall hits at about 150–170°F. Stay patient, or wrap in foil or paper at about 165°F to push through it.',off:360,rem:'Temp check. In the stall? Wrap now if you want to speed up'},
+    {t:'Cook until the internal temp is 195–205°F and a probe slides in like butter.',off:540,rem:'Start probing for tenderness (195–205°F)'},
+    {t:'Rest for 1 hour, wrapped, in a cooler or warm oven.',off:null},
+    {t:'Pull the meat apart by hand, discarding the bone and any large fat. Mix with some of the juices and sauce.',off:null}],
+  notes:'Pork is safe at 145°F, but a shoulder needs 195–205°F to pull easily.',
+  adapt:{
+    'Grill':{note:'Set up two-zone indirect heat with charcoal on one side and wood chunks on the coals. Keep the pork on the cool side and add coals as needed to hold 250°F.',tempF:250,mul:1.05},
+    'Oven':{note:'Roast at 275°F on a rack in a pan, wrapping it in foil at about 165°F. Expect around 7–8 hours. No smoke flavor, but still very tender.',tempF:275,mul:0.8}}
+},
+{
+  id:'pe-stl-ribs', approved:false, title:'St. Louis-Style Smoked Ribs', meat:'St. Louis Ribs',
+  summary:'Tender ribs with a little bite, wrapped for juiciness and glazed at the end.',
+  cookers:['Smoker','Grill','Oven'], tempF:250, cookMin:330, restMin:10, serves:'3–4', wood:'Hickory, cherry or apple',
+  drPebbles:true, sauceNote:'Glaze the ribs with Dr. Pebbles BBQ Sauce in the last 20–30 minutes.',
+  ingredients:['1 rack St. Louis-cut pork spare ribs, 2.5–3.5 lb','Yellow mustard, about 1 tbsp','Rub: 2 tbsp brown sugar, 1 tbsp paprika, 1 tbsp kosher salt, 2 tsp black pepper, 1 tsp garlic powder, 1 tsp onion powder','For the wrap: 4 tbsp butter, 1/4 cup brown sugar, 1/4 cup honey','Dr. Pebbles BBQ Sauce'],
+  prep:['Pull the thin membrane off the back of the ribs, using a paper towel for grip.','Smear the mustard on both sides and season with the rub.','Heat the smoker to 250°F.'],
+  steps:[
+    {t:'Put the ribs on, meat side up. Smoke unwrapped for about 3 hours.',off:0},
+    {t:'When the bark is set and a dark mahogany color, lay each rack on foil with the butter, brown sugar and honey, then wrap tightly.',off:180,rem:'Wrap the ribs in foil with butter, brown sugar and honey'},
+    {t:'Return the wrapped ribs to the smoker for about 1.5 hours.',off:null},
+    {t:'Unwrap, brush with sauce and put back for 20–30 minutes until it sets and turns tacky.',off:270,rem:'Unwrap, sauce and finish'},
+    {t:'Check for doneness: the rack should bend and the surface crack when you pick it up with tongs, and a probe should slide in easily (about 195–203°F).',off:300,rem:'Check doneness: bend test and probe'},
+    {t:'Rest for 10 minutes, then slice between the bones.',off:null}],
+  notes:'Pork is safe at 145°F, but ribs need to go much higher to get tender. Trust the bend test and the probe more than the clock.',
+  adapt:{
+    'Grill':{note:'Cook over indirect heat at 250°F with wood chunks on the coals, with the ribs on the cool side. Wrap and sauce the same way.',tempF:250,mul:1},
+    'Oven':{note:'Bake at 275°F on a foil-lined sheet with a rack, wrapping at the same point. No smoke flavor. Add a small amount of smoked paprika to the rub.',tempF:275,mul:0.85}}
+},
+{
+  id:'pe-spatchcock-turkey', approved:false, title:'Spatchcock Smoked Turkey', meat:'Whole Turkey',
+  summary:'A flattened bird that cooks evenly and fast, with crisp skin and juicy breast.',
+  cookers:['Smoker','Grill','Oven'], tempF:275, cookMin:165, restMin:30, serves:'8–10', wood:'Apple, cherry or pecan',
+  drPebbles:false,
+  ingredients:['1 whole turkey, 12–14 lb, fully thawed','Dry brine: about 1 tbsp kosher salt per 4 lb of turkey (use Diamond Crystal; use half as much if using Morton)','2 tbsp olive oil or melted butter','Rub: 1 tbsp paprika, 2 tsp black pepper, 2 tsp garlic powder, 1 tsp onion powder, 1 tsp dried thyme'],
+  prep:['Cut out the backbone with sturdy kitchen shears. Flip the bird, then press hard on the breastbone until it lies flat.','Dry brine: rub salt all over and under the skin, then rest in the fridge, uncovered, for 24–48 hours.','Pat very dry. Coat with the oil and then the rub.','Heat the smoker to 275°F. Do not stuff the bird.'],
+  steps:[
+    {t:'Put the turkey on skin side up, with the thick breast pointing away from the hottest part of the cooker.',off:0},
+    {t:'Check the temperature of the breast and the thigh, away from the bone, after 2 hours.',off:120,rem:'Temp check: breast and thigh'},
+    {t:'Pull the turkey when the breast reaches 160°F. It will climb to 165°F while it rests. Thighs are best at 175°F or higher.',off:150,rem:'Temp check: pull the breast at 160°F, thighs 175°F+'},
+    {t:'Rest for 30 minutes before carving.',off:null}],
+  notes:'165°F is the safe minimum in every part of the bird. If the skin is not crisp enough, raise the cooker to 400°F for the last 10–15 minutes.',
+  adapt:{
+    'Grill':{note:'Use indirect heat with the bird on the cool side, about 275°F, with a few wood chunks on the coals. Rotate once halfway.',tempF:275,mul:1},
+    'Oven':{note:'Roast on a rack in a sheet pan at 400°F. A spatchcocked bird takes roughly 80–100 minutes. No smoke flavor, but crisp skin.',tempF:400,mul:0.55}}
+},
+{
+  id:'pe-whole-chicken', approved:false, title:'Smoked Whole Chicken', meat:'Whole Chicken',
+  summary:'A simple, juicy smoked bird with golden skin.',
+  cookers:['Smoker','Grill','Oven'], tempF:275, cookMin:135, restMin:15, serves:'4', wood:'Apple, cherry or pecan',
+  drPebbles:true, sauceNote:'Brush with Dr. Pebbles BBQ Sauce in the last 10 minutes if you like a glaze.',
+  ingredients:['1 whole chicken, 4–5 lb','1 tbsp kosher salt','2 tbsp oil or melted butter','Rub: 2 tsp paprika, 1 tsp garlic powder, 1 tsp onion powder, 1 tsp black pepper, 1/2 tsp dried thyme'],
+  prep:['Pat the chicken completely dry. For the crispiest skin, salt it and leave it uncovered in the fridge for several hours or overnight.','Rub with the oil, then the seasoning.','Heat the smoker to 275°F.'],
+  steps:[
+    {t:'Put the chicken on breast side up.',off:0},
+    {t:'Check the temperature of the breast and the thigh, away from the bone, after about 90 minutes.',off:90,rem:'Temp check: breast and thigh'},
+    {t:'Pull when the breast is 160°F (it rises to 165°F as it rests) and the thighs are 175°F or higher.',off:120,rem:'Pull when the breast hits 160°F and thighs hit 175°F+'},
+    {t:'Rest for 15 minutes, then carve.',off:null}],
+  notes:'165°F is the safe minimum. Dark meat tastes best at 175°F and higher.',
+  adapt:{
+    'Grill':{note:'Cook over indirect heat at about 275°F, with a few wood chunks on the coals. Keep the lid closed.',tempF:275,mul:1},
+    'Oven':{note:'Roast at 425°F on a rack, for about 60–75 minutes. No smoke flavor, but crisp skin.',tempF:425,mul:0.55}}
+},
+{
+  id:'pe-wings', approved:false, title:'Smoked and Crisped Chicken Wings', meat:'Chicken Wings',
+  summary:'Smoke first, then high heat for crisp skin.',
+  cookers:['Smoker','Grill','Oven'], tempF:250, cookMin:80, restMin:5, serves:'4', wood:'Cherry, apple or hickory',
+  drPebbles:true, sauceNote:'Toss the finished wings in Dr. Pebbles BBQ Sauce.',
+  ingredients:['3 lb chicken wings, split into drumettes and flats','1 tbsp baking powder (aluminum-free)','1 tbsp kosher salt','1 tsp black pepper, 1 tsp garlic powder, 1 tsp paprika','Dr. Pebbles BBQ Sauce, for tossing'],
+  prep:['Pat the wings very dry.','Toss them with the baking powder, salt and seasonings until evenly coated. Rest uncovered on a rack in the fridge for 1 hour or more.','Heat the smoker to 250°F.'],
+  steps:[
+    {t:'Put the wings on the smoker in a single layer with space between them.',off:0},
+    {t:'After 1 hour, raise the cooker to 400–425°F to crisp the skin.',off:60,rem:'Raise the cooker to 400–425°F to crisp the wings'},
+    {t:'Cook another 15–25 minutes until the skin is crisp and golden, and the internal temp is at least 165°F (175–195°F is better).',off:75,rem:'Temp check: wings should be 175°F or more'},
+    {t:'Toss in sauce and serve right away.',off:null}],
+  notes:'Wings are safe at 165°F, but go higher for a better texture. The baking powder dries the skin so it crisps.',
+  adapt:{
+    'Grill':{note:'Cook indirect at 250°F with wood chunks for about an hour, then move the wings over direct heat for a few minutes per side to crisp.',tempF:250,mul:1},
+    'Oven':{note:'Bake on a rack at 250°F for 30 minutes, then 425°F for 30–40 minutes until crisp. No smoke flavor.',tempF:425,mul:0.9}}
+},
+{
+  id:'pe-tri-tip', approved:false, title:'Reverse-Seared Tri-Tip', meat:'Tri-Tip',
+  summary:'Gentle smoke, then a hot sear. Medium-rare in about an hour.',
+  cookers:['Smoker','Grill','Oven'], tempF:225, cookMin:60, restMin:10, serves:'4–6', wood:'Oak (classic), or hickory',
+  drPebbles:false,
+  ingredients:['1 tri-tip, 2–2.5 lb','Rub: 1 tbsp kosher salt, 1 tbsp coarse black pepper, 2 tsp garlic powder, 1 tsp paprika','1 tbsp oil for the sear'],
+  prep:['Trim the thick fat cap to about 1/4 inch. Season on all sides and let sit for 45 minutes, or salt it ahead and refrigerate uncovered.','Heat the smoker to 225°F.'],
+  steps:[
+    {t:'Smoke the tri-tip until the internal temp is about 120–125°F.',off:0},
+    {t:'Check the temperature after about 45 minutes. Most reach 120–125°F in 45–60 minutes.',off:45,rem:'Temp check: pull at 120–125°F for medium-rare'},
+    {t:'Take it off the smoker. Heat a grill, a cast iron pan or a griddle as hot as you can. Sear for 1–2 minutes per side until crusty. Final temp for medium-rare is 130–135°F.',off:null},
+    {t:'Rest for 10 minutes. Slice thin against the grain. The grain changes direction in the middle of the cut, so cut the two halves separately.',off:null}],
+  notes:'The USDA safe minimum for beef steaks and roasts is 145°F with a 3-minute rest. Medium-rare (130–135°F) is a personal choice.',
+  adapt:{
+    'Grill':{note:'Bank the coals to one side. Cook on the cool side with the lid closed until 120–125°F, then sear over the hot side.',tempF:250,mul:1},
+    'Oven':{note:'Roast at 250°F on a rack until 120–125°F, then sear in a very hot cast iron pan.',tempF:250,mul:1}}
+},
+{
+  id:'pe-chuck-roast', approved:false, title:'Smoked Chuck Roast (Poor Man\'s Brisket)', meat:'Beef Chuck Roast',
+  summary:'Brisket-style flavor in half the time, for a weeknight price.',
+  cookers:['Smoker','Grill','Oven'], tempF:250, cookMin:360, restMin:45, serves:'6–8', wood:'Oak, hickory or pecan',
+  drPebbles:false,
+  ingredients:['1 chuck roast, 3–4 lb, at least 2 inches thick','Rub: 2 tbsp kosher salt, 2 tbsp coarse black pepper, 1 tbsp garlic powder, 1 tbsp paprika','1/2 cup beef broth, for the wrap','Butcher paper or foil'],
+  prep:['Season the roast on every side.','Heat the smoker to 250°F.'],
+  steps:[
+    {t:'Put the roast on the smoker.',off:0},
+    {t:'Cook until the bark is set and the internal temp reaches about 165°F, usually 3–4 hours.',off:180,rem:'Temp check. Wrap with the beef broth when the bark is set (about 165°F)'},
+    {t:'Wrap the roast with the broth in butcher paper or foil, and return it to the smoker.',off:null},
+    {t:'Cook until a probe slides in with little resistance, about 200–205°F.',off:300,rem:'Start probing for tenderness (200–205°F)'},
+    {t:'Rest, wrapped, for 30–60 minutes, then pull or slice.',off:null}],
+  notes:'Beef is safe at 145°F, but chuck needs to reach about 200°F to become tender.',
+  adapt:{
+    'Grill':{note:'Use indirect heat at 250°F with wood chunks on the coals. Wrap the same way.',tempF:250,mul:1.05},
+    'Oven':{note:'Roast at 275°F with the broth in a covered pan after the first 2–3 hours. No smoke flavor, but very tender.',tempF:275,mul:0.8}}
+},
+{
+  id:'pe-smash-burgers', approved:false, title:'Griddle Smash Burgers', meat:'Burgers',
+  summary:'Crispy-edged, juicy burgers cooked fast on a hot flat top.',
+  cookers:['Griddle','High butane burner','Grill'], tempF:450, cookMin:15, restMin:2, serves:'4', wood:'',
+  drPebbles:true, sauceNote:'Mix a spoonful of Dr. Pebbles BBQ Sauce with mayo for a burger sauce.',
+  ingredients:['1.25 lb ground beef, 80/20, divided into 4 loosely formed balls (about 5 oz each)','Kosher salt and black pepper','4 slices American cheese','4 potato buns, toasted with butter','Toppings: pickles, thinly sliced onion, shredded lettuce','Burger sauce: 3 tbsp mayo, 1 tbsp Dr. Pebbles BBQ Sauce, a splash of pickle brine'],
+  prep:['Keep the beef cold until the moment you cook.','Heat your flat top or cast iron pan until very hot, about 450°F. A light film of oil is enough.','Toast the buns and set out the toppings.'],
+  steps:[
+    {t:'Put a ball on the griddle and smash it hard and flat with a sturdy spatula or a press. Hold it for 10 seconds.',off:null},
+    {t:'Season the top with salt and pepper. Cook about 2 minutes until the edges are dark and crisp.',off:null},
+    {t:'Scrape under the patty to keep the crust, and flip. Add the cheese right away.',off:null},
+    {t:'Cook another 30–60 seconds. The internal temp must reach 160°F, which is the USDA safe minimum for ground beef.',off:null},
+    {t:'Stack on a toasted bun with the sauce and toppings. Serve right away.',off:null}],
+  notes:'Ground beef should reach 160°F. Thin smashed patties cook through in a couple of minutes, but check one with a thermometer to be sure.',
+  adapt:{
+    'High butane burner':{note:'Use a cast iron pan or flat steel plate on the burner. Heat the pan until very hot, then work in batches.',tempF:450,mul:1},
+    'Grill':{note:'Use a cast iron pan or flat-top insert set on the grates over high direct heat.',tempF:450,mul:1}}
+},
+{
+  id:'pe-smoked-salmon', approved:false, title:'Hot-Smoked Salmon', meat:'Salmon',
+  summary:'Sweet, salty and flaky, with a mild smoke flavor.',
+  cookers:['Smoker','Grill','Oven'], tempF:225, cookMin:60, restMin:5, serves:'4', wood:'Alder, apple or cherry',
+  drPebbles:false,
+  ingredients:['1.5–2 lb salmon fillet, skin on, pin bones removed','Brine: 4 cups cold water, 1/4 cup kosher salt, 1/4 cup brown sugar','Black pepper','Lemon wedges for serving'],
+  prep:['Stir the brine until the salt and sugar dissolve. Submerge the salmon and refrigerate for 1–2 hours (up to 4 hours for thick fillets).','Rinse, then pat dry.','Place on a rack and let it air-dry in the fridge, uncovered, for 1 hour, until the surface looks tacky.','Heat the smoker to 225°F.'],
+  steps:[
+    {t:'Put the salmon on the smoker skin side down, with a light grinding of pepper.',off:0},
+    {t:'Check the thickest part after 45 minutes. The USDA safe temperature for fish is 145°F.',off:45,rem:'Temp check: salmon should reach 145°F'},
+    {t:'Pull at 145°F. It should flake easily. Some prefer to pull a little earlier, at 140°F, for a softer texture.',off:null},
+    {t:'Rest for 5 minutes. Serve warm or chilled.',off:null}],
+  notes:'The white protein that seeps out is harmless. A shorter brine and a dry surface help prevent it.',
+  adapt:{
+    'Grill':{note:'Use indirect heat at about 225°F with a foil packet of wood chips on the coals, and keep the lid closed.',tempF:225,mul:1},
+    'Oven':{note:'Bake at 275°F on a rack, about 25–35 minutes to 145°F. No smoke flavor. A pinch of smoked paprika in the brine helps.',tempF:275,mul:0.55}}
+}
+];
