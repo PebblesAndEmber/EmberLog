@@ -77,7 +77,8 @@ details.entry{margin-top:0}
 .prev{color:var(--mute);font:14px/1.4 var(--font-ui);margin-top:4px}
 .chip{background:var(--bg);border:1px solid var(--primary);color:var(--primary);border-radius:99px;padding:3px 6px 3px 12px;font:14px var(--font-ui)}
 .chipx{background:none;border:0;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
-.dg th{text-align:left;font:700 12px var(--font-ui);color:var(--primary);text-transform:uppercase;letter-spacing:.6px;padding:10px 4px 4px}
+.dg th{text-align:left;font:700 14px var(--font-ui);color:var(--primary);text-transform:uppercase;letter-spacing:.6px;padding:16px 4px 6px}
+.dg td:first-child{padding-left:16px}
 .dg td{padding:6px 4px;border-bottom:1px solid var(--line)}
 .dg td:last-child{text-align:right;font-weight:600;white-space:nowrap}
 .fine{color:var(--mute);font:13px/1.45 var(--font-ui);margin:8px 0 0}
@@ -142,6 +143,19 @@ body.noNav #toast{bottom:20px}
 .gsbar i{display:block;height:100%;background:var(--ember);border-radius:99px;transition:width .4s}
 .gsbar.full i{background:var(--blue)}
 .gshead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 14px var(--font-ui);color:var(--ink);margin-top:8px}
+.seg.s3{grid-template-columns:1fr 1fr 1fr}.seg.s3 button{font-size:13px;padding:0 4px}
+.prow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow .pn{flex:1;font:15px var(--font-ui);min-width:0;overflow-wrap:anywhere}
+.prow .pn small{display:block;color:var(--mute);font-size:12px}
+.prow.out .pn,.prow.done .pn{color:var(--mute)}.prow.done .pn b{text-decoration:line-through;font-weight:400}
+.pt{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--primary);background:var(--card);color:var(--primary);font:600 13px var(--font-ui);cursor:pointer}
+.pt.on{background:var(--primary);color:var(--on)}
+.px{background:none;border:0;color:var(--mute);font:20px var(--font-ui);min-width:36px;min-height:36px;cursor:pointer}
+.prow input[type=checkbox]{width:24px;height:24px;flex:none}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.qchip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px var(--font-ui);cursor:pointer}
+img.brand{cursor:pointer}
+#sharedBox .entry{border:2px solid var(--ember)}
 #bkAsk{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:616px;margin:0 auto;background:#fff;border:2px solid var(--ember);border-radius:var(--radius-md);padding:12px;z-index:84;box-shadow:0 6px 20px rgba(20,40,63,.25);font:14px/1.45 var(--font-ui)}
 #bkAsk .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #bkAsk .lnk{background:none;border:0;color:var(--blue);text-decoration:underline;font:13px var(--font-ui);padding:8px 0;min-height:44px;cursor:pointer}
@@ -294,6 +308,8 @@ body.noNav #bkAsk{bottom:20px}
 <section id="v2" class="hide">
 <button type="button" class="del" data-back>← Settings</button>
 <h2 class="stitle">My Kitchen Setup</h2>
+<div class="seg s3" id="ksg"><button type="button" id="kt1" class="on">Kitchen gear</button><button type="button" id="kt2">Target temps</button><button type="button" id="kt3">On hand goods</button></div>
+<div id="kp1">
 <form id="g">
   <label for="gtype">Add equipment: type</label>
   <select id="gtype"></select>
@@ -301,11 +317,12 @@ body.noNav #bkAsk{bottom:20px}
   <input id="gname" placeholder="e.g. Weber Kettle 22&quot;" required>
   <label for="gnote">Details (optional)</label>
   <input id="gnote" placeholder="Fuel, size, notes">
-  <button class="go" type="submit">Add to My Kitchen</button>
+  <button class="go" type="submit" id="gsave">Add to My Kitchen</button>
+  <button class="del hide" id="gcancel" type="button">Cancel editing</button>
 </form>
 <div id="gear"></div>
-
-<div class="h3">My target temps</div>
+</div>
+<div id="kp2" class="hide">
 <form id="tg">
   <label for="tmeat">Meat</label>
   <select id="tmeat" required></select>
@@ -335,6 +352,29 @@ body.noNav #bkAsk{bottom:20px}
 </table>
 <p class="fine">Pull steaks and roasts 5–10°F before your target, since they keep rising while they rest. The USDA safe minimum for steaks, roasts and chops is 145°F with a 3-minute rest, so rare through medium is a personal-risk choice. Ground meat and poultry have no "rare."</p>
 </div>
+</div>
+<div id="kp3" class="hide">
+<div class="seg" id="pseg"><button type="button" id="ps1" class="on">On hand</button><button type="button" id="ps2">Shopping list <span id="shopCount"></span></button></div>
+<div id="pvHave">
+  <form id="pf">
+    <label for="pcat">Add something you have</label>
+    <select id="pcat"></select>
+    <label for="pname">Name</label>
+    <input id="pname" placeholder="e.g. Smoked paprika, foil, hickory chunks" required>
+    <button class="go" type="submit">Add to On hand</button>
+  </form>
+  <div class="h3">Quick add</div>
+  <div id="pquick" class="qchips"></div>
+  <div id="plist"></div>
+  <p class="fine">Tap Have it or Out to keep this current. When a recipe lists something you are out of, it can go straight on your shopping list.</p>
+</div>
+<div id="pvShop" class="hide">
+  <form id="sf" style="display:flex;gap:8px;border:0;padding:0;margin:0;background:none;box-shadow:none"><input id="sname" placeholder="Add something to buy" style="flex:1;margin:0" required><button class="go" type="submit" style="width:auto;flex:none;margin:0">Add</button></form>
+  <div id="slist"></div>
+  <div class="bar" id="sbar"><button type="button" class="pri" id="smove">Move checked to On hand</button><button type="button" id="sclear">Clear checked</button></div>
+  <p class="fine">Open any recipe and tap Shopping list to add its ingredients. Anything you already have is left unchecked.</p>
+</div>
+</div>
 </section>
 <section id="v3" class="hide">
 <button type="button" class="del" data-back>← Settings</button>
@@ -361,8 +401,15 @@ body.noNav #bkAsk{bottom:20px}
 </section>
 <section id="v4" class="hide">
 <h2 class="stitle">Full Recipes</h2>
+<div id="sharedBox" class="hide"></div>
 <div class="seg"><button type="button" id="sg1" class="on">Pebbles &amp; Ember</button><button type="button" id="sg2">My Recipes</button></div>
 <div id="rpe">
+<div class="entry" id="wcmBox">
+  <b style="font:700 17px var(--font-ui)">What can I make?</b>
+  <p class="fine" style="margin:4px 0 8px">Tell us what you have, how long you've got, or what you're cooking on. Try: <i>chicken, 90 minutes, kettle grill</i></p>
+  <form id="wcmForm" style="display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0;background:none;box-shadow:none"><input id="wcmq" type="search" placeholder="I have some chicken…" style="flex:1 1 180px;margin:0"><button class="go" type="submit" style="flex:0 0 auto;width:auto">Show me ideas</button></form>
+  <div id="wcmOut" aria-live="polite"></div>
+</div>
 <input id="prq" type="search" placeholder="Search recipes…">
 <details class="fwrap"><summary>Filters &amp; sort</summary>
 <div class="find">
@@ -441,6 +488,8 @@ body.noNav #bkAsk{bottom:20px}
 <div id="gs"></div>
 <button type="button" class="setrow" id="sgKitchen"><b>My Kitchen Setup</b><span>Smokers, grills, burners and probes, plus your target temps and the doneness guide</span></button>
 <button type="button" class="setrow" id="sgRubs"><b>My Rubs &amp; Sauces</b><span>Your own rub, sauce and marinade recipes</span></button>
+<div class="h3">Share EmberLog</div>
+<div class="entry"><p class="fine" style="margin-top:0">Know someone who loves cooking outdoors? Send them the link. It is free.</p><button class="go" type="button" id="shareApp">Share EmberLog</button><p class="note" id="shareMsg"></p></div>
 <div class="h3">Add to your Home Screen</div>
 <div class="entry" id="inst"></div>
 <div class="h3">Backup &amp; restore</div>
@@ -962,10 +1011,21 @@ body.noNav #bkAsk{bottom:20px}
         c.appendChild(el('div','meta',n+(n===1?' cook':' cooks')+' logged'));
         var del=el('button','del','Remove');
         del.onclick=function(){ if(del.dataset.sure){gear.del(g.id);} else {del.dataset.sure='1'; del.textContent='Tap again to remove';} };
-        c.appendChild(del); box.appendChild(c);
+        var ed=el('button','del','Edit'); ed.style.marginRight='16px'; ed.onclick=function(){ startGearEdit(g); };
+        c.appendChild(ed); c.appendChild(del); box.appendChild(c);
       });
     });
   }
+  var editingGear=null;
+  function endGearEdit(){ editingGear=null; $('gname').value=''; $('gnote').value=''; $('gsave').textContent='Add to My Kitchen'; $('gcancel').className='del hide'; }
+  function startGearEdit(g){
+    editingGear=g; var sl=$('gtype'), want=g.kind||g.type;
+    var ok=Array.prototype.some.call(sl.options,function(o){ return o.value===want; });
+    if(ok) sl.value=want; else Array.prototype.some.call(sl.options,function(o){ if(catOf(o.value)===g.type){ sl.value=o.value; return true; } return false; });
+    $('gname').value=g.name||''; $('gnote').value=g.note||''; $('gsave').textContent='Save changes'; $('gcancel').className='del';
+    kitchenTab(1); $('g').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('gcancel').onclick=endGearEdit;
 
   function setRub(name){
     var s=$('rub'); name=name||'';
@@ -1077,7 +1137,16 @@ body.noNav #bkAsk{bottom:20px}
   $('g').addEventListener('submit',function(ev){
     ev.preventDefault();
     var n=$('gname').value.trim(); if(!n) return;
-    gear.put({id:uid(),created:Date.now(),name:n,type:catOf($('gtype').value),kind:$('gtype').value,note:$('gnote').value.trim()}).then(function(){ $('gname').value=''; $('gnote').value=''; });
+    var old=editingGear;
+    gear.put({id:old?old.id:uid(),created:old?old.created:Date.now(),name:n,type:catOf($('gtype').value),kind:$('gtype').value,note:$('gnote').value.trim()}).then(function(ok){
+      if(ok===false) return;
+      if(old&&old.name!==n){ // keep past cooks and live cooks pointing at the renamed item
+        cooks.items.filter(function(e){ return e.cooker===old.name; }).forEach(function(e){ var c=Object.assign({},e); c.cooker=n; cooks.put(c); });
+        live.items.filter(function(e){ return e.cooker===old.name; }).forEach(function(e){ var c=Object.assign({},e); c.cooker=n; live.put(c); });
+        cooks.items.filter(function(e){ return e.probe===old.name; }).forEach(function(e){ var c=Object.assign({},e); c.probe=n; cooks.put(c); });
+      }
+      renderGear(); endGearEdit();
+    });
   });
 
   // =====================================================================
@@ -1511,7 +1580,7 @@ body.noNav #bkAsk{bottom:20px}
   var PREVIEW = /[?&]preview=1/.test(location.search);
   var myrec = new Store('emberlog-recipes','/lists/recipes', function(){ renderRecipes(); renderMine(); });
   var tried = new Store('emberlog-tried','/lists/tried', function(){ renderRecipes(); renderMine(); });
-  var recOpen = {}, recCook = {}, recTried = {}, recView = 1, editingMr = null;
+  var recOpen = {}, recCook = {}, recTried = {}, recShop = {}, recShare = {}, recView = 1, editingMr = null;
   var REC_COOKERS = ['Smoker','Grill','Pizza oven','Oven','Griddle','High butane burner'];
 
   function officialList(){ return (window.EMBER_RECIPES||[]).filter(function(r){ return r.approved || PREVIEW; }); }
@@ -1611,9 +1680,13 @@ body.noNav #bkAsk{bottom:20px}
     if(other.length){ c.appendChild(el('div','pcap','On other equipment')); other.forEach(function(k){ var d=el('p','notes'); d.appendChild(el('b',null,k+': ')); d.appendChild(document.createTextNode(r.adapt[k].note)); c.appendChild(d); }); }
     if(t&&t.note){ c.appendChild(el('div','pcap','My note')); c.appendChild(el('p','notes',t.note)); }
     var row=el('div','bar');
-    row.appendChild(btn(recCook[r.id]?'Close':'Cook this','pri',function(){ recCook[r.id]=!recCook[r.id]; recTried[r.id]=false; renderAllRecipes(); }));
-    row.appendChild(btn(t?'Update my rating':'Tried it!','emb',function(){ recTried[r.id]=!recTried[r.id]; recCook[r.id]=false; renderAllRecipes(); }));
+    row.appendChild(btn(recCook[r.id]?'Close':'Cook this','pri',function(){ recCook[r.id]=!recCook[r.id]; recTried[r.id]=false; recShop[r.id]=false; recShare[r.id]=false; renderAllRecipes(); }));
+    row.appendChild(btn(t?'Update my rating':'Tried it!','emb',function(){ recTried[r.id]=!recTried[r.id]; recCook[r.id]=false; recShop[r.id]=false; recShare[r.id]=false; renderAllRecipes(); }));
+    if((r.ingredients||[]).length) row.appendChild(btn(recShop[r.id]?'Close list':'Shopping list','emb',function(){ recShop[r.id]=!recShop[r.id]; recCook[r.id]=false; recTried[r.id]=false; recShare[r.id]=false; renderAllRecipes(); }));
+    if(r.mine) row.appendChild(btn(recShare[r.id]?'Close share':'Share','emb',function(){ recShare[r.id]=!recShare[r.id]; recCook[r.id]=false; recTried[r.id]=false; recShop[r.id]=false; renderAllRecipes(); }));
     c.appendChild(row);
+    if(recShop[r.id]) c.appendChild(shopPanel(r));
+    if(r.mine&&recShare[r.id]) c.appendChild(sharePanel(r));
     if(recCook[r.id]) c.appendChild(cookPanel(r));
     if(recTried[r.id]) c.appendChild(triedPanel(r));
     if(r.mine){
@@ -1663,6 +1736,62 @@ body.noNav #bkAsk{bottom:20px}
   }
   ['prq','prmeat','prcook','prtime','prrat','prsrc','prtried','prsort'].forEach(function(id){ $(id).addEventListener('input',renderRecipes); });
   $('prclear').onclick=function(){ $('prq').value=''; ['prmeat','prcook','prtime','prrat','prsrc','prtried'].forEach(function(k){ $(k).value=''; }); $('prsort').value='title'; renderRecipes(); };
+
+  // ---- What can I make? (built-in suggestions, no AI) ----
+  var WCM_FOODS=[
+    ['Chicken',/chicken|poultry|thigh|drumstick|wings?\b|hen\b/],
+    ['Turkey',/turkey/],
+    ['Beef',/beef|steak|roast|chuck|brisket|tri.?tip|ribeye|sirloin/],
+    ['Pork',/pork|ribs?\b|butt|shoulder|bacon|ham\b/],
+    ['Lamb',/lamb|mutton/],
+    ['Fish',/fish|salmon|trout|seafood/],
+    ['Burgers',/burger|ground beef|hamburger/],
+    ['Pizza',/pizza|dough/]];
+  var WCM_MEATGROUP={'Brisket':'Beef','Tri-Tip':'Beef','Beef Chuck Roast':'Beef','Pork Butt / Shoulder':'Pork','St. Louis Ribs':'Pork','Whole Turkey':'Turkey','Whole Chicken':'Chicken','Chicken Wings':'Chicken','Burgers':'Burgers','Salmon':'Fish','Pizza':'Pizza'};
+  var WCM_GEAR=[['Pizza oven',/pizza oven|ooni|karu/],['Griddle',/griddle|blackstone|flat.?top/],['High butane burner',/butane|burner/],['Smoker',/smoker|pellet|offset|kamado|big green egg|drum/],['Grill',/grill|kettle|weber|charcoal|gas/],['Oven',/\boven\b/]];
+  function wcmMins(t){
+    var m=t.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)\b(?:\s*(?:and\s*)?(\d+)\s*(?:m|min|mins|minutes)?)?/);
+    if(m) return Math.round(parseFloat(m[1])*60+(m[2]?+m[2]:0));
+    m=t.match(/(\d+)\s*(?:m|min|mins|minutes)\b/); if(m) return +m[1];
+    if(/half an hour/.test(t)) return 30; if(/an hour|one hour/.test(t)) return 60; if(/quick|fast|weeknight/.test(t)) return 60;
+    if(/all day|weekend|overnight/.test(t)) return 9999; return 0;
+  }
+  function fmtMin(m){ m=Math.round(m/5)*5; var h=Math.floor(m/60), r=m%60; return h?(h+'h'+(r?' '+r+'m':'')):(r+'m'); }
+  function wcmRun(){
+    var out=$('wcmOut'); out.innerHTML='';
+    var raw=$('wcmq').value.trim(), t=raw.toLowerCase();
+    if(!raw){ out.appendChild(el('p','fine','Type what you have, like chicken or a roast.')); return; }
+    var foods=[]; WCM_FOODS.forEach(function(f){ if(f[1].test(t)) foods.push(f[0]); });
+    var gearWanted=[]; WCM_GEAR.forEach(function(g){ if(g[1].test(t)&&gearWanted.indexOf(g[0])<0) gearWanted.push(g[0]); });
+    var maxMin=wcmMins(t);
+    var mine=[]; gear.items.forEach(function(g){ if(!isProbe(g)&&mine.indexOf(g.type)<0) mine.push(g.type); });
+    var words=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){ return w.length>2&&!/^(have|some|and|the|for|what|can|with|got|something|make|cook|using|use|minutes|hours|hour|mins)$/.test(w)&&!/^\d/.test(w); });
+    var list=officialList(), res=[];
+    list.forEach(function(r){
+      var grp=WCM_MEATGROUP[r.meat]||'', score=0, why=[];
+      var hay=[r.title,r.meat,r.summary,(r.ingredients||[]).join(' ')].join(' ').toLowerCase();
+      if(foods.length){ if(foods.indexOf(grp)<0) return; score+=10; why.push('Matches '+grp.toLowerCase()); }
+      else { var hit=words.filter(function(w){ return hay.indexOf(w)>-1; }); if(!hit.length) return; score+=hit.length*3; why.push('Mentions '+hit.slice(0,3).join(', ')); }
+      if(gearWanted.length){ var ok=gearWanted.some(function(g){ return r.cookers.indexOf(g)>-1; }); if(!ok) return; score+=5; why.push('Works on '+gearWanted.filter(function(g){ return r.cookers.indexOf(g)>-1; })[0].toLowerCase()); }
+      else { var mk=mine.filter(function(g){ return r.cookers.indexOf(g)>-1; }); if(mk.length){ score+=3; why.push('Fits your '+mk[0].toLowerCase()); } }
+      var haveP=pantry.items.filter(function(i){ return i.have!==false&&i.name.length>2; });
+      if(haveP.length&&(r.ingredients||[]).length){ var kk=r.ingredients.filter(function(g){ var lw=g.toLowerCase(); return haveP.some(function(h){ return lw.indexOf(h.name.toLowerCase())>-1; }); }).length; if(kk){ score+=kk; why.push('You have '+kk+' of '+r.ingredients.length+' ingredients'); } }
+      var long=false; if(maxMin&&maxMin<9999&&(r.cookMin||0)>maxMin){ long=true; score-=20; why.push('Takes about '+fmtMin(r.cookMin)+', longer than your time'); }
+      else if(r.cookMin){ why.push('About '+fmtMin(r.cookMin)+' cook'); score+=1; }
+      res.push({r:r,score:score,why:why,long:long});
+    });
+    res.sort(function(a,b){ return b.score-a.score||a.r.title.localeCompare(b.r.title); });
+    if(!res.length){
+      out.appendChild(el('p','empty','We do not have '+(foods.length?'a '+foods.join(' or ').toLowerCase()+' recipe':'a recipe for that')+' yet. Try chicken, beef, pork, fish, turkey or pizza, or check Full Recipes below.'));
+      var c=el('button','add','Suggest a recipe in Community'); c.type='button'; c.onclick=function(){ tab(5); window.scrollTo({top:0}); }; out.appendChild(c); return;
+    }
+    var fit=res.filter(function(x){ return !x.long; }).length;
+    var head=el('p','fine',(foods.length?foods.join(' and '):raw)+(maxMin&&maxMin<9999?' in about '+fmtMin(maxMin):'')+': '+res.length+(res.length===1?' idea':' ideas')+(maxMin&&maxMin<9999&&!fit?' (none fit that time, shortest first)':'')+'.'); head.style.margin='10px 0 6px'; out.appendChild(head);
+    res.slice(0,5).forEach(function(x){ var w=el('div'); var rs=el('p','fine',x.why.join(' · ')); rs.style.cssText='margin:8px 0 2px;font-weight:600'; w.appendChild(rs); w.appendChild(recCard(x.r)); out.appendChild(w); });
+    if(res.length>5) out.appendChild(el('p','fine','Plus '+(res.length-5)+' more in the list below. Use the search box to narrow them.'));
+    var cl=el('button','del','Clear ideas'); cl.type='button'; cl.onclick=function(){ out.innerHTML=''; $('wcmq').value=''; }; out.appendChild(cl);
+  }
+  $('wcmForm').addEventListener('submit',function(e){ e.preventDefault(); wcmRun(); });
   function seg(n){ recView=n; $('sg1').className=n===1?'on':''; $('sg2').className=n===2?'on':''; $('rpe').className=n===1?'':'hide'; $('rmine').className=n===2?'':'hide'; }
   $('sg1').onclick=function(){ seg(1); }; $('sg2').onclick=function(){ seg(2); };
 
@@ -1731,8 +1860,8 @@ body.noNav #bkAsk{bottom:20px}
   function gsSteps(){
     var rubList=rubs.items.filter(function(r){ return (r.type||'Rub')==='Rub'; }), sauceList=rubs.items.filter(function(r){ return (r.type||'Rub')!=='Rub'; });
     var steps=[
-      {done:gear.items.some(function(g){ return !isProbe(g); }),t:'Add your smokers, grills, pizza ovens and burners',d:'So you can pick what you cooked on with one tap, and recipes can match your equipment.',go:'Open My Kitchen Setup',fn:function(){ tab(2); }},
-      {done:gear.items.some(isProbe),t:'Add your thermometer or probe',d:'Like a Chef iQ or an instant-read. It is saved on each cook.',go:'Add a probe',fn:function(){ tab(2); }},
+      {done:gear.items.some(function(g){ return !isProbe(g); }),t:'Add your smokers, grills, pizza ovens and burners',d:'So you can pick what you cooked on with one tap, and recipes can match your equipment.',go:'Open My Kitchen Setup',fn:function(){ tab(2); kitchenTab(1); }},
+      {done:gear.items.some(isProbe),t:'Add your thermometer or probe',d:'Like a Chef iQ or an instant-read. It is saved on each cook.',go:'Add a probe',fn:function(){ tab(2); kitchenTab(1); }},
       {done:rubList.length>0,t:'Add the rubs you use',d:'Your go-to rubs and brands. Ingredients can wait, the name is enough to start.',go:'Add a rub',fn:function(){ tab(3); }},
       {done:sauceList.length>0,t:'Add your sauces and marinades',d:'Including store-bought brands, like Dr. Pebbles BBQ Sauce.',go:'Add a sauce',fn:function(){ tab(3); }},
       {done:cooks.items.length>0,t:'Log your first cook',d:'Or tap Start live cook for timers and reminders.',go:'Go to Log',fn:function(){ tab(1); }},
@@ -1769,14 +1898,18 @@ body.noNav #bkAsk{bottom:20px}
     var mt=el('div','gt'); mt.appendChild(el('b',null,'Switching devices?')); mt.appendChild(document.createTextNode('Download a backup on the old one, then restore it here. Your journal is saved on each device separately.'));
     mv.appendChild(mt); var mb=el('button','add','Backup & restore'); mb.type='button'; mb.onclick=function(){ var t=$('bkBtn'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); }; mv.appendChild(mb); wrap.appendChild(mv);
     box.appendChild(wrap);
-    // gentle prompt on the Log screen for brand-new users
-    var dismissed=pref('gs-dismiss',false), fresh=!gear.items.length&&!rubs.items.length&&!cooks.items.length&&!live.items.length;
+    // welcome card on the Log screen until the first cook is logged
+    var dismissed=pref('gs-dismiss',false), fresh=!cooks.items.length&&!live.items.length;
     home.innerHTML='';
     if(fresh&&!dismissed){
       home.className='entry';
-      home.appendChild(el('b',null,'New to EmberLog?')); home.firstChild.style.cssText='font:700 17px var(--font-ui)';
-      home.appendChild(el('p','fine','Add your equipment and your go-to rubs first and logging gets faster. It takes a couple of minutes, and you can always do it later in Settings. Your journal is saved only on this device, so remember to download a backup now and then.'));
-      var r=el('div','bar'), go=el('button','pri','Set up my kitchen'), no=el('button',null,'Not now'); go.type='button'; no.type='button';
+      home.appendChild(el('b',null,'Welcome to EmberLog')); home.firstChild.style.cssText='font:700 18px var(--font-ui)';
+      home.appendChild(el('p','fine','Your BBQ and grilling journal, from the first fire to the last bite. Free, and it works on your phone.'));
+      var ul=el('ul'); ul.style.cssText='margin:6px 0 10px 18px;padding:0;font:14px/1.6 var(--font-ui)';
+      ['Log every cook: temps, timing, photos, and what worked.','Run a live cook with one-tap time stamps, a serve-by plan and reminders.','Browse Pebbles & Ember recipes and cook them on your own equipment.','Keep your kitchen, rubs, sauces and pantry in one place.'].forEach(function(t){ ul.appendChild(el('li',null,t)); });
+      home.appendChild(ul);
+      home.appendChild(el('p','fine','Your journal is saved only on this device, so download a backup now and then.'));
+      var r=el('div','bar'), go=el('button','pri','Set up my kitchen'), no=el('button',null,'Got it'); go.type='button'; no.type='button';
       go.onclick=function(){ tab(6); window.scrollTo({top:0}); }; no.onclick=function(){ setPref('gs-dismiss',true); renderGS(); };
       r.appendChild(go); r.appendChild(no); home.appendChild(r);
     } else home.className='hide';
@@ -1784,8 +1917,10 @@ body.noNav #bkAsk{bottom:20px}
 
 
   // ---- Version ----
-  var APP_VERSION='1.4.2', APP_BUILD='December 14, 2026';
+  var APP_VERSION='1.6', APP_BUILD='December 14, 2026';
   var CHANGELOG=[
+    ['1.6','My Kitchen Setup now has three tabs (Kitchen gear, Target temps, On hand goods) with a pantry and shopping list. Edit kitchen items. Share EmberLog and your own recipes as a link, a picture card with a QR code, or text. Welcome card for new users. Tap the logo to go to the Log tab. Bigger doneness guide labels.'],
+    ['1.5','What can I make? on Full Recipes: type what you have, your time and your equipment and get matching recipe ideas.'],
     ['1.4','Backup reminder after you save a cook, a progress bar on Getting started, version info, and an Add to Home Screen guide.'],
     ['1.3','Full Recipes with Cook this, Tried it ratings, Community picks, Settings screen, equipment types, Getting started checklist, pizza oven and pizza recipe.'],
     ['1.2','Live cooks with one-tap time stamps, serve-by planner, rest timer, reminders, and + Add new in dropdowns.'],
@@ -1833,13 +1968,278 @@ body.noNav #bkAsk{bottom:20px}
     var w=el('div','tcard','Before you do: the Home Screen app keeps its own separate copy of your journal. Download a backup in Safari first, then open the Home Screen app and use Restore from a backup file.'); w.style.fontWeight='600'; b.appendChild(w);
   }
   renderInstall();
+  // ---- Minimal QR code generator (byte mode, error correction L or M) ----
+  var QR=(function(){
+    var ECPB={L:[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],M:[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28]};
+    var NB={L:[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],M:[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49]};
+    var FMT={L:1,M:0};
+    function rawModules(v){ var r=(16*v+128)*v+64; if(v>=2){ var n=Math.floor(v/7)+2; r-=(25*n-10)*n-55; if(v>=7) r-=36; } return r; }
+    function dataCw(v,e){ return Math.floor(rawModules(v)/8)-ECPB[e][v]*NB[e][v]; }
+    function rsDiv(deg){ var r=[]; for(var i=0;i<deg-1;i++) r.push(0); r.push(1); var root=1;
+      for(var i=0;i<deg;i++){ for(var j=0;j<r.length;j++){ r[j]=mul(r[j],root); if(j+1<r.length) r[j]^=r[j+1]; } root=mul(root,2); } return r; }
+    function mul(x,y){ var z=0; for(var i=7;i>=0;i--){ z=(z<<1)^((z>>>7)*0x11D); z^=((y>>>i)&1)*x; } return z&255; }
+    function rsRem(data,div){ var r=div.map(function(){return 0;}); data.forEach(function(b){ var f=b^r.shift(); r.push(0); div.forEach(function(c,i){ r[i]^=mul(c,f); }); }); return r; }
+    function utf8(t){ return Array.prototype.slice.call(unescape(encodeURIComponent(t))).map(function(c){ return c.charCodeAt(0); }); }
+    function encode(text,pref){
+      var bytes=utf8(text), ecc=pref||'M', v, order=pref?[pref]:['M','L'], found=false;
+      for(var oi=0;oi<order.length&&!found;oi++){ ecc=order[oi];
+        for(v=1;v<=40;v++){ var cc=v<10?8:16; var need=4+cc+bytes.length*8; if(need<=dataCw(v,ecc)*8){ found=true; break; } } }
+      if(!found) return null;
+      var bits=[]; function put(val,len){ for(var i=len-1;i>=0;i--) bits.push((val>>>i)&1); }
+      put(4,4); put(bytes.length,v<10?8:16); bytes.forEach(function(b){ put(b,8); });
+      var cap=dataCw(v,ecc)*8; put(0,Math.min(4,cap-bits.length)); while(bits.length%8) bits.push(0);
+      for(var pad=0xEC;bits.length<cap;pad^=0xEC^0x11) put(pad,8);
+      var data=[]; for(var i=0;i<bits.length;i+=8){ var b=0; for(var j=0;j<8;j++) b=(b<<1)|bits[i+j]; data.push(b); }
+      var nb=NB[ecc][v], el=ECPB[ecc][v], raw=Math.floor(rawModules(v)/8), ns=nb-raw%nb, sl=Math.floor(raw/nb), div=rsDiv(el), blocks=[], k=0;
+      for(var i=0;i<nb;i++){ var dl=sl-el+(i<ns?0:1), d=data.slice(k,k+dl); k+=dl; var rs=rsRem(d,div); if(i<ns) d.push(0); blocks.push(d.concat(rs)); }
+      var all=[]; for(var i=0;i<blocks[0].length;i++) blocks.forEach(function(bl,j){ if(i!==sl-el||j>=ns) all.push(bl[i]); });
+      var size=v*4+17, m=[], f=[]; for(var y=0;y<size;y++){ m.push(new Array(size).fill(false)); f.push(new Array(size).fill(false)); }
+      function set(x,y,d){ m[y][x]=d; f[y][x]=true; }
+      for(var i=0;i<size;i++){ set(6,i,i%2===0); set(i,6,i%2===0); }
+      function finder(cx,cy){ for(var dy=-4;dy<=4;dy++) for(var dx=-4;dx<=4;dx++){ var dist=Math.max(Math.abs(dx),Math.abs(dy)), x=cx+dx, y=cy+dy; if(x>=0&&x<size&&y>=0&&y<size) set(x,y,dist!==2&&dist!==4); } }
+      finder(3,3); finder(size-4,3); finder(3,size-4);
+      if(v>1){ var n=Math.floor(v/7)+2, st=v===32?26:Math.ceil((v*4+4)/(n*2-2))*2, pos=[6]; for(var p=size-7;pos.length<n;p-=st) pos.splice(1,0,p);
+        pos.forEach(function(ax,i){ pos.forEach(function(ay,j){ if((i===0&&j===0)||(i===0&&j===n-1)||(i===n-1&&j===0)) return; for(var dy=-2;dy<=2;dy++) for(var dx=-2;dx<=2;dx++) set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1); }); }); }
+      function fmtBits(mask){ var d=(FMT[ecc]<<3)|mask, r=d; for(var i=0;i<10;i++) r=(r<<1)^((r>>>9)*0x537); var bs=((d<<10)|r)^0x5412; for(var i=0;i<=5;i++) set(8,i,((bs>>>i)&1)!==0); set(8,7,((bs>>>6)&1)!==0); set(8,8,((bs>>>7)&1)!==0); set(7,8,((bs>>>8)&1)!==0); for(var i=9;i<15;i++) set(14-i,8,((bs>>>i)&1)!==0);
+        for(var i=0;i<8;i++) set(size-1-i,8,((bs>>>i)&1)!==0); for(var i=8;i<15;i++) set(8,size-15+i,((bs>>>i)&1)!==0); set(8,size-8,true); }
+      fmtBits(0);
+      if(v>=7){ var r=v; for(var i=0;i<12;i++) r=(r<<1)^((r>>>11)*0x1F25); var bs=(v<<12)|r; for(var i=0;i<18;i++){ var bt=((bs>>>i)&1)!==0, a=size-11+i%3, b=Math.floor(i/3); set(a,b,bt); set(b,a,bt); } }
+      var bi=0; for(var right=size-1;right>=1;right-=2){ if(right===6) right=5; for(var vert=0;vert<size;vert++) for(var j=0;j<2;j++){ var x=right-j, up=((right+1)&2)===0, y=up?size-1-vert:vert; if(!f[y][x]&&bi<all.length*8){ m[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)!==0; bi++; } } }
+      function applyMask(mask){ for(var y=0;y<size;y++) for(var x=0;x<size;x++){ var inv; switch(mask){ case 0:inv=(x+y)%2===0;break; case 1:inv=y%2===0;break; case 2:inv=x%3===0;break; case 3:inv=(x+y)%3===0;break; case 4:inv=(Math.floor(x/3)+Math.floor(y/2))%2===0;break; case 5:inv=x*y%2+x*y%3===0;break; case 6:inv=(x*y%2+x*y%3)%2===0;break; default:inv=((x+y)%2+x*y%3)%2===0; } if(!f[y][x]&&inv) m[y][x]=!m[y][x]; } }
+      function penalty(){ var res=0; for(var pass=0;pass<2;pass++){ for(var a=0;a<size;a++){ var run=0,prev=null,hist=[0,0,0,0,0,0,0]; for(var b=0;b<size;b++){ var c=pass?m[b][a]:m[a][b]; if(c===prev){ run++; if(run===5) res+=3; else if(run>5) res++; } else { run=1; prev=c; } } } }
+        for(var y=0;y<size-1;y++) for(var x=0;x<size-1;x++){ var c=m[y][x]; if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1]) res+=3; }
+        var dark=0; m.forEach(function(r){ r.forEach(function(c){ if(c) dark++; }); }); res+=(Math.ceil(Math.abs(dark*20-size*size*10)/(size*size))-1)*10; return res; }
+      var best=0,bp=1e9; for(var mk=0;mk<8;mk++){ applyMask(mk); fmtBits(mk); var p=penalty(); if(p<bp){ bp=p; best=mk; } applyMask(mk); }
+      applyMask(best); fmtBits(best);
+      return {size:size,modules:m,version:v,ecc:ecc};
+    }
+    return {encode:encode};
+  })();
+
+  // ---- Visitor counting (Cloudflare Web Analytics: no cookies, no personal data) ----
+  var CF_TOKEN='e9e426e16caf4b999d2a83d4871d8118';   // paste the token from Cloudflare > Web Analytics, then republish
+  if(CF_TOKEN&&/^https?:$/.test(location.protocol)){
+    var cfs=document.createElement('script'); cfs.type='module'; cfs.defer=true; cfs.src='https://static.cloudflareinsights.com/beacon.min.js'; cfs.setAttribute('data-cf-beacon','{"token":"'+CF_TOKEN+'"}'); document.head.appendChild(cfs);
+    var cfn=document.createElement('p'); cfn.className='fine'; cfn.textContent='EmberLog counts visits anonymously, with no cookies. Your journal never leaves your device.'; var ab=$('verText'); if(ab&&ab.parentNode) ab.parentNode.parentNode.insertBefore(cfn,ab.parentNode.nextSibling);
+  }
+  // ---- Kitchen tabs ----
+  function kitchenTab(n){ [1,2,3].forEach(function(i){ $('kp'+i).className=n===i?'':'hide'; $('kt'+i).className=n===i?'on':''; }); }
+  [1,2,3].forEach(function(i){ $('kt'+i).onclick=function(){ kitchenTab(i); window.scrollTo({top:0}); }; });
+  // ---- Logo takes you back to the Log tab ----
+  (function(){
+    var lg=document.querySelector('img.brand'); if(!lg) return;
+    lg.setAttribute('role','button'); lg.setAttribute('tabindex','0'); lg.setAttribute('aria-label','EmberLog, go to the Log tab');
+    function go(){ if(!$('f').classList.contains('hide')||!$('lf').classList.contains('hide')) return; tab(1); window.scrollTo({top:0,behavior:'smooth'}); }
+    lg.onclick=go; lg.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
+  })();
+  // ---- On hand goods and shopping list ----
+  var PCATS=['Meat & protein','Produce','Spices & seasonings','Sauces & condiments','Oils & liquids','Pantry staples','Fuel & wood','Soft goods (foil, paper, gloves)','Other'];
+  var PQUICK=[['Kosher salt','Spices & seasonings'],['Black pepper','Spices & seasonings'],['Garlic powder','Spices & seasonings'],['Onion powder','Spices & seasonings'],['Smoked paprika','Spices & seasonings'],['Chili powder','Spices & seasonings'],['Brown sugar','Pantry staples'],['Yellow mustard','Sauces & condiments'],['Worcestershire sauce','Sauces & condiments'],['Apple cider vinegar','Oils & liquids'],['Olive oil','Oils & liquids'],['Aluminum foil','Soft goods (foil, paper, gloves)'],['Butcher paper','Soft goods (foil, paper, gloves)'],['Nitrile gloves','Soft goods (foil, paper, gloves)'],['Charcoal','Fuel & wood'],['Wood pellets','Fuel & wood'],['Wood chunks','Fuel & wood']];
+  var pantry = new Store('emberlog-pantry','/lists/pantry', function(){ renderPantry(); });
+  var shop = new Store('emberlog-shop','/lists/shop', function(){ renderShop(); renderPantry(); });
+  PCATS.forEach(function(c){ opt($('pcat'),c); });
+  function lowName(x){ return (x||'').trim().toLowerCase(); }
+  function inPantry(n){ var l=lowName(n); return pantry.items.filter(function(i){ return lowName(i.name)===l; })[0]; }
+  function onShop(n){ var l=lowName(n); return shop.items.filter(function(i){ return lowName(i.name)===l&&!i.done; })[0]; }
+  function addShop(name,from){ name=(name||'').trim(); if(!name||onShop(name)) return false; shop.put({id:uid(),created:Date.now(),name:name,done:false,from:from||''}); return true; }
+  function addPantry(name,cat){ name=(name||'').trim(); if(!name) return; var ex=inPantry(name); if(ex){ if(ex.have===false){ var n=Object.assign({},ex); n.have=true; pantry.put(n); } return; } pantry.put({id:uid(),created:Date.now(),name:name,cat:cat||'Other',have:true}); }
+  function renderPantry(){
+    var box=$('plist'); if(!box) return; box.innerHTML='';
+    var q=$('pquick'); q.innerHTML='';
+    PQUICK.filter(function(x){ return !inPantry(x[0]); }).forEach(function(x){ var b=el('button','qchip','+ '+x[0]); b.type='button'; b.onclick=function(){ addPantry(x[0],x[1]); }; q.appendChild(b); });
+    if(!q.firstChild) q.appendChild(el('span','fine','You have added all the quick picks.'));
+    if(!pantry.items.length){ box.appendChild(el('p','empty','Add what you keep on hand: spices, rubs, foil, charcoal. Tap a quick add to start.')); return; }
+    PCATS.forEach(function(cat){
+      var items=pantry.items.filter(function(i){ return (i.cat||'Other')===cat; }).sort(function(a,b){ return (a.name||'').localeCompare(b.name||''); });
+      if(!items.length) return;
+      box.appendChild(el('div','h3',cat));
+      items.forEach(function(i){
+        var have=i.have!==false, row=el('div','prow'+(have?'':' out')); row.appendChild(el('span','pn',i.name));
+        var t=el('button','pt'+(have?' on':''),have?'Have it':'Out'); t.type='button'; t.setAttribute('aria-pressed',have?'true':'false'); t.setAttribute('aria-label',i.name+': '+(have?'have it, tap to mark out':'out, tap to mark have it'));
+        t.onclick=function(){ var n=Object.assign({},i); n.have=!have; pantry.put(n); };
+        row.appendChild(t);
+        if(!have){ var on=!!onShop(i.name); var a=el('button','pt',on?'On list':'Buy'); a.type='button'; a.disabled=on; a.onclick=function(){ addShop(i.name,''); toast(i.name+' added to your shopping list.'); }; row.appendChild(a); }
+        var x=el('button','px','×'); x.type='button'; x.setAttribute('aria-label','Remove '+i.name); x.onclick=function(){ if(x.dataset.sure){ pantry.del(i.id); } else { x.dataset.sure='1'; x.textContent='Sure?'; x.style.font='600 12px var(--font-ui)'; } };
+        row.appendChild(x); box.appendChild(row);
+      });
+    });
+  }
+  function renderShop(){
+    var box=$('slist'); if(!box) return; box.innerHTML='';
+    var items=shop.items.slice().sort(function(a,b){ return (a.done?1:0)-(b.done?1:0)||(a.created||0)-(b.created||0); }), open=items.filter(function(i){ return !i.done; }).length, anyDone=items.some(function(i){ return i.done; });
+    $('shopCount').textContent=open?'('+open+')':'';
+    $('sbar').className=anyDone?'bar':'bar hide';
+    if(!items.length){ box.appendChild(el('p','empty','Your shopping list is empty. Add items here, or open a recipe and tap Shopping list.')); return; }
+    items.forEach(function(i){
+      var row=el('div','prow'+(i.done?' done':'')), ck=document.createElement('input'); ck.type='checkbox'; ck.checked=!!i.done; ck.setAttribute('aria-label','Got '+i.name);
+      ck.onchange=function(){ var n=Object.assign({},i); n.done=ck.checked; shop.put(n); };
+      var pn=el('span','pn'); pn.appendChild(el('b',null,i.name)); if(i.from) pn.appendChild(el('small',null,'For '+i.from));
+      var x=el('button','px','×'); x.type='button'; x.setAttribute('aria-label','Remove '+i.name); x.onclick=function(){ shop.del(i.id); };
+      row.appendChild(ck); row.appendChild(pn); row.appendChild(x); box.appendChild(row);
+    });
+  }
+  $('pf').addEventListener('submit',function(e){ e.preventDefault(); addPantry($('pname').value,$('pcat').value); $('pname').value=''; });
+  $('sf').addEventListener('submit',function(e){ e.preventDefault(); addShop($('sname').value,''); $('sname').value=''; });
+  $('smove').onclick=function(){ shop.items.filter(function(i){ return i.done; }).forEach(function(i){ addPantry(i.name,'Other'); shop.del(i.id); }); toast('Moved to On hand.'); };
+  $('sclear').onclick=function(){ shop.items.filter(function(i){ return i.done; }).forEach(function(i){ shop.del(i.id); }); };
+  function pview(n){ $('pvHave').className=n===1?'':'hide'; $('pvShop').className=n===2?'':'hide'; $('ps1').className=n===1?'on':''; $('ps2').className=n===2?'on':''; }
+  $('ps1').onclick=function(){ pview(1); }; $('ps2').onclick=function(){ pview(2); };
+  function shopPanel(r){
+    var p=el('div','panel'); var cap=el('div','pcap','Add to shopping list'); cap.style.marginTop='0'; p.appendChild(cap);
+    var have=pantry.items.filter(function(i){ return i.have!==false&&i.name.length>2; }), boxes=[];
+    (r.ingredients||[]).forEach(function(t){
+      var low=t.toLowerCase(), hv=have.some(function(h){ return low.indexOf(h.name.toLowerCase())>-1; });
+      var lb=el('label','opt'), cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!hv;
+      lb.appendChild(cb); lb.appendChild(el('span',null,t+(hv?' (you have it)':''))); p.appendChild(lb); boxes.push([cb,t]);
+    });
+    p.appendChild(btn('Add checked to shopping list','go',function(){
+      var n=0; boxes.forEach(function(b){ if(b[0].checked&&addShop(b[1],r.title)) n++; });
+      recShop[r.id]=false; renderAllRecipes(); toast(n?(n+(n===1?' item':' items')+' added to your shopping list.'):'Those are already on your list.');
+    }));
+    return p;
+  }
+  // ---- Sharing ----
+  var APP_URL='https://emberlog.pebblesandember.com/';
+  function copyTxt(t){
+    return new Promise(function(res){
+      try{ navigator.clipboard.writeText(t).then(function(){ res(true); },function(){ res(false); }); }
+      catch(e){ try{ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); ta.remove(); res(ok); }catch(e2){ res(false); } }
+    });
+  }
+  $('shareApp').onclick=function(){
+    var data={title:'EmberLog',text:'EmberLog is a free BBQ and grilling journal. Every fire tells a story.',url:APP_URL};
+    function fallback(){ copyTxt(APP_URL).then(function(ok){ $('shareMsg').textContent=ok?'Link copied. Paste it into a message.':'Copy this link: '+APP_URL; }); }
+    if(navigator.share){ navigator.share(data).catch(function(e){ if(!e||e.name!=='AbortError') fallback(); }); } else fallback();
+  };
+  function b64u(bytes){ var s='',i; for(i=0;i<bytes.length;i+=8192) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64u(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; var s=atob(t), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
+  function streamBytes(bytes,TS,fmt){ return new Response(new Blob([bytes]).stream().pipeThrough(new TS(fmt))).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
+  function packRecipe(m){
+    var o={v:1,t:m.title||'',m:m.meat||'',c:m.cooker||'',p:m.temp||'',k:m.cookMin||0,r:m.restMin||0,i:m.ing||'',s:m.steps||'',n:m.notes||''};
+    var raw=new TextEncoder().encode(JSON.stringify(o));
+    if(typeof CompressionStream==='function') return streamBytes(raw,CompressionStream,'deflate-raw').then(function(z){ return APP_URL+'#recipe=z'+b64u(z); },function(){ return APP_URL+'#recipe=j'+b64u(raw); });
+    return Promise.resolve(APP_URL+'#recipe=j'+b64u(raw));
+  }
+  function unpackRecipe(tok){
+    var kind=tok.charAt(0), bytes;
+    try{ bytes=unb64u(tok.slice(1)); }catch(e){ return Promise.reject(e); }
+    var go=function(b){ var o=JSON.parse(new TextDecoder().decode(b)); if(!o||typeof o.t!=='string') throw new Error('bad'); return o; };
+    if(kind==='j') return Promise.resolve().then(function(){ return go(bytes); });
+    if(kind==='z'){ if(typeof DecompressionStream!=='function') return Promise.reject(new Error('old')); return streamBytes(bytes,DecompressionStream,'deflate-raw').then(go); }
+    return Promise.reject(new Error('bad'));
+  }
+  function recipeText(m,link){
+    var L=[m.title||'Recipe'], meta=[m.meat,m.cooker,m.temp?(parseInt(m.temp,10)+'°F'):'',m.cookMin?('cook about '+fmtDur(m.cookMin)):'',m.restMin?('rest '+fmtDur(m.restMin)):''].filter(Boolean).join(' · ');
+    if(meta) L.push(meta); L.push('');
+    var ing=(m.ing||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean), st=(m.steps||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+    if(ing.length){ L.push('INGREDIENTS'); ing.forEach(function(x){ L.push('- '+x); }); L.push(''); }
+    if(st.length){ L.push('STEPS'); st.forEach(function(x,i){ L.push((i+1)+'. '+x); }); L.push(''); }
+    if(m.notes){ L.push('NOTES'); L.push(m.notes); L.push(''); }
+    L.push('Save it in EmberLog: '+link); return L.join('\n');
+  }
+  function wrapLines(ctx,text,maxW){
+    var out=[], words=String(text).split(/\s+/), line='';
+    words.forEach(function(w){ var t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW&&line){ out.push(line); line=w; } else line=t; });
+    if(line) out.push(line); return out;
+  }
+  function loadImg(src){ return new Promise(function(res){ var im=new Image(); im.onload=function(){ res(im); }; im.onerror=function(){ res(null); }; im.src=src; }); }
+  function drawCard(m,link){
+    return loadImg('assets/logo-header.png').then(function(logo){
+      var W=1080, PAD=60, SANS='system-ui,-apple-system,"Segoe UI",sans-serif', SERIF='Georgia,"Times New Roman",serif';
+      var qr=link.length<=2500?QR.encode(link,'L'):null; if(qr&&qr.version>30) qr=null;
+      var ing=(m.ing||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean), st=(m.steps||'').split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+      function paint(ctx,dry){
+        var y=PAD;
+        if(!dry){ ctx.fillStyle='#EDF2F6'; ctx.fillRect(0,0,W,ctx.canvas.height); }
+        if(logo){ if(!dry) ctx.drawImage(logo,PAD,y,480,160); y+=160+30; } else y+=20;
+        ctx.textBaseline='top'; ctx.font='700 64px '+SERIF; ctx.fillStyle='#14283F';
+        wrapLines(ctx,m.title||'Recipe',W-2*PAD).slice(0,3).forEach(function(l){ if(!dry) ctx.fillText(l,PAD,y); y+=78; });
+        var meta=[m.meat,m.cooker,m.temp?(parseInt(m.temp,10)+'°F'):'',m.cookMin?('Cook about '+fmtDur(m.cookMin)):'',m.restMin?('Rest '+fmtDur(m.restMin)):''].filter(Boolean).join('  ·  ');
+        ctx.font='600 32px '+SANS; ctx.fillStyle='#D76A32';
+        if(meta){ wrapLines(ctx,meta,W-2*PAD).slice(0,2).forEach(function(l){ if(!dry) ctx.fillText(l,PAD,y+6); y+=44; }); y+=10; }
+        y+=14;
+        // body panel
+        var top=y, bodyLines=[];
+        ctx.font='700 34px '+SANS; bodyLines.push({h:'Ingredients'});
+        ctx.font='30px '+SANS; var maxI=12, shownI=ing.slice(0,maxI);
+        shownI.forEach(function(t){ wrapLines(ctx,t,W-2*PAD-70).slice(0,2).forEach(function(l,k){ bodyLines.push({t:l,b:k===0}); }); });
+        if(ing.length>maxI) bodyLines.push({t:'+ '+(ing.length-maxI)+' more in EmberLog',i:true});
+        if(st.length){ bodyLines.push({gap:true}); bodyLines.push({h:'How it goes'}); var maxS=6;
+          st.slice(0,maxS).forEach(function(t,n){ wrapLines(ctx,(n+1)+'. '+t,W-2*PAD-40).slice(0,3).forEach(function(l){ bodyLines.push({t:l}); }); });
+          if(st.length>maxS) bodyLines.push({t:'+ '+(st.length-maxS)+' more steps in EmberLog',i:true}); }
+        var h=40; bodyLines.forEach(function(b){ h+=b.h?54:(b.gap?24:40); }); h+=20;
+        if(!dry){ ctx.fillStyle='#FFFFFF'; ctx.strokeStyle='#D3DCE5'; ctx.lineWidth=2; if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(PAD-20,top,W-2*PAD+40,h,24); ctx.fill(); ctx.stroke(); } else { ctx.fillRect(PAD-20,top,W-2*PAD+40,h); } }
+        var by=top+30;
+        bodyLines.forEach(function(b){
+          if(b.h){ if(!dry){ ctx.font='700 34px '+SANS; ctx.fillStyle='#23568C'; ctx.fillText(b.h.toUpperCase(),PAD,by); } by+=54; }
+          else if(b.gap) by+=24;
+          else { if(!dry){ ctx.font=(b.i?'italic ':'')+'30px '+SANS; ctx.fillStyle=b.i?'#5A6B7D':'#14283F'; ctx.fillText((b.b?'• ':'   ')+b.t,PAD,by); } by+=40; }
+        });
+        y=top+h+40;
+        // footer band
+        var fh=qr?460:220, fy=y;
+        if(!dry){ ctx.fillStyle='#14283F'; ctx.fillRect(0,fy,W,fh);
+          ctx.fillStyle='#F5B544'; ctx.font='700 40px '+SANS; ctx.fillText(qr?'Scan to save this recipe':'Made in EmberLog',PAD,fy+50);
+          ctx.fillStyle='#FFFFFF'; ctx.font='30px '+SANS; wrapLines(ctx,qr?'Point your phone camera at the code to open it in EmberLog.':'Every fire tells a story.',qr?W-2*PAD-420:W-2*PAD).forEach(function(l,k){ ctx.fillText(l,PAD,fy+110+k*42); });
+          ctx.fillStyle='#D76A32'; ctx.font='600 28px '+SANS; ctx.fillText('EmberLog  ·  by Pebbles & Ember',PAD,fy+fh-70);
+          if(qr){ var box=360, ms=Math.floor(box/(qr.size+8)), qs=ms*qr.size, bx=W-PAD-box, byy=fy+50; ctx.fillStyle='#FFFFFF'; ctx.fillRect(bx-10,byy-10,box+20,box+20); var ox=bx+Math.floor((box-qs)/2), oy=byy+Math.floor((box-qs)/2); ctx.fillStyle='#000000'; qr.modules.forEach(function(row,yy){ row.forEach(function(c,xx){ if(c) ctx.fillRect(ox+xx*ms,oy+yy*ms,ms,ms); }); }); }
+        }
+        return fy+fh;
+      }
+      var c=document.createElement('canvas'); c.width=W; c.height=2000; var H=paint(c.getContext('2d'),true);
+      c.height=H; paint(c.getContext('2d'),false);
+      return new Promise(function(res,rej){ try{ c.toBlob(function(b){ b?res(b):rej(new Error('blob')); },'image/png'); }catch(e){ rej(e); } });
+    });
+  }
+  function sharePanel(r){
+    var m=r.raw, p=el('div','panel'), cap=el('div','pcap','Share this recipe'); cap.style.marginTop='0'; p.appendChild(cap);
+    var msg=el('p','note',''); msg.setAttribute('aria-live','polite'); msg.style.textAlign='left';
+    var st={link:null,blob:null}, bl=btn('Share link','pri',function(){ doShare({title:m.title+' (EmberLog recipe)',text:'A recipe from my EmberLog journal: '+m.title,url:st.link},st.link); }),
+        bc=btn('Share picture card','pri',function(){ if(!st.blob) return; var f=new File([st.blob],(m.title||'recipe').replace(/[^A-Za-z0-9 _-]/g,'').trim()+' EmberLog.png',{type:'image/png'});
+          if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:m.title,text:'A recipe from my EmberLog journal. Save it: '+st.link}).catch(function(e){ if(!e||e.name!=='AbortError') msg.textContent='Could not share the picture.'; });
+          else { var a=document.createElement('a'); a.href=URL.createObjectURL(st.blob); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); msg.textContent='Picture card downloaded.'; } }),
+        bt=btn('Share as text','pri',function(){ doShare({title:m.title,text:recipeText(m,st.link)},recipeText(m,st.link)); });
+    function doShare(data,copy){
+      if(navigator.share) navigator.share(data).catch(function(e){ if(!e||e.name!=='AbortError') msg.textContent='Could not open the share sheet.'; });
+      else copyTxt(copy).then(function(ok){ msg.textContent=ok?'Copied. Paste it into a message.':'Could not copy.'; });
+    }
+    [bl,bc,bt].forEach(function(b){ b.disabled=true; b.style.marginBottom='8px'; b.style.width='100%'; p.appendChild(b); });
+    msg.textContent='Getting it ready…'; p.appendChild(msg);
+    p.appendChild(el('p','fine','Sharing sends a copy. Changes your friend makes will not change yours.'));
+    packRecipe(m).then(function(link){ st.link=link; bl.disabled=false; bt.disabled=false;
+      return drawCard(m,link).then(function(b){ st.blob=b; bc.disabled=false; msg.textContent=''; },function(){ msg.textContent='The picture card is not available here, but the link and text work.'; });
+    },function(){ msg.textContent='Could not prepare this recipe for sharing.'; });
+    return p;
+  }
+  // ---- Opening a shared recipe link ----
+  function showShared(o){
+    var box=$('sharedBox'); box.innerHTML=''; box.className='';
+    var str=function(v,n){ return (typeof v==='string'?v:'').slice(0,n); }, num=function(v){ v=+v; return v>0&&v<10000?Math.round(v):0; };
+    var cookers=['Smoker','Grill','Pizza oven','High butane burner','Griddle','Oven','Other'];
+    var rec={title:str(o.t,120).trim()||'Shared recipe',meat:str(o.m,60),cooker:cookers.indexOf(o.c)>-1?o.c:'Smoker',temp:str(o.p,12),cookMin:num(o.k),restMin:num(o.r),ing:str(o.i,6000),steps:str(o.s,8000),notes:str(o.n,4000)};
+    var c=el('div','entry'); c.appendChild(el('b',null,'Someone shared a recipe with you')); c.firstChild.style.cssText='font:700 17px var(--font-ui)';
+    c.appendChild(el('h2',null,rec.title));
+    var bits=[rec.meat,rec.temp?(parseInt(rec.temp,10)+'°F'):'',rec.cookMin?('Cook about '+fmtDur(rec.cookMin)):''].filter(Boolean).join(' · '); if(bits) c.appendChild(el('div','meta',bits));
+    var n1=rec.ing.split('\n').filter(function(x){ return x.trim(); }).length, n2=rec.steps.split('\n').filter(function(x){ return x.trim(); }).length;
+    c.appendChild(el('p','fine',n1+' ingredients, '+n2+' steps. Save it to My Recipes to read it, cook it live and edit it.'));
+    var bar=el('div','bar');
+    bar.appendChild(btn('Save to My Recipes','pri',function(){ myrec.put(Object.assign({id:uid(),created:Date.now()},rec)).then(function(){ box.className='hide'; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} seg(2); toast('Saved to My Recipes.'); }); }));
+    bar.appendChild(btn('No thanks','',function(){ box.className='hide'; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }));
+    c.appendChild(bar); box.appendChild(c); tab(4); window.scrollTo({top:0});
+  }
+  function checkShared(){
+    var h=location.hash||''; if(h.indexOf('#recipe=')!==0) return;
+    unpackRecipe(h.slice(8)).then(showShared,function(){ var box=$('sharedBox'); box.className=''; box.innerHTML=''; var c=el('div','entry'); c.appendChild(el('p','fine','That shared recipe link could not be opened. Ask your friend to send it again.')); box.appendChild(c); tab(4); });
+  }
+  window.addEventListener('hashchange',checkShared);
+  renderPantry(); renderShop();
 
   // ---- Settings screen ----
   $('pfSound').checked=pref('sound',true); $('pfSound').onchange=function(){ setPref('sound',this.checked); audio(); };
   if('wakeLock' in navigator){ $('pfWake').checked=pref('wake',false); $('pfWake').onchange=function(){ setPref('wake',this.checked); syncWake(); }; }
   else { $('pfWakeRow').className='hide'; $('pfWakeNo').className='fine'; }
   $('pfTest').onclick=function(){ audio(); beep(); };
-  $('sgKitchen').onclick=function(){ tab(2); window.scrollTo({top:0}); };
+  $('sgKitchen').onclick=function(){ tab(2); kitchenTab(1); window.scrollTo({top:0}); };
   $('sgRubs').onclick=function(){ tab(3); window.scrollTo({top:0}); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-back]'),function(b){ b.onclick=function(){ tab(6); window.scrollTo({top:0}); }; });
 
@@ -1915,7 +2315,7 @@ body.noNav #bkAsk{bottom:20px}
     try{
       var photos={}, list=await allPhotos();
       for(var i=0;i<list.length;i++){ photos[list[i][0]]=await blobToDataURL(list[i][1]); }
-      var data={app:'bbq-journal',version:1,appVersion:APP_VERSION,exported:new Date().toISOString(),cooks:cooks.items,gear:gear.items,targets:targets.items,rubs:rubs.items,live:live.items,recipes:myrec.items,tried:tried.items,photos:photos};
+      var data={app:'bbq-journal',version:1,appVersion:APP_VERSION,exported:new Date().toISOString(),cooks:cooks.items,gear:gear.items,targets:targets.items,rubs:rubs.items,live:live.items,recipes:myrec.items,tried:tried.items,pantry:pantry.items,shop:shop.items,photos:photos};
       var name='emberlog-backup-'+new Date().toISOString().slice(0,10)+'.json';
       var file=new File([JSON.stringify(data)],name,{type:'application/json'});
       if (navigator.canShare && navigator.canShare({files:[file]})){
@@ -1929,13 +2329,13 @@ body.noNav #bkAsk{bottom:20px}
     var f=this.files[0]; this.value=''; if(!f) return;
     try{
       var d=JSON.parse(await f.text()), n=0;
-      [['cooks',cooks],['gear',gear],['targets',targets],['rubs',rubs],['live',live],['recipes',myrec],['tried',tried]].forEach(function(p){
+      [['cooks',cooks],['gear',gear],['targets',targets],['rubs',rubs],['live',live],['recipes',myrec],['tried',tried],['pantry',pantry],['shop',shop]].forEach(function(p){
         (d[p[0]]||[]).forEach(function(it){ if(!it||!it.id) return; p[1].items=p[1].items.filter(function(e){ return e.id!==it.id; }); p[1].items.push(it); n++; });
         p[1].ls();
       });
       var ph=d.photos||{};
       for (var id in ph){ var b=await (await fetch(ph[id])).blob(); await putPhoto(b,id); }
-      renderCooks(); renderGear(); renderTargets(); renderRubs(); renderLive(); renderRecipes(); renderMine(); renderGS(); fillCookers(); fillFilters(); fillRubPicker(); fillProbes(); drawPForm();
+      renderCooks(); renderGear(); renderTargets(); renderRubs(); renderLive(); renderRecipes(); renderMine(); renderGS(); fillCookers(); fillFilters(); fillRubPicker(); fillProbes(); drawPForm(); renderPantry(); renderShop();
       msg('Restored '+n+' items.');
     }catch(e){ msg('Could not read that file.'); }
   };
@@ -1944,6 +2344,7 @@ body.noNav #bkAsk{bottom:20px}
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
+  checkShared();
   (function(){
     var sp=document.getElementById('splash'); if(!sp) return; var seen=false;
     try{ seen=sessionStorage.getItem('el-splash'); sessionStorage.setItem('el-splash','1'); }catch(e){}
