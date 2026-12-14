@@ -138,8 +138,14 @@ body.noNav #toast{bottom:20px}
 .gsrow .gt{flex:1 1 calc(100% - 40px);min-width:0;font:14px/1.4 var(--font-ui);color:var(--mute)}
 .gsrow .gt b{display:block;font-size:16px;color:var(--ink)}
 .gsrow .add{width:auto;margin:0 0 0 38px;padding:8px 12px;flex:none}
-.gsbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
-.gsbar i{display:block;height:100%;background:var(--ember)}
+.gsbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 6px}
+.gsbar i{display:block;height:100%;background:var(--ember);border-radius:99px;transition:width .4s}
+.gsbar.full i{background:var(--blue)}
+.gshead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 14px var(--font-ui);color:var(--ink);margin-top:8px}
+#bkAsk{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:616px;margin:0 auto;background:#fff;border:2px solid var(--ember);border-radius:var(--radius-md);padding:12px;z-index:84;box-shadow:0 6px 20px rgba(20,40,63,.25);font:14px/1.45 var(--font-ui)}
+#bkAsk .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#bkAsk .lnk{background:none;border:0;color:var(--blue);text-decoration:underline;font:13px var(--font-ui);padding:8px 0;min-height:44px;cursor:pointer}
+body.noNav #bkAsk{bottom:20px}
 .hide{display:none!important}
 #qa{position:fixed;inset:0;background:rgba(20,40,63,.55);z-index:85;display:flex;align-items:flex-start;justify-content:center;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 16px;overflow:auto}
 #qaf{width:100%;max-width:480px;margin:0}
@@ -435,6 +441,8 @@ body.noNav #toast{bottom:20px}
 <div id="gs"></div>
 <button type="button" class="setrow" id="sgKitchen"><b>My Kitchen Setup</b><span>Smokers, grills, burners and probes, plus your target temps and the doneness guide</span></button>
 <button type="button" class="setrow" id="sgRubs"><b>My Rubs &amp; Sauces</b><span>Your own rub, sauce and marinade recipes</span></button>
+<div class="h3">Add to your Home Screen</div>
+<div class="entry" id="inst"></div>
 <div class="h3">Backup &amp; restore</div>
 <div class="entry">
   <p class="fine" style="margin-top:0">Your journal is saved only in this browser, on this device. If you clear Safari's history and website data, delete the Home Screen app, or lose or reset the phone, your cooks, kitchen, rubs and photos are erased and cannot be recovered. A backup is your safety copy, so download one regularly. To move to another phone or computer, download a backup here, then open EmberLog there and tap Restore.</p>
@@ -444,8 +452,9 @@ body.noNav #toast{bottom:20px}
   <p class="note" id="bkMsg"></p>
   <p class="fine" id="bkLast" style="text-align:center"></p>
 </div>
-<div class="h3">Live cook preferences</div>
+<div class="h3">Preferences</div>
 <div class="entry">
+  <label class="opt"><input id="pfBk" type="checkbox"><span>Offer a backup after I save a cook</span></label>
   <label class="opt"><input id="pfSound" type="checkbox"><span>Play a sound when a reminder goes off</span></label>
   <label class="opt" id="pfWakeRow"><input id="pfWake" type="checkbox"><span>Keep the screen on during live cooks (uses more battery)</span></label>
   <p class="fine hide" id="pfWakeNo">Keep-screen-on is not supported in this browser, so keep EmberLog open and the screen awake yourself.</p>
@@ -455,12 +464,14 @@ body.noNav #toast{bottom:20px}
 <div class="h3">About</div>
 <div class="entry about">
   <img src="assets/logo-full.png" alt="EmberLog. Every fire tells a story. By Pebbles &amp; Ember.">
-  <p class="fine"><b>EmberLog</b>: BBQ &amp; Grilling Journal<br>by Pebbles &amp; Ember<br>Associated brand: Dr. Pebbles BBQ Sauce<br>Version 1.2</p>
+  <p class="fine"><b>EmberLog</b>: BBQ &amp; Grilling Journal<br>by Pebbles &amp; Ember<br>Associated brand: Dr. Pebbles BBQ Sauce<br><span id="verText"></span></p>
+  <details id="wn" class="fine" style="text-align:center"><summary>What's new</summary><div id="wnBody" style="text-align:left;margin-top:8px"></div></details>
 </div>
 </section>
 </main>
 <div id="qa" class="hide"><form id="qaf"><h2 id="qat" class="stitle" style="margin-top:0"></h2><label for="qn" id="qnl">Name</label><input id="qn" required><label for="qt">Type</label><select id="qt"></select><label for="qd" id="qdl"></label><textarea id="qd"></textarea><button class="go" type="submit">Save and use it</button><button class="del" type="button" id="qc">Cancel</button></form></div>
 <div id="alerts"></div>
+<div id="bkAsk" class="hide" role="dialog" aria-label="Back up your journal"></div>
 <div id="toast" class="hide"></div>
 
 <script src="recipes.js"></script>
@@ -1048,7 +1059,7 @@ body.noNav #toast{bottom:20px}
   $('f').addEventListener('submit',function(ev){
     ev.preventDefault();
     if (!$('meat').value) return;
-    var fin=finishing;
+    var fin=finishing, wasEdit=!!editing;
     var ck=$('cooker').value==='__other' ? $('cookerOther').value.trim() : $('cooker').value;
     var en={id:uid(),created:Date.now(),rating:rating,meat:$('meat').value,cooker:ck,date:$('date').value,title:$('title').value.trim()};
     ['weight','wood','temp','time','pulled','startTemp','startAt','endAt','prep','rub','probe','notes','worked','change','wTemp','wWind','wCond','restMin'].forEach(function(k){ en[k]=$(k).value.trim(); });
@@ -1060,7 +1071,7 @@ body.noNav #toast{bottom:20px}
     if(fin){ var lc=getLive(fin); if(lc&&lc.recipe){ en.recipe=lc.recipe.title; en.recipeId=lc.recipe.id; } }
     cooks.put(en).then(function(ok){ if(ok===false) return; if(fin){ live.del(fin); } endEdit(); startPh=null; finalPh=[]; drawPForm(); pend=[]; drawPend();
       ['title','weight','wood','temp','time','pulled','notes','worked','change','wTemp','wWind','wCond','restMin','cookerOther'].forEach(function(k){ $(k).value=''; });
-      $('probe').value=''; $('sauce').value=''; $('rub').value=''; $('startAt').value=''; $('endAt').value=''; $('startTemp').value=''; $('prep').value=''; $('meat').value=''; showTemps(); rating=0; drawStars(); sauces=[]; drawSauces(); clearDraft(); showForm(false); window.scrollTo({top:0,behavior:'smooth'});
+      $('probe').value=''; $('sauce').value=''; $('rub').value=''; $('startAt').value=''; $('endAt').value=''; $('startTemp').value=''; $('prep').value=''; $('meat').value=''; showTemps(); rating=0; drawStars(); sauces=[]; drawSauces(); clearDraft(); showForm(false); window.scrollTo({top:0,behavior:'smooth'}); if(!wasEdit) setTimeout(offerBackup,600);
     });
   });
   $('g').addEventListener('submit',function(ev){
@@ -1719,7 +1730,7 @@ body.noNav #toast{bottom:20px}
   function isProbe(g){ return g.type==='Probe / thermometer'||g.type==='Thermometer'; }
   function gsSteps(){
     var rubList=rubs.items.filter(function(r){ return (r.type||'Rub')==='Rub'; }), sauceList=rubs.items.filter(function(r){ return (r.type||'Rub')!=='Rub'; });
-    return [
+    var steps=[
       {done:gear.items.some(function(g){ return !isProbe(g); }),t:'Add your smokers, grills, pizza ovens and burners',d:'So you can pick what you cooked on with one tap, and recipes can match your equipment.',go:'Open My Kitchen Setup',fn:function(){ tab(2); }},
       {done:gear.items.some(isProbe),t:'Add your thermometer or probe',d:'Like a Chef iQ or an instant-read. It is saved on each cook.',go:'Add a probe',fn:function(){ tab(2); }},
       {done:rubList.length>0,t:'Add the rubs you use',d:'Your go-to rubs and brands. Ingredients can wait, the name is enough to start.',go:'Add a rub',fn:function(){ tab(3); }},
@@ -1727,6 +1738,8 @@ body.noNav #toast{bottom:20px}
       {done:cooks.items.length>0,t:'Log your first cook',d:'Or tap Start live cook for timers and reminders.',go:'Go to Log',fn:function(){ tab(1); }},
       {done:lastBackup()>0,t:'Download a backup',d:'Your journal lives only on this device. A backup is your safety copy.',go:'Backup & restore',fn:function(){ var t=$('bkBtn'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); }}
     ];
+    if(isMobileDev()) steps.unshift({done:isStandalone(),t:'Add EmberLog to your Home Screen',d:'Opens like an app, full screen. Back up first, since the Home Screen app keeps its own copy of your journal.',go:'Show me how',fn:function(){ tab(6); setTimeout(function(){ var t=$('inst'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); },50); }});
+    return steps;
   }
   function renderGS(){
     var box=$('gs'), home=$('gsHome'); if(!box) return;
@@ -1735,12 +1748,15 @@ body.noNav #toast{bottom:20px}
     var wrap=all?document.createElement('details'):el('div'); wrap.className='entry';
     var head=all?document.createElement('summary'):el('div');
     head.appendChild(el('b',null,all?'Getting started: all done':'Getting started')); head.firstChild.style.cssText='font:700 18px var(--font-ui);color:var(--ink)';
+    var pct=Math.round(n/st.length*100), lab=el('div','gshead'); lab.appendChild(el('span',null,n+' of '+st.length+' steps complete')); lab.appendChild(el('span',null,pct+'%'));
+    var bar=el('div','gsbar'+(all?' full':'')), fill=document.createElement('i'); fill.style.width=pct+'%'; bar.appendChild(fill);
+    bar.setAttribute('role','progressbar'); bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax','100'); bar.setAttribute('aria-valuenow',String(pct)); bar.setAttribute('aria-label','Getting started progress');
+    if(all){ head.appendChild(lab); head.appendChild(bar); } else { head.appendChild(lab); head.appendChild(bar); }
     wrap.appendChild(head);
     var warn=el('div','tcard','Important: your journal is saved only in this browser, on this device. If you clear Safari\'s history and website data, delete the Home Screen app, or lose or reset your phone, your cooks, kitchen, rubs and photos are erased and cannot be recovered. Safari can also clear website data for sites you have not opened in a while, so add EmberLog to your Home Screen. Download a backup regularly.');
     warn.style.fontWeight='600'; wrap.appendChild(warn);
     if(!all){
-      wrap.appendChild(el('p','fine','None of this is required. You can log a cook right away and add things as you go. Setting up first just makes logging faster. '+n+' of '+st.length+' done.'));
-      var bar=el('div','gsbar'), fill=document.createElement('i'); fill.style.width=Math.round(n/st.length*100)+'%'; bar.appendChild(fill); wrap.appendChild(bar);
+      wrap.appendChild(el('p','fine','None of this is required. You can log a cook right away and add things as you go. Setting up first just makes logging faster.'));
     }
     st.forEach(function(x){
       var row=el('div','gsrow'), ck=el('span','gsck'+(x.done?' on':''),x.done?'✓':''); ck.setAttribute('aria-label',x.done?'Done':'Not done yet');
@@ -1765,6 +1781,58 @@ body.noNav #toast{bottom:20px}
       r.appendChild(go); r.appendChild(no); home.appendChild(r);
     } else home.className='hide';
   }
+
+
+  // ---- Version ----
+  var APP_VERSION='1.4', APP_BUILD='December 14, 2026';
+  var CHANGELOG=[
+    ['1.4','Backup reminder after you save a cook, a progress bar on Getting started, version info, and an Add to Home Screen guide.'],
+    ['1.3','Full Recipes with Cook this, Tried it ratings, Community picks, Settings screen, equipment types, Getting started checklist, pizza oven and pizza recipe.'],
+    ['1.2','Live cooks with one-tap time stamps, serve-by planner, rest timer, reminders, and + Add new in dropdowns.'],
+    ['1.1','Bottom tabs, search and filters, Redo this cook, What worked and What I would do differently, weather boxes.'],
+    ['1.0','EmberLog launch: cook journal, photos, equipment, rubs and sauces, doneness guide.']];
+  $('verText').textContent='Version '+APP_VERSION+' · built '+APP_BUILD;
+  CHANGELOG.forEach(function(c){ var d=el('p','fine'); d.style.margin='6px 0'; d.appendChild(el('b',null,c[0]+': ')); d.appendChild(document.createTextNode(c[1])); $('wnBody').appendChild(d); });
+  // ---- Backup ask after a cook ----
+  function offerBackup(){
+    if(!pref('bk-nag',true)) return;
+    if(Date.now()-lastBackup()<86400000) return;
+    var b=$('bkAsk'); b.innerHTML='';
+    b.appendChild(el('b',null,'Cook saved. Back up your journal?'));
+    b.appendChild(el('div',null,'Your journal lives only on this device. A quick backup keeps it safe.'));
+    var r=el('div','bar'), go=el('button','pri','Back up now'), later=el('button',null,'Later'), no=el('button','lnk',"Don't remind me again");
+    [go,later,no].forEach(function(x){ x.type='button'; });
+    go.onclick=function(){ b.className='hide'; $('bkBtn').onclick(); };
+    later.onclick=function(){ b.className='hide'; };
+    no.onclick=function(){ setPref('bk-nag',false); $('pfBk').checked=false; b.className='hide'; toast('Okay. You can turn this back on in Settings.'); };
+    r.appendChild(go); r.appendChild(later); r.appendChild(no); b.appendChild(r); b.className='';
+  }
+  $('pfBk').checked=pref('bk-nag',true); $('pfBk').onchange=function(){ setPref('bk-nag',this.checked); };
+  // ---- Add to Home Screen ----
+  var deferredInstall=null;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredInstall=e; renderInstall(); });
+  window.addEventListener('appinstalled',function(){ deferredInstall=null; renderInstall(); renderGS(); });
+  function isStandalone(){ try{ return !!navigator.standalone||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches); }catch(e){ return false; } }
+  function isMobileDev(){ return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
+  function isIOS(){ return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); }
+  function renderInstall(){
+    var b=$('inst'); if(!b) return; b.innerHTML='';
+    if(isStandalone()){ b.appendChild(el('p','fine','You are using the Home Screen app. Nice. It keeps its own copy of your journal, separate from Safari or your browser.')); b.firstChild.style.marginTop='0'; return; }
+    b.appendChild(el('p','fine','Put EmberLog on your Home Screen so it opens like an app, full screen, with its own icon.')); b.firstChild.style.marginTop='0';
+    if(deferredInstall){
+      var ib=el('button','go','Install EmberLog'); ib.type='button';
+      ib.onclick=function(){ deferredInstall.prompt(); deferredInstall.userChoice.then(function(){ deferredInstall=null; renderInstall(); }); };
+      b.appendChild(ib);
+    } else if(isIOS()){
+      var ol=el('ol'); ol.style.cssText='margin:8px 0 8px 20px;padding:0;font:14px/1.6 var(--font-ui)';
+      ['Open this page in Safari (it will not work from inside another app).','Tap the Share button, the square with an arrow pointing up, at the bottom of the screen.','Scroll down and tap Add to Home Screen.','Tap Add. The EmberLog icon appears on your Home Screen.'].forEach(function(t){ ol.appendChild(el('li',null,t)); });
+      b.appendChild(ol);
+    } else {
+      b.appendChild(el('p','fine','On a computer: in Chrome or Edge, click the install icon at the right end of the address bar. In Safari on a Mac, choose File, then Add to Dock. On Android, open the browser menu and tap Install app or Add to Home screen.'));
+    }
+    var w=el('div','tcard','Before you do: the Home Screen app keeps its own separate copy of your journal. Download a backup in Safari first, then open the Home Screen app and use Restore from a backup file.'); w.style.fontWeight='600'; b.appendChild(w);
+  }
+  renderInstall();
 
   // ---- Settings screen ----
   $('pfSound').checked=pref('sound',true); $('pfSound').onchange=function(){ setPref('sound',this.checked); audio(); };
@@ -1847,7 +1915,7 @@ body.noNav #toast{bottom:20px}
     try{
       var photos={}, list=await allPhotos();
       for(var i=0;i<list.length;i++){ photos[list[i][0]]=await blobToDataURL(list[i][1]); }
-      var data={app:'bbq-journal',version:1,exported:new Date().toISOString(),cooks:cooks.items,gear:gear.items,targets:targets.items,rubs:rubs.items,live:live.items,recipes:myrec.items,tried:tried.items,photos:photos};
+      var data={app:'bbq-journal',version:1,appVersion:APP_VERSION,exported:new Date().toISOString(),cooks:cooks.items,gear:gear.items,targets:targets.items,rubs:rubs.items,live:live.items,recipes:myrec.items,tried:tried.items,photos:photos};
       var name='emberlog-backup-'+new Date().toISOString().slice(0,10)+'.json';
       var file=new File([JSON.stringify(data)],name,{type:'application/json'});
       if (navigator.canShare && navigator.canShare({files:[file]})){

@@ -185,7 +185,7 @@ window.EMBER_RECIPES = [
     'Oven':{note:'Bake at 275°F on a rack, about 25–35 minutes to 145°F. No smoke flavor. A pinch of smoked paprika in the brine helps.',tempF:275,mul:0.55}}
 },
 {
-  id:'pe-pizza', approved:false, title:'Wood-Fired Neapolitan-Style Pizza', meat:'Pizza',
+  id:'pe-pizza', approved:true, title:'Wood-Fired Neapolitan-Style Pizza', meat:'Pizza',
   summary:'A 24-hour dough, simple toppings and a screaming-hot oven. Done in about 90 seconds.',
   cookers:['Pizza oven','Oven','Grill'], tempF:800, cookMin:45, restMin:1, serves:'4 pizzas (10–12 inch)', wood:'Seasoned hardwood such as oak or beech (dry and split small)',
   drPebbles:false,
