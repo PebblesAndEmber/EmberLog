@@ -279,12 +279,12 @@ body.noNav #toast{bottom:20px}
 <button type="button" class="del" data-back>← Settings</button>
 <h2 class="stitle">My Kitchen Setup</h2>
 <form id="g">
-  <label for="gname">Add gear</label>
-  <input id="gname" placeholder="e.g. Weber Smokey Mountain 22&quot;" required>
-  <div class="row">
-    <div><label for="gtype">Type</label><select id="gtype"></select></div>
-    <div><label for="gnote">Details (optional)</label><input id="gnote" placeholder="Fuel, size, notes"></div>
-  </div>
+  <label for="gtype">Add equipment: type</label>
+  <select id="gtype"></select>
+  <label for="gname">Brand &amp; model</label>
+  <input id="gname" placeholder="e.g. Weber Kettle 22&quot;" required>
+  <label for="gnote">Details (optional)</label>
+  <input id="gnote" placeholder="Fuel, size, notes">
   <button class="go" type="submit">Add to My Kitchen</button>
 </form>
 <div id="gear"></div>
@@ -447,7 +447,7 @@ body.noNav #toast{bottom:20px}
 </div>
 </section>
 </main>
-<div id="qa" class="hide"><form id="qaf"><h2 id="qat" class="stitle" style="margin-top:0"></h2><label for="qn">Name</label><input id="qn" required><label for="qt">Type</label><select id="qt"></select><label for="qd" id="qdl"></label><textarea id="qd"></textarea><button class="go" type="submit">Save and use it</button><button class="del" type="button" id="qc">Cancel</button></form></div>
+<div id="qa" class="hide"><form id="qaf"><h2 id="qat" class="stitle" style="margin-top:0"></h2><label for="qn" id="qnl">Name</label><input id="qn" required><label for="qt">Type</label><select id="qt"></select><label for="qd" id="qdl"></label><textarea id="qd"></textarea><button class="go" type="submit">Save and use it</button><button class="del" type="button" id="qc">Cancel</button></form></div>
 <div id="alerts"></div>
 <div id="toast" class="hide"></div>
 
@@ -491,6 +491,23 @@ body.noNav #toast{bottom:20px}
     'Other':['Other']
   };
   var GEAR_TYPES = ['Smoker','Grill','High butane burner','Griddle','Oven','Probe / thermometer','Other'];
+  var KINDS = [
+    {label:'Smokers',cat:'Smoker',items:['Pellet smoker / grill','Offset (stick burner) smoker','Drum or barrel smoker','Vertical charcoal smoker (bullet or cabinet)','Kamado / ceramic cooker','Electric smoker','Propane / gas smoker','Other smoker']},
+    {label:'Grills',cat:'Grill',items:['Charcoal grill','Gas grill','Portable / tabletop grill','Other grill']},
+    {label:'Griddles & sear plates',cat:'Griddle',items:['Flat-top griddle','Cast iron griddle / sear plate']},
+    {label:'Burners & stoves',cat:'High butane burner',items:['High butane burner','Propane burner / outdoor stove','Portable butane stove']},
+    {label:'Ovens',cat:'Oven',items:['Kitchen oven','Countertop oven / air fryer']},
+    {label:'Thermometers & probes',cat:'Probe / thermometer',items:['Wireless leave-in probe','Instant-read thermometer','Wired multi-probe monitor']},
+    {label:'Other',cat:'Other',items:['Other equipment']}
+  ];
+  function catOf(kind){ for(var i=0;i<KINDS.length;i++){ if(KINDS[i].items.indexOf(kind)>-1) return KINDS[i].cat; } return GEAR_TYPES.indexOf(kind)>-1?kind:'Other'; }
+  function fillKinds(sel,allow){
+    sel.innerHTML='';
+    KINDS.forEach(function(g){
+      if(allow && !allow(g.cat)) return;
+      var og=document.createElement('optgroup'); og.label=g.label; g.items.forEach(function(k){ opt(og,k); }); sel.appendChild(og);
+    });
+  }
   var rating = 0;
   // [USDA safe minimum, pull / done temp, tip]
   var RESTNOTE = 'Temp keeps rising ~5°F while resting.';
@@ -590,12 +607,12 @@ body.noNav #toast{bottom:20px}
   fillMeats($('tmeat'),'Choose a meat…');
   fillMeats($('rmeat'),'Any meat');
   ['Rub','Sauce','Marinade','Mop / spritz','Brine','Other'].forEach(function(t){ opt($('rtype'),t); });
-  GEAR_TYPES.forEach(function(t){ opt($('gtype'),t); });
+  fillKinds($('gtype'));
   $('date').value = localISO();
 
   function fillCookers(){
     var s=$('cooker'), cur=s.value; s.innerHTML='';
-    gear.items.forEach(function(g){ opt(s,g.name,g.name+' ('+g.type+')'); });
+    gear.items.filter(function(g){ return g.type!=='Probe / thermometer'&&g.type!=='Thermometer'; }).forEach(function(g){ opt(s,g.name,g.name+' ('+(g.kind||g.type)+')'); });
     opt(s,'__other','Other / not in My Kitchen…'); opt(s,'__new','+ Add new kitchen item…');
     if (cur) s.value=cur; if (pendingCooker){ s.value=pendingCooker; if (s.value===pendingCooker) pendingCooker=null; else if (cur) s.value=cur; } if (!s.value) s.selectedIndex=0;
     $('cookerOther').className = s.value==='__other' ? '' : 'hide';
@@ -915,7 +932,7 @@ body.noNav #toast{bottom:20px}
       box.appendChild(el('div','h3',t));
       items.forEach(function(g){
         var c=el('div','entry'); c.appendChild(el('h2',null,g.name));
-        if (g.note) c.appendChild(el('div','meta',g.note));
+        var sub=[g.kind,g.note].filter(Boolean).join(' · '); if (sub) c.appendChild(el('div','meta',sub));
         var n=cooks.items.filter(function(e){return e.cooker===g.name}).length;
         c.appendChild(el('div','meta',n+(n===1?' cook':' cooks')+' logged'));
         var del=el('button','del','Remove');
@@ -1035,7 +1052,7 @@ body.noNav #toast{bottom:20px}
   $('g').addEventListener('submit',function(ev){
     ev.preventDefault();
     var n=$('gname').value.trim(); if(!n) return;
-    gear.put({id:uid(),created:Date.now(),name:n,type:$('gtype').value,note:$('gnote').value.trim()}).then(function(){ $('gname').value=''; $('gnote').value=''; });
+    gear.put({id:uid(),created:Date.now(),name:n,type:catOf($('gtype').value),kind:$('gtype').value,note:$('gnote').value.trim()}).then(function(){ $('gname').value=''; $('gnote').value=''; });
   });
 
   // =====================================================================
@@ -1141,7 +1158,7 @@ body.noNav #toast{bottom:20px}
   // ---- live start form ----
   function showLiveForm(on){ $('lf').className=on?'':'hide'; $('lv').className=on?'hide':''; document.body.classList.toggle('noNav',on); window.scrollTo({top:0}); }
   function fillLiveSelects(){
-    var s=$('lcooker'); s.innerHTML=''; gear.items.forEach(function(g){ opt(s,g.name,g.name+' ('+g.type+')'); }); opt(s,'','Other / not listed'); opt(s,'__new','+ Add new kitchen item…');
+    var s=$('lcooker'); s.innerHTML=''; gear.items.filter(function(g){ return g.type!=='Probe / thermometer'&&g.type!=='Thermometer'; }).forEach(function(g){ opt(s,g.name,g.name+' ('+(g.kind||g.type)+')'); }); opt(s,'','Other / not listed'); opt(s,'__new','+ Add new kitchen item…');
     var r=$('lrub'); r.innerHTML=''; opt(r,'','No saved rub / other');
     rubs.items.filter(function(x){ return (x.type||'Rub')==='Rub'; }).sort(function(a,b){ return (a.name||'').localeCompare(b.name||''); }).forEach(function(x){ opt(r,x.name); });
     opt(r,'__new','+ Add new rub…');
@@ -1519,7 +1536,7 @@ body.noNav #toast{bottom:20px}
     var p=el('div','panel'), opts=gear.items.filter(function(g){ return r.cookers.indexOf(g.type)>-1; });
     var cap=el('div','pcap','Cook this on…'); cap.style.marginTop='0'; p.appendChild(cap);
     var sel=el('select'), note=el('p','fine');
-    opts.forEach(function(g){ var o=el('option',null,g.name+' ('+g.type+')'); o.value=g.name; sel.appendChild(o); });
+    opts.forEach(function(g){ var o=el('option',null,g.name+' ('+(g.kind||g.type)+')'); o.value=g.name; sel.appendChild(o); });
     function cur(){ var g=opts.filter(function(x){ return x.name===sel.value; })[0]; return g?g.type:r.cookers[0]; }
     function show(){
       var type=cur(), a=adaptFor(r,type);
@@ -1694,8 +1711,9 @@ body.noNav #toast{bottom:20px}
     var gearK=kind.indexOf('gear')===0;
     $('qat').textContent={'gear-cooker':'New kitchen item','gear-probe':'New probe or thermometer','rub':'New rub','sauce':'New sauce or marinade'}[kind];
     var t=$('qt'); t.innerHTML='';
-    (gearK?GEAR_TYPES:(kind==='rub'?['Rub']:['Sauce','Marinade','Mop / spritz','Brine','Other'])).forEach(function(x){ opt(t,x); });
-    t.value=kind==='gear-probe'?'Probe / thermometer':(kind==='gear-cooker'?'Smoker':(kind==='rub'?'Rub':'Sauce'));
+    if(gearK){ fillKinds(t,kind==='gear-probe'?function(c){ return c==='Probe / thermometer'; }:function(c){ return c!=='Probe / thermometer'; }); t.selectedIndex=0; }
+    else { (kind==='rub'?['Rub']:['Sauce','Marinade','Mop / spritz','Brine','Other']).forEach(function(x){ opt(t,x); }); t.value=kind==='rub'?'Rub':'Sauce'; }
+    $('qnl').textContent=gearK?'Brand & model':'Name';
     $('qn').value=''; $('qd').value='';
     $('qdl').textContent=gearK?'Details (optional)':'Ingredients (optional, add the full recipe later in Rubs & Sauces)';
     $('qd').placeholder=gearK?'Fuel, size, notes':'e.g. 2 tbsp salt, 2 tbsp pepper…';
@@ -1713,7 +1731,7 @@ body.noNav #toast{bottom:20px}
     var name=$('qn').value.trim(); if(!name) return;
     var gearK=c.kind.indexOf('gear')===0, type=$('qt').value, d=$('qd').value.trim(), store=gearK?gear:rubs;
     var exist=store.items.filter(function(x){ return (x.name||'').toLowerCase()===name.toLowerCase(); })[0];
-    var item=exist||(gearK?{id:uid(),created:Date.now(),name:name,type:type,note:d}:{id:uid(),created:Date.now(),name:name,type:type,ing:d,meat:'',sit:'',notes:''});
+    var item=exist||(gearK?{id:uid(),created:Date.now(),name:name,type:catOf(type),kind:type,note:d}:{id:uid(),created:Date.now(),name:name,type:type,ing:d,meat:'',sit:'',notes:''});
     (exist?Promise.resolve(true):store.put(item)).then(function(ok){ if(ok===false) return; qaClose(); qaApply(c,item.name); });
   });
   $('qc').onclick=qaClose;
