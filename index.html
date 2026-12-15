@@ -102,6 +102,16 @@ summary{cursor:pointer;color:var(--primary);font:600 14px var(--font-ui)}
 .big{font:700 24px var(--font-ui);color:var(--ember);margin:6px 0}
 .qb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .qb button,.bar button{min-height:var(--tap);border:1px solid var(--primary);background:var(--card);color:var(--primary);border-radius:var(--radius-sm);font:600 14px var(--font-ui);cursor:pointer;padding:6px}
+.qb button small{display:block;font:600 11px var(--font-ui);color:var(--mute);margin-top:2px}
+.qb button.just{background:var(--primary);color:var(--on);border-color:var(--primary)}.qb button.just small{color:var(--on)}
+.lcap{font:13px/1.4 var(--font-ui);color:var(--mute);margin:10px 0 0}
+.lsave{font:12px var(--font-ui);color:var(--mute);margin:6px 0 0}
+.evrow{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.evrow .evt{flex:1;min-width:0;font:14px/1.4 var(--font-ui)}
+.evrow .evt b{color:var(--ink)}
+.evbtn{background:none;border:0;color:var(--primary);font:600 13px var(--font-ui);min-height:36px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.evedit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.evedit input{margin:0;flex:1 1 110px}
 .qb button:active,.bar button:active{background:var(--primary);color:var(--on)}
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .bar button.pri{background:var(--primary);color:var(--on)}
@@ -534,7 +544,7 @@ body.noNav #bkAsk{bottom:20px}
 <div id="bkAsk" class="hide" role="dialog" aria-label="Back up your journal"></div>
 <div id="toast" class="hide"></div>
 
-<script src="recipes.js"></script>
+<script src="recipes.js?v=1.8"></script>
 <script>
 (function(){
   var claude={use:function(){return Promise.resolve(null);}};
@@ -1182,7 +1192,7 @@ body.noNav #bkAsk{bottom:20px}
   var REMS = ['Check temp','Wrap','Baste','Flip','Add fuel','Spritz','Pull / probe test'];
   var REMACT = {'Check temp':'Temp check','Wrap':'Wrapped','Baste':'Basted','Flip':'Flipped','Add fuel':'Added fuel','Spritz':'Spritzed'};
   ACTIONS.forEach(function(a){ REMACT[a]=a; });
-  var openIn = {}, alerting = {}, lastBeep = 0, lsrc = null, lsteps = [], lrestTouched = false, lplanData = null, toastTimer = null, AC = null, wl = null;
+  var flash = {}, tlClosed = {}, evEdit = {}, openIn = {}, alerting = {}, lastBeep = 0, lsrc = null, lsteps = [], lrestTouched = false, lplanData = null, toastTimer = null, AC = null, wl = null;
 
   function localISO(d){ d=d||new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function hm(ts){ var d=new Date(ts); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
@@ -1194,7 +1204,7 @@ body.noNav #bkAsk{bottom:20px}
   }
   function dispName(c){ return c.meat && c.title && c.title.toLowerCase()!==c.meat.toLowerCase() ? c.meat+' — '+c.title : (c.meat||c.title||'Cook'); }
   function getLive(id){ return live.items.filter(function(x){ return x.id===id; })[0]; }
-  function upd(id,fn){ var c=getLive(id); if(!c) return Promise.resolve(); var n=Object.assign({},c); fn(n); return live.put(n); }
+  function upd(id,fn){ var c=getLive(id); if(!c) return Promise.resolve(); var n=Object.assign({},c); fn(n); n.savedTs=Date.now(); return live.put(n); }
   function tempVal(v){ v=(v||'').trim(); return /^\d+(\.\d+)?$/.test(v) ? v+'°F' : v; }
   function pref(k,d){ try{ var v=localStorage.getItem('el-'+k); return v==null?d:v==='1'; }catch(e){ return d; } }
   function setPref(k,v){ try{ localStorage.setItem('el-'+k,v?'1':'0'); }catch(e){} }
@@ -1363,7 +1373,7 @@ body.noNav #bkAsk{bottom:20px}
 
   // ---- stamping actions, rest, finish ----
   function stamp(id,ev){
-    var t=Date.now(), e=Object.assign({t:t,at:hm(t)},ev);
+    var t=Date.now(), e=Object.assign({t:t,at:hm(t)},ev); flash[id+'|'+e.action]=t; setTimeout(renderLive,2100);
     upd(id,function(n){ n.events=(n.events||[]).concat([e]); });
     toast(e.action+' stamped at '+fmtTime(e.at),function(){ upd(id,function(n){ n.events=(n.events||[]).filter(function(x){ return x.t!==t; }); }); });
   }
@@ -1389,7 +1399,7 @@ body.noNav #bkAsk{bottom:20px}
     var ck=$('cooker'), has=Array.prototype.some.call(ck.options,function(o){ return o.value===c.cooker && c.cooker; });
     ck.value=has?c.cooker:'__other'; $('cookerOther').value=has?'':(c.cooker||''); ck.onchange();
     sauces=(c.sauces||[]).slice(); drawSauces(); setSauce(''); setPick($('probe'),c.probe||''); setRub(c.rub||'');
-    rating=0; drawStars(); pend=(c.events||[]).slice(); drawPend(); startPh=null; finalPh=[]; drawPForm(); showTemps();
+    rating=0; drawStars(); pend=(c.events||[]).slice(); drawPend(); startPh=null; finalPh=(c.photos||[]).slice(); drawPForm(); showTemps();
     var lt=$('lt'); lt.innerHTML='';
     lt.appendChild(el('div',null,'Finishing your live cook: '+dispName(c))).style.fontWeight='700';
     lt.appendChild(el('div',null,'Times and actions are filled in. Add a rating, notes and photos, then tap Save entry.')).style.marginTop='6px';
@@ -1498,11 +1508,52 @@ body.noNav #bkAsk{bottom:20px}
     p.appendChild(inp); p.appendChild(save); setTimeout(function(){ inp.focus(); },0);
     return p;
   }
+  function liveShots(c){
+    var w=el('div'), ids=c.photos||[];
+    if(ids.length){ var g=el('div','pgrid'); ids.forEach(function(id){ g.appendChild(pth(id,function(){ upd(c.id,function(n){ n.photos=(n.photos||[]).filter(function(x){ return x!==id; }); }); })); }); w.appendChild(g); }
+    w.appendChild(pickPhotos('+ Add photo',true,function(id){ upd(c.id,function(n){ n.photos=(n.photos||[]).concat([id]); }); }));
+    return w;
+  }
+  function evLabel(e,start){ return [atLabel(e.at,start),e.temp,e.ct?'Cooker '+e.ct:'',e.action].filter(Boolean).join(' · ')+(e.note?' — '+e.note:''); }
+  function liveTimeline(c){
+    var evs=(c.events||[]).slice().sort(function(a,b){ return b.t-a.t; });
+    var det=document.createElement('details'); det.open=!tlClosed[c.id]; det.addEventListener('toggle',function(){ tlClosed[c.id]=!det.open; });
+    det.appendChild(el('summary',null,'Timeline ('+(evs.length+1)+')'));
+    evs.forEach(function(e){
+      var row=el('div','evrow'), tx=el('div','evt'); tx.appendChild(el('b',null,evLabel(e,c.startAt)));
+      if(e.photo){ var pg=el('div','pgrid'); pg.appendChild(pth(e.photo)); tx.appendChild(pg); }
+      row.appendChild(tx);
+      var ed=el('button','evbtn','Edit'); ed.type='button'; ed.onclick=function(){ evEdit[c.id]=evEdit[c.id]===e.t?null:e.t; renderLive(); };
+      var x=el('button','ckx','×'); x.type='button'; x.setAttribute('aria-label','Remove '+e.action); x.style.position='static';
+      x.onclick=function(){ var keep=Object.assign({},e); upd(c.id,function(n){ n.events=(n.events||[]).filter(function(q){ return q.t!==e.t; }); }); toast('Removed '+e.action,function(){ upd(c.id,function(n){ n.events=(n.events||[]).concat([keep]); }); }); };
+      row.appendChild(ed); row.appendChild(x); det.appendChild(row);
+      if(evEdit[c.id]===e.t){
+        var box=el('div','evedit'), ti=el('input'); ti.type='time'; ti.value=hm(e.t); ti.setAttribute('aria-label','Time for '+e.action);
+        var no=el('input'); no.placeholder='Note (optional)'; no.value=e.note||''; no.setAttribute('aria-label','Note');
+        box.appendChild(ti); box.appendChild(no);
+        box.appendChild(btn('Save','pri',function(){
+          var parts=(ti.value||'').split(':'); if(parts.length<2) return;
+          var d=new Date(e.t); d.setHours(+parts[0],+parts[1],0,0); var nt=d.getTime();
+          upd(c.id,function(n){ n.events=(n.events||[]).map(function(q){ if(q.t!==e.t) return q; var m=Object.assign({},q,{t:nt,at:hm(nt)}); if(no.value.trim()) m.note=no.value.trim(); else delete m.note; return m; }); });
+          evEdit[c.id]=null; toast('Updated '+e.action);
+        }));
+        box.appendChild(btn('Cancel','',function(){ evEdit[c.id]=null; renderLive(); }));
+        det.appendChild(box);
+      }
+    });
+    var first=el('div','evrow'), ft=el('div','evt'); ft.appendChild(el('b',null,fmtTime(c.startAt)+' · Started')); first.appendChild(ft); det.appendChild(first);
+    return det;
+  }
   function liveCard(c){
     var card=el('div','entry live');
     card.appendChild(el('h2',null,dispName(c)));
     var meta=[c.cooker,c.temp,c.weight,c.rub&&('Rub: '+c.rub)].filter(Boolean).join(' · '); if(meta) card.appendChild(el('div','meta',meta));
     var st=el('div','lstat'); card.appendChild(st);
+    card.appendChild(el('div','lsave','Saved on this device · '+fmtTs(c.savedTs||c.created||c.startTs||Date.now())));
+    if(c.status==='cooking'&&!c.bkHide&&pref('bk-nag',true)&&Date.now()-(c.startTs||Date.now())>3*3600000&&Date.now()-lastBackup()>12*3600000){
+      var nb=el('div','tcard'); nb.appendChild(el('div',null,'Long cook? Back up your journal now, so nothing is lost if your phone is cleared.')); var nr=el('div','bar');
+      nr.appendChild(btn('Back up now','pri',function(){ $('bkBtn').onclick(); })); nr.appendChild(btn('Not now','',function(){ upd(c.id,function(n){ n.bkHide=true; }); })); nb.appendChild(nr); card.appendChild(nb);
+    }
     function sline(h,node){ var d=el('div'); if(h) d.appendChild(el('b',null,h+' ')); d.appendChild(typeof node==='string'?document.createTextNode(node):node); st.appendChild(d); }
 
     if(c.status==='planned'){
@@ -1535,13 +1586,23 @@ body.noNav #bkAsk{bottom:20px}
       bar2.appendChild(btn('Temp check','pri',function(){ openIn[c.id]=openIn[c.id]==='temp'?null:'temp'; renderLive(); }));
       bar2.appendChild(btn('Pulled · rest','emb',function(){ openIn[c.id]=openIn[c.id]==='pull'?null:'pull'; renderLive(); }));
       card.appendChild(bar2);
+      card.appendChild(el('p','lcap','Tap any button to log it with the current time. It shows up in the timeline below.'));
       var qb=el('div','qb');
-      QUICK.forEach(function(a){ qb.appendChild(btn(a,'',function(){ audio(); stamp(c.id,{action:a}); })); });
+      QUICK.forEach(function(a){
+        var evs=(c.events||[]).filter(function(e){ return e.action===a; }), last=evs.reduce(function(m,e){ return !m||e.t>m.t?e:m; },null);
+        var just=flash[c.id+'|'+a]&&Date.now()-flash[c.id+'|'+a]<2000;
+        var b=el('button',just?'just':null); b.type='button'; b.appendChild(document.createTextNode(just?'✓ '+a:a));
+        if(last){ var sm=document.createElement('small'); sm.textContent='×'+evs.length+' · '+fmtTime(last.at); b.appendChild(sm); }
+        b.setAttribute('aria-label',a+(last?', logged '+evs.length+' time'+(evs.length===1?'':'s')+', last at '+fmtTime(last.at):''));
+        b.onclick=function(){ audio(); stamp(c.id,{action:a}); }; qb.appendChild(b);
+      });
       qb.appendChild(btn('Cooker temp','',function(){ openIn[c.id]=openIn[c.id]==='ct'?null:'ct'; renderLive(); }));
       qb.appendChild(btn('Note','',function(){ openIn[c.id]=openIn[c.id]==='note'?null:'note'; renderLive(); }));
       card.appendChild(qb);
     }
     if(openIn[c.id] && openIn[c.id]!=='rem') card.appendChild(inline(c,openIn[c.id]));
+    if(c.status==='cooking'||c.status==='resting') card.appendChild(liveShots(c));
+    if(c.status==='cooking'||c.status==='resting') card.appendChild(liveTimeline(c));
 
     card.appendChild(recipeBlock(c));
     // reminders on this cook
@@ -1557,13 +1618,6 @@ body.noNav #bkAsk{bottom:20px}
     card.appendChild(btn(openIn[c.id]==='rem'?'Close':'+ Reminder','add',function(){ openIn[c.id]=openIn[c.id]==='rem'?null:'rem'; renderLive(); }));
     if(openIn[c.id]==='rem') card.appendChild(inline(c,'rem'));
 
-    // timeline
-    var evs=(c.events||[]);
-    if(evs.length){
-      var det=document.createElement('details'); det.appendChild(el('summary',null,'Timeline ('+evs.length+')'));
-      evs.slice().reverse().forEach(function(e){ det.appendChild(checkLine(e,function(){ upd(c.id,function(n){ n.events=(n.events||[]).filter(function(x){ return x!==e && x.t!==e.t; }); }); },c.startAt)); });
-      card.appendChild(det);
-    }
     var foot=el('div');
     if(c.status==='cooking') foot.appendChild(btn('Finish without rest','del',function(){ upd(c.id,function(n){ n.pulledTs=Date.now(); }); setTimeout(function(){ finishLive(getLive(c.id)); },0); }));
     var dd2=btn('Discard this cook','del',function(){ if(dd2.dataset.sure){ live.del(c.id); } else { dd2.dataset.sure='1'; dd2.textContent='Tap again to discard'; } }); dd2.style.marginLeft='16px';
@@ -1943,8 +1997,9 @@ body.noNav #bkAsk{bottom:20px}
 
 
   // ---- Version ----
-  var APP_VERSION='1.7', APP_BUILD='December 14, 2026';
+  var APP_VERSION='1.8', APP_BUILD='December 14, 2026';
   var CHANGELOG=[
+    ['1.8','Live cook: add photos while you cook, see the time and count on every button, a timeline that is always visible with editable times, and a Saved on this device note. A backup reminder on long cooks. 11 new recipes published (rotisserie chicken, BBQ thighs and breasts, fish and vegetarian), with cover and rest steps. Updates now load right away.'],
     ['1.7','Slimmer Getting started. Clearer tabs in My Kitchen Setup. Rotisserie option for grills and smokers, plus stand-alone rotisseries. Smarter What can I make? that understands cuts like chicken breast and BBQ sauce. More recipes, including rotisserie chicken, BBQ thighs and breasts, fish and vegetarian dishes.'],
     ['1.6','My Kitchen Setup now has three tabs (Kitchen gear, Target temps, On hand goods) with a pantry and shopping list. Edit kitchen items. Share EmberLog and your own recipes as a link, a picture card with a QR code, or text. Welcome card for new users. Tap the logo to go to the Log tab. Bigger doneness guide labels.'],
     ['1.5','What can I make? on Full Recipes: type what you have, your time and your equipment and get matching recipe ideas.'],

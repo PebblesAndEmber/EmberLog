@@ -57,7 +57,7 @@ window.EMBER_RECIPES = [
     {t:'Return the wrapped ribs to the smoker for about 1.5 hours.',off:null},
     {t:'Unwrap, brush with sauce and put back for 20–30 minutes until it sets and turns tacky.',off:270,rem:'Unwrap, sauce and finish'},
     {t:'Check for doneness: the rack should bend and the surface crack when you pick it up with tongs, and a probe should slide in easily (about 195–203°F).',off:300,rem:'Check doneness: bend test and probe'},
-    {t:'Rest for 10 minutes, then slice between the bones.',off:null}],
+    {t:'Cover loosely with foil and rest for 10 minutes, then slice between the bones.',off:null}],
   notes:'Pork is safe at 145°F, but ribs need to go much higher to get tender. Trust the bend test and the probe more than the clock.',
   adapt:{
     'Grill':{note:'Cook over indirect heat at 250°F with wood chunks on the coals, with the ribs on the cool side. Wrap and sauce the same way.',tempF:250,mul:1},
@@ -74,7 +74,7 @@ window.EMBER_RECIPES = [
     {t:'Put the turkey on skin side up, with the thick breast pointing away from the hottest part of the cooker.',off:0},
     {t:'Check the temperature of the breast and the thigh, away from the bone, after 2 hours.',off:120,rem:'Temp check: breast and thigh'},
     {t:'Pull the turkey when the breast reaches 160°F. It will climb to 165°F while it rests. Thighs are best at 175°F or higher.',off:150,rem:'Temp check: pull the breast at 160°F, thighs 175°F+'},
-    {t:'Rest for 30 minutes before carving.',off:null}],
+    {t:'Cover loosely with foil and rest for 30 minutes before carving.',off:null}],
   notes:'165°F is the safe minimum in every part of the bird. If the skin is not crisp enough, raise the cooker to 400°F for the last 10–15 minutes.',
   adapt:{
     'Grill':{note:'Use indirect heat with the bird on the cool side, about 275°F, with a few wood chunks on the coals. Rotate once halfway.',tempF:275,mul:1},
@@ -91,7 +91,7 @@ window.EMBER_RECIPES = [
     {t:'Put the chicken on breast side up.',off:0},
     {t:'Check the temperature of the breast and the thigh, away from the bone, after about 90 minutes.',off:90,rem:'Temp check: breast and thigh'},
     {t:'Pull when the breast is 160°F (it rises to 165°F as it rests) and the thighs are 175°F or higher.',off:120,rem:'Pull when the breast hits 160°F and thighs hit 175°F+'},
-    {t:'Rest for 15 minutes, then carve.',off:null}],
+    {t:'Cover loosely with foil and rest for 15 minutes, then carve.',off:null}],
   notes:'165°F is the safe minimum. Dark meat tastes best at 175°F and higher.',
   adapt:{
     'Grill':{note:'Cook over indirect heat at about 275°F, with a few wood chunks on the coals. Keep the lid closed.',tempF:275,mul:1},
@@ -125,7 +125,7 @@ window.EMBER_RECIPES = [
     {t:'Smoke the tri-tip until the internal temp reaches 115°F.',off:0},
     {t:'Check the temperature after about 40 minutes. Most reach 115°F in 40–55 minutes.',off:40,rem:'Temp check: take it off at 115°F, then sear'},
     {t:'At 115°F, take it off the smoker. If your smoker can go hot, crank it up to its highest setting and sear the tri-tip right on the grate. If not, sear on a very hot grill, a sear plate or a griddle. Give each side 1–2 minutes until it has a dark crust. It will climb to about 130–135°F for medium-rare.',off:null},
-    {t:'Rest for 10 minutes. Slice thin against the grain. The grain changes direction in the middle of the cut, so cut the two halves separately.',off:null}],
+    {t:'Cover loosely with foil and rest for 10 minutes. Slice thin against the grain. The grain changes direction in the middle of the cut, so cut the two halves separately.',off:null}],
   notes:'Pulling at 115°F leaves room for the sear to carry it to about 130–135°F (medium-rare). Check it with your thermometer after the sear. The USDA safe minimum for beef steaks and roasts is 145°F with a 3-minute rest, so medium-rare is a personal choice.',
   adapt:{
     'Grill':{note:'Bank the coals to one side. Cook on the cool side with the lid closed until 115°F, then sear over the hot side or on a sear plate.',tempF:250,mul:1},
@@ -178,7 +178,7 @@ window.EMBER_RECIPES = [
     {t:'Put the salmon on the smoker skin side down, with a light grinding of pepper.',off:0},
     {t:'Check the thickest part after 45 minutes. The USDA safe temperature for fish is 145°F.',off:45,rem:'Temp check: salmon should reach 145°F'},
     {t:'Pull at 145°F. It should flake easily. Some prefer to pull a little earlier, at 140°F, for a softer texture.',off:null},
-    {t:'Rest for 5 minutes. Serve warm or chilled.',off:null}],
+    {t:'Cover loosely with foil and rest for 5 minutes. Serve warm or chilled.',off:null}],
   notes:'The white protein that seeps out is harmless. A shorter brine and a dry surface help prevent it.',
   adapt:{
     'Grill':{note:'Use indirect heat at about 225°F with a foil packet of wood chips on the coals, and keep the lid closed.',tempF:225,mul:1},
@@ -204,78 +204,78 @@ window.EMBER_RECIPES = [
 }
 ,
 {
-  id:'pe-bbq-thighs', approved:false, title:'BBQ Chicken Thighs', meat:'Chicken Thighs',
+  id:'pe-bbq-thighs', approved:true, title:'BBQ Chicken Thighs', meat:'Chicken Thighs',
   summary:'Juicy bone-in thighs with crisp skin and a sticky Dr. Pebbles glaze.',
   cookers:['Smoker','Grill','Oven'], tempF:300, cookMin:80, restMin:10, serves:'4 (8 thighs)', wood:'Apple, cherry or pecan',
   drPebbles:true, sauceNote:'Brush on Dr. Pebbles BBQ Sauce in the last 10–15 minutes, one or two coats.',
   ingredients:['8 bone-in, skin-on chicken thighs (about 3 lb)','1 tbsp kosher salt','1 tbsp brown sugar','2 tsp paprika, 1 tsp garlic powder, 1 tsp onion powder, 1 tsp black pepper','1 tbsp oil','1 cup Dr. Pebbles BBQ Sauce'],
-  prep:['Pat the thighs very dry. Trim any loose, overhanging skin.','Mix the salt, sugar and spices. Rub the oil on the thighs, then the seasoning on both sides. For crisper skin, rest them uncovered on a rack in the fridge for 1 hour or longer.','Heat the cooker to 300°F, set up for indirect heat.'],
+  prep:['Pat the thighs very dry. Trim any loose, overhanging skin.','Mix the salt, sugar and spices. Rub the oil on the thighs, then the seasoning on both sides. For crisper skin, rest them uncovered on a rack in the fridge for 1 hour or longer.','Heat the smoker or grill to 300°F, set up for indirect heat.'],
   steps:[
-    {t:'Put the thighs skin side up on the cooker, with space between them.',off:0},
+    {t:'Put the thighs skin side up on the smoker or grill, with space between them.',off:0},
     {t:'Check the temperature of the thickest thigh, away from the bone, after about an hour.',off:60,rem:'Temp check: thighs are done at 175°F or higher'},
     {t:'When the thighs reach about 165°F, brush on the first coat of sauce. Close the lid.',off:65,rem:'Brush on the first coat of sauce'},
     {t:'Brush on a second coat after 5–10 minutes. Pull when the thighs reach 175–185°F and the sauce is tacky, not burnt.',off:75,rem:'Pull the thighs at 175–185°F'},
-    {t:'Rest for 10 minutes before serving.',off:null}],
+    {t:'Cover loosely with foil and rest for 10 minutes before serving.',off:null}],
   notes:'165°F is the safe minimum, but dark meat is tender and not rubbery at 175–185°F. Sauce has sugar, so add it late to keep it from burning.',
   adapt:{
     'Grill':{note:'Cook over indirect heat at 300°F with the lid closed. Flip once or twice to keep the skin from burning, then sauce at the end.',tempF:300,mul:1},
     'Oven':{note:'Roast on a rack over a sheet pan at 400°F for 40–50 minutes, then sauce and finish 10 minutes. No smoke flavor, but crisp skin.',tempF:400,mul:0.6}}
 },
 {
-  id:'pe-bbq-breasts', approved:false, title:'BBQ Chicken Breasts', meat:'Chicken Breasts',
+  id:'pe-bbq-breasts', approved:true, title:'BBQ Chicken Breasts', meat:'Chicken Breasts',
   summary:'Brined, so the breasts stay juicy, then glazed with Dr. Pebbles BBQ Sauce.',
   cookers:['Grill','Smoker','Oven'], tempF:350, cookMin:40, restMin:10, serves:'4', wood:'Apple or cherry (a light touch)',
   drPebbles:true, sauceNote:'Brush on Dr. Pebbles BBQ Sauce in the last 8–10 minutes.',
   ingredients:['4 chicken breasts, about 8 oz each (bone-in or boneless)','Brine: 4 cups water and 3 tbsp kosher salt','1 tbsp oil','1 tsp paprika, 1 tsp garlic powder, 1/2 tsp black pepper','3/4 cup Dr. Pebbles BBQ Sauce'],
-  prep:['Stir the salt into the water until it dissolves. Submerge the chicken and refrigerate for 30–60 minutes (no longer, or the texture turns spongy).','Rinse and pat dry. Rub with oil and the seasonings.','Heat the cooker to 350°F, set up for indirect heat. Even-thickness breasts cook more evenly, so pound thick ends gently if needed.'],
+  prep:['Stir the salt into the water until it dissolves. Submerge the chicken and refrigerate for 30–60 minutes (no longer, or the texture turns spongy).','Rinse and pat dry. Rub with oil and the seasonings.','Heat the grill to 350°F, set up for indirect heat. Even-thickness breasts cook more evenly, so pound thick ends gently if needed.'],
   steps:[
-    {t:'Put the breasts on the cooker, skin side up if they have skin.',off:0},
+    {t:'Put the breasts on the grill, skin side up if they have skin.',off:0},
     {t:'Start checking at about 25 minutes. Use the thickest part of the breast.',off:25,rem:'Temp check: pull at 160°F'},
     {t:'When the breasts reach about 150°F, brush on sauce and close the lid.',off:30,rem:'Brush on the sauce'},
     {t:'Pull at 160°F. The temperature coasts up to 165°F as the chicken rests.',off:38,rem:'Pull the chicken at 160°F'},
-    {t:'Rest for 10 minutes, then slice across the grain.',off:null}],
+    {t:'Cover loosely with foil and rest for 10 minutes, then slice across the grain.',off:null}],
   notes:'165°F is the safe final temperature. Pulling at 160°F and resting gets you there without drying out lean breast meat. Brushing sauce too early burns the sugar.',
   adapt:{
     'Smoker':{note:'Cook at 275–325°F. It takes a bit longer and picks up more smoke. Pull at 160°F, then rest.',tempF:300,mul:1.4},
     'Oven':{note:'Roast at 400°F on a rack for 22–30 minutes, sauce in the last 8 minutes. No smoke flavor.',tempF:400,mul:0.7}}
 },
 {
-  id:'pe-rotisserie-chicken', approved:false, title:'Rotisserie Chicken', meat:'Whole Chicken', needsRot:true,
+  id:'pe-rotisserie-chicken', approved:true, title:'Rotisserie Chicken', meat:'Whole Chicken', needsRot:true,
   summary:'A whole bird turning on the spit. Self-basting, golden and very juicy.',
   cookers:['Smoker','Grill','Rotisserie'], tempF:350, cookMin:100, restMin:15, serves:'4', wood:'Apple, cherry or pecan (optional)',
   drPebbles:true, sauceNote:'For a glaze, brush with Dr. Pebbles BBQ Sauce in the last 10 minutes.',
   ingredients:['1 whole chicken, 4–5 lb','1 tbsp kosher salt','2 tbsp oil or softened butter','Rub: 2 tsp paprika, 1 tsp garlic powder, 1 tsp onion powder, 1 tsp black pepper, 1/2 tsp dried thyme','1 lemon and a few garlic cloves, optional, for the cavity','Butcher twine'],
-  prep:['Pat the chicken completely dry. Salt it and leave it uncovered in the fridge for several hours or overnight for the best skin.','Truss the bird: tie the legs together and tuck the wing tips, so nothing flaps or burns while it turns.','Slide it onto the spit, centered and tight, and lock it in with the forks. It should spin smoothly and not wobble.','Heat the cooker to 350°F. On a grill, set up indirect heat with a drip pan under the bird. Rub the bird with the oil and seasoning.'],
+  prep:['Pat the chicken completely dry. Salt it and leave it uncovered in the fridge for several hours or overnight for the best skin.','Truss the bird: tie the legs together and tuck the wing tips, so nothing flaps or burns while it turns.','Slide it onto the spit, centered and tight, and lock it in with the forks. It should spin smoothly and not wobble.','Heat the grill or smoker to 350°F. On a grill, set up indirect heat with a drip pan under the bird. Rub the bird with the oil and seasoning.'],
   steps:[
     {t:'Mount the spit and start the rotisserie motor. Close the lid.',off:0},
     {t:'Check the temperature after about 75 minutes. Check the breast and the thigh, away from the bone.',off:75,rem:'Temp check: breast and thigh'},
     {t:'Pull when the breast is 165°F and the thighs are 175°F or higher. Total time is usually 1 1/2 to 2 hours.',off:100,rem:'Pull the chicken: breast 165°F, thighs 175°F+'},
-    {t:'Rest on the spit for 5 minutes, then take it off and rest 10 more minutes before carving.',off:null}],
+    {t:'Rest on the spit for 5 minutes, then take it off, cover loosely with foil, and rest 10 more minutes before carving.',off:null}],
   notes:'Balance matters. If the bird wobbles on the spit, the motor strains and it cooks unevenly. Keep your hands and sleeves clear of the turning spit, and use heat-safe gloves to handle it.',
   adapt:{
     'Grill':{note:'Use the rotisserie burner or set coals on both sides with a drip pan in the middle. Keep the lid closed and the heat around 350°F.',tempF:350,mul:1},
     'Rotisserie':{note:'Follow the heat and time guide for your unit. Most run at around 350°F. Cook until the breast is 165°F and the thighs 175°F.',tempF:350,mul:1}}
 },
 {
-  id:'pe-cedar-salmon', approved:false, title:'Cedar Plank Salmon', meat:'Salmon',
+  id:'pe-cedar-salmon', approved:true, title:'Cedar Plank Salmon', meat:'Salmon',
   summary:'Salmon steamed gently on a hot cedar plank, with a sweet maple and mustard glaze.',
   cookers:['Grill','Smoker','Oven'], tempF:400, cookMin:25, restMin:3, serves:'4', wood:'Cedar plank (soaked)',
   drPebbles:false,
   ingredients:['1 untreated cedar plank, about 6 x 14 inches (made for cooking)','1.5–2 lb salmon fillet, skin on','Glaze: 2 tbsp maple syrup, 2 tbsp Dijon mustard, 1 tbsp soy sauce, 1 tsp minced garlic','Salt and black pepper','Lemon wedges and chopped chives for serving'],
-  prep:['Soak the plank in water for at least 1 hour, weighted so it stays under.','Whisk the glaze. Pat the salmon dry and season with salt and pepper.','Heat the cooker to 400°F with direct and indirect zones.'],
+  prep:['Soak the plank in water for at least 1 hour, weighted so it stays under.','Whisk the glaze. Pat the salmon dry and season with salt and pepper.','Heat the grill to 400°F with direct and indirect zones.'],
   steps:[
     {t:'Set the plank on the hot grates for 3–4 minutes until it crackles and starts to smoke. Flip it.',off:0},
     {t:'Place the salmon skin side down on the plank. Brush on half the glaze. Move the plank to the indirect zone and close the lid.',off:5},
     {t:'Brush on the rest of the glaze after 10 minutes. Keep a spray bottle of water handy in case the plank flares up.',off:15,rem:'Brush on the rest of the glaze'},
     {t:'Check at 20 minutes. The USDA safe temperature is 145°F. Many people prefer to pull at 130–135°F for a softer, more tender fillet.',off:20,rem:'Temp check: salmon is done at 145°F (130–135°F if you like it softer)'},
-    {t:'Rest for 3 minutes on the plank. Serve with lemon and chives.',off:null}],
+    {t:'Cover loosely with foil and rest for 3 minutes on the plank. Serve with lemon and chives.',off:null}],
   notes:'Use plain, untreated cedar planks sold for cooking, not building lumber. Never leave a smoking plank unattended. A plank can catch fire, so keep water nearby.',
   adapt:{
     'Smoker':{note:'Run the smoker at 400°F if it can get there. Soak the plank and cook as written. If your smoker tops out lower, cook at 350°F for about 30 minutes.',tempF:400,mul:1},
     'Oven':{note:'Soak the plank and bake at 400°F for 15–20 minutes, to 145°F. Place the plank on a sheet pan in case it chars.',tempF:400,mul:0.8}}
 },
 {
-  id:'pe-shrimp-skewers', approved:false, title:'Grilled Shrimp Skewers', meat:'Shrimp',
+  id:'pe-shrimp-skewers', approved:true, title:'Grilled Shrimp Skewers', meat:'Shrimp',
   summary:'Garlicky lemon shrimp, charred and ready in under 10 minutes.',
   cookers:['Grill','Griddle','High butane burner'], tempF:450, cookMin:8, restMin:1, serves:'4', wood:'',
   drPebbles:true, sauceNote:'For a sweet-smoky twist, brush Dr. Pebbles BBQ Sauce on in the last minute.',
@@ -291,7 +291,7 @@ window.EMBER_RECIPES = [
     'High butane burner':{note:'Use a very hot cast iron pan or flat plate on the burner, and work in batches.',tempF:450,mul:1}}
 },
 {
-  id:'pe-smoked-trout', approved:false, title:'Smoked Trout', meat:'Trout',
+  id:'pe-smoked-trout', approved:true, title:'Smoked Trout', meat:'Trout',
   summary:'Brined, air-dried and slow smoked until flaky. Great warm, or flaked into dip.',
   cookers:['Smoker','Grill'], tempF:200, cookMin:120, restMin:10, serves:'4', wood:'Alder, apple or cherry',
   drPebbles:false,
@@ -300,14 +300,14 @@ window.EMBER_RECIPES = [
   steps:[
     {t:'Brush the trout lightly with oil and put them on the smoker.',off:0},
     {t:'Check the thickest part after 90 minutes. The USDA safe temperature for fish is 145°F.',off:90,rem:'Temp check: trout should reach 145°F'},
-    {t:'Pull at 145°F, when the flesh flakes easily. Rest 10 minutes.',off:120,rem:'Pull the trout at 145°F'},
+    {t:'Pull at 145°F, when the flesh flakes easily. Cover loosely with foil and rest 10 minutes.',off:120,rem:'Pull the trout at 145°F'},
     {t:'Serve warm, or chill and flake into a dip or salad. Keep leftovers refrigerated and eat within 3–4 days.',off:null}],
   notes:'Trout is delicate, so keep the heat low. The brine and the tacky surface (pellicle) help the smoke stick and keep the fish moist.',
   adapt:{
     'Grill':{note:'Use indirect heat at about 200–225°F with a foil packet of wood chips on the coals. Keep the lid closed and check at 60–75 minutes.',tempF:225,mul:0.8}}
 },
 {
-  id:'pe-whole-fish', approved:false, title:'Grilled Whole Fish', meat:'Whole Fish',
+  id:'pe-whole-fish', approved:true, title:'Grilled Whole Fish', meat:'Whole Fish',
   summary:'A whole branzino or snapper with lemon and herbs. Crisp skin and moist, flaky meat.',
   cookers:['Grill','Oven'], tempF:450, cookMin:18, restMin:3, serves:'2 (two 1–1.5 lb fish)', wood:'',
   drPebbles:false,
@@ -317,13 +317,13 @@ window.EMBER_RECIPES = [
     {t:'Place the fish on the grill over direct heat and leave them alone.',off:0},
     {t:'Cook 7–9 minutes, until the skin releases from the grates easily. If it sticks, give it another minute. Flip carefully with a wide spatula.',off:8,rem:'Flip the fish'},
     {t:'Cook another 6–8 minutes. The thickest part near the backbone should read 140–145°F, and the flesh should flake.',off:15,rem:'Temp check: fish is done at 140–145°F near the bone'},
-    {t:'Rest 3 minutes. Lift the fillets off the bone to serve, with the lemon and pan juices.',off:null}],
+    {t:'Cover loosely with foil and rest 3 minutes. Lift the fillets off the bone to serve, with the lemon and pan juices.',off:null}],
   notes:'The USDA safe temperature for fish is 145°F. Oiled, hot, clean grates are the secret to not losing the skin. A grill basket helps if you are nervous about flipping.',
   adapt:{
     'Oven':{note:'Roast on an oiled sheet pan at 450°F for 18–22 minutes, turning once if you like. Finish under the broiler for 2 minutes for crisp skin.',tempF:450,mul:1.1}}
 },
 {
-  id:'pe-fish-tacos', approved:false, title:'Griddle Fish Tacos', meat:'White Fish',
+  id:'pe-fish-tacos', approved:true, title:'Griddle Fish Tacos', meat:'White Fish',
   summary:'Seared white fish, crunchy slaw and a lime crema, ready in about 30 minutes.',
   cookers:['Griddle','Grill','High butane burner'], tempF:425, cookMin:12, restMin:2, serves:'4 (8 tacos)', wood:'',
   drPebbles:true, sauceNote:'Stir a spoonful of Dr. Pebbles BBQ Sauce into the crema for a smoky-sweet twist.',
@@ -340,7 +340,7 @@ window.EMBER_RECIPES = [
     'High butane burner':{note:'Use a hot cast iron pan or flat plate on the burner and cook in batches.',tempF:425,mul:1}}
 },
 {
-  id:'pe-swordfish-tuna', approved:false, title:'Grilled Swordfish or Tuna Steaks', meat:'Swordfish / Tuna',
+  id:'pe-swordfish-tuna', approved:true, title:'Grilled Swordfish or Tuna Steaks', meat:'Swordfish / Tuna',
   summary:'Thick, meaty steaks on a very hot grill. Quick, with a lemon-herb finish.',
   cookers:['Grill','Griddle','High butane burner'], tempF:500, cookMin:10, restMin:3, serves:'4', wood:'',
   drPebbles:false,
@@ -350,14 +350,14 @@ window.EMBER_RECIPES = [
     {t:'Put the steaks on the hot grill and close the lid.',off:0},
     {t:'Swordfish: grill 4–5 minutes per side until it reaches 145°F, the USDA safe temperature. It should be opaque and just firm.',off:null},
     {t:'Tuna: for a rare center, sear 1–2 minutes per side so the middle stays red. For medium, grill 3–4 minutes per side.',off:null},
-    {t:'Rest 3 minutes. Spoon the lemon-herb mixture over the top and serve.',off:null}],
+    {t:'Cover loosely with foil and rest 3 minutes. Spoon the lemon-herb mixture over the top and serve.',off:null}],
   notes:'Tuna cooked rare to medium-rare in the center is a personal-risk choice. Buy fish labeled sushi-grade or sashimi-grade from a trusted fish counter if you plan to eat it rare. The USDA recommends 145°F for all fish. Swordfish and tuna are best not overcooked, because they dry out fast.',
   adapt:{
     'Griddle':{note:'Cook on a very hot oiled griddle, the same times as written.',tempF:500,mul:1},
     'High butane burner':{note:'Use a cast iron pan or a flat plate heated until smoking hot. Cook the same times, one or two steaks at a time.',tempF:500,mul:1}}
 },
 {
-  id:'pe-grilled-veggies', approved:false, title:'Grilled Vegetables', meat:'Vegetables',
+  id:'pe-grilled-veggies', approved:true, title:'Grilled Vegetables', meat:'Vegetables',
   summary:'Charred, smoky and sweet. Zucchini, peppers, onions, asparagus and corn.',
   cookers:['Grill','Griddle','Smoker','Oven'], tempF:400, cookMin:15, restMin:0, serves:'4–6', wood:'Optional: a little apple or hickory',
   drPebbles:false,
@@ -375,7 +375,7 @@ window.EMBER_RECIPES = [
     'Oven':{note:'Roast on sheet pans at 425°F for 20–30 minutes, turning once. No char, but still sweet.',tempF:425,mul:1.6}}
 },
 {
-  id:'pe-grilled-portobello', approved:false, title:'Grilled Portobello Mushrooms', meat:'Mushrooms',
+  id:'pe-grilled-portobello', approved:true, title:'Grilled Portobello Mushrooms', meat:'Mushrooms',
   summary:'Meaty marinated caps with a smoky char. Great as a burger or a main dish.',
   cookers:['Grill','Griddle','Oven'], tempF:400, cookMin:14, restMin:2, serves:'4', wood:'',
   drPebbles:true, sauceNote:'For a barbecue version, brush on Dr. Pebbles BBQ Sauce in the last 2 minutes. (Check the label if you need it to be vegetarian.)',
