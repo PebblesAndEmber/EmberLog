@@ -143,7 +143,17 @@ body.noNav #toast{bottom:20px}
 .gsbar i{display:block;height:100%;background:var(--ember);border-radius:99px;transition:width .4s}
 .gsbar.full i{background:var(--blue)}
 .gshead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 14px var(--font-ui);color:var(--ink);margin-top:8px}
-.seg.s3{grid-template-columns:1fr 1fr 1fr}.seg.s3 button{font-size:13px;padding:0 4px}
+.ktabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:4px 0 16px;border-bottom:4px solid var(--primary)}
+.ktabs button{min-height:52px;border:2px solid var(--primary);border-bottom:0;border-radius:var(--radius-md) var(--radius-md) 0 0;background:var(--card);color:var(--primary);font:700 14px/1.2 var(--font-ui);cursor:pointer;padding:0 4px}
+.ktabs button.on{background:var(--primary);color:var(--on)}
+.gsd{padding:12px 14px}.gsd>summary::after,.gsd[open]>summary::after{content:none}.gssum{list-style:none;cursor:pointer}.gssum::-webkit-details-marker{display:none}
+.gssum .gsrowt{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 17px var(--font-ui);color:var(--ink)}
+.gssum .gsrowt span{font:600 14px var(--font-ui);color:var(--primary)}
+.gssum .gsrowt span::after{content:' ▾'}
+.gsd[open] .gssum .gsrowt span::after{content:' ▴'}
+.gsd .gsbar{height:10px;margin:8px 0 0}
+.gsd .gsrow{padding:10px 0}.gsd .gsrow .gt{font-size:13px}.gsd .gsrow .gt b{font-size:15px}
+.gsd .tcard{font-size:13px;margin:10px 0 4px;padding:8px 10px}
 .prow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .prow .pn{flex:1;font:15px var(--font-ui);min-width:0;overflow-wrap:anywhere}
 .prow .pn small{display:block;color:var(--mute);font-size:12px}
@@ -308,7 +318,7 @@ body.noNav #bkAsk{bottom:20px}
 <section id="v2" class="hide">
 <button type="button" class="del" data-back>← Settings</button>
 <h2 class="stitle">My Kitchen Setup</h2>
-<div class="seg s3" id="ksg"><button type="button" id="kt1" class="on">Kitchen gear</button><button type="button" id="kt2">Target temps</button><button type="button" id="kt3">On hand goods</button></div>
+<div class="ktabs" id="ksg" role="tablist" aria-label="My Kitchen Setup"><button type="button" role="tab" id="kt1" class="on" aria-selected="true">Kitchen gear</button><button type="button" role="tab" id="kt2" aria-selected="false">Target temps</button><button type="button" role="tab" id="kt3" aria-selected="false">On hand goods</button></div>
 <div id="kp1">
 <form id="g">
   <label for="gtype">Add equipment: type</label>
@@ -317,6 +327,7 @@ body.noNav #bkAsk{bottom:20px}
   <input id="gname" placeholder="e.g. Weber Kettle 22&quot;" required>
   <label for="gnote">Details (optional)</label>
   <input id="gnote" placeholder="Fuel, size, notes">
+  <label class="opt hide" id="grotWrap"><input id="grot" type="checkbox"><span>This one has a rotisserie</span></label>
   <button class="go" type="submit" id="gsave">Add to My Kitchen</button>
   <button class="del hide" id="gcancel" type="button">Cancel editing</button>
 </form>
@@ -556,19 +567,21 @@ body.noNav #bkAsk{bottom:20px}
   var MEATS = {
     'Beef':['Brisket','Beef Short Ribs','Beef Chuck Roast','Tri-Tip','Ribeye / Steak','Burgers'],
     'Pork':['Pork Butt / Shoulder','Baby Back Ribs','Spare Ribs','St. Louis Ribs','Pork Belly','Pork Loin','Whole Hog'],
-    'Poultry':['Whole Turkey','Turkey Breast','Whole Chicken','Chicken Wings','Chicken Thighs'],
+    'Poultry':['Whole Turkey','Turkey Breast','Whole Chicken','Chicken Breasts','Chicken Wings','Chicken Thighs'],
     'Lamb':['Lamb Shoulder','Leg of Lamb','Lamb Chops'],
     'Sausage':['Sausage','Hot Dogs'],
-    'Seafood':['Salmon','Shrimp'],
+    'Seafood':['Salmon','Shrimp','Trout','White Fish','Swordfish / Tuna','Whole Fish'],
+    'Vegetarian':['Vegetables','Mushrooms'],
     'Pizza':['Pizza'],
     'Other':['Other']
   };
-  var GEAR_TYPES = ['Smoker','Grill','Pizza oven','High butane burner','Griddle','Oven','Probe / thermometer','Other'];
+  var GEAR_TYPES = ['Smoker','Grill','Rotisserie','Pizza oven','High butane burner','Griddle','Oven','Probe / thermometer','Other'];
   var KINDS = [
     {label:'Smokers',cat:'Smoker',items:['Pellet smoker / grill','Offset (stick burner) smoker','Drum or barrel smoker','Vertical charcoal smoker (bullet or cabinet)','Kamado / ceramic cooker','Electric smoker','Propane / gas smoker','Other smoker']},
     {label:'Grills',cat:'Grill',items:['Charcoal grill','Gas grill','Portable / tabletop grill','Other grill']},
     {label:'Griddles & sear plates',cat:'Griddle',items:['Flat-top griddle','Cast iron griddle / sear plate']},
     {label:'Burners & stoves',cat:'High butane burner',items:['High butane burner','Propane burner / outdoor stove','Portable butane stove']},
+    {label:'Rotisseries',cat:'Rotisserie',items:['Stand-alone rotisserie','Rotisserie spit kit']},
     {label:'Pizza ovens',cat:'Pizza oven',items:['Wood-fired pizza oven','Gas-fired pizza oven','Portable / countertop pizza oven','Other pizza oven']},
     {label:'Ovens',cat:'Oven',items:['Kitchen oven','Countertop oven / air fryer']},
     {label:'Thermometers & probes',cat:'Probe / thermometer',items:['Wireless leave-in probe','Instant-read thermometer','Wired multi-probe monitor']},
@@ -612,7 +625,14 @@ body.noNav #bkAsk{bottom:20px}
     'Sausage':['160°F (165°F if poultry)','Pull ~155°F, rest to 160°F',RESTNOTE],
     'Hot Dogs':['165°F','Heat to 165°F','Reheat precooked dogs until steaming hot.'],
     'Salmon':['145°F','Pull ~140°F',RESTNOTE],
-    'Shrimp':['145°F (fish & shellfish)','Pull when pink, opaque and firm','Shrimp overcook fast, so watch them closely.']
+    'Shrimp':['145°F (fish & shellfish)','Pull when pink, opaque and firm','Shrimp overcook fast, so watch them closely.'],
+    'Chicken Breasts':['165°F','Pull at ~160°F, rest to 165°F',RESTNOTE],
+    'Trout':['145°F','Pull at 145°F, flakes easily','Keep the heat low so the fish stays moist.'],
+    'White Fish':['145°F','Pull at 145°F, opaque and flaky','Thick, firm fillets hold up best.'],
+    'Swordfish / Tuna':['145°F (fish)','Swordfish to 145°F. Tuna is often seared rare.','Rare tuna is a personal-risk choice. Buy sushi-grade fish.'],
+    'Whole Fish':['145°F','Pull at 140–145°F near the bone','Check the thickest part beside the backbone.'],
+    'Vegetables':['No safe-temp rule','Tender with light char','Done by feel, not by temperature.'],
+    'Mushrooms':['No safe-temp rule','Tender, juicy and browned','Done by feel, not by temperature.']
   };
 
   var LOCALMSG = "";
@@ -1006,7 +1026,7 @@ body.noNav #bkAsk{bottom:20px}
       box.appendChild(el('div','h3',t));
       items.forEach(function(g){
         var c=el('div','entry'); c.appendChild(el('h2',null,g.name));
-        var sub=[g.kind,g.note].filter(Boolean).join(' · '); if (sub) c.appendChild(el('div','meta',sub));
+        var sub=[g.kind,g.rotisserie?'Has a rotisserie':'',g.note].filter(Boolean).join(' · '); if (sub) c.appendChild(el('div','meta',sub));
         var n=cooks.items.filter(function(e){return e.cooker===g.name}).length;
         c.appendChild(el('div','meta',n+(n===1?' cook':' cooks')+' logged'));
         var del=el('button','del','Remove');
@@ -1017,12 +1037,14 @@ body.noNav #bkAsk{bottom:20px}
     });
   }
   var editingGear=null;
-  function endGearEdit(){ editingGear=null; $('gname').value=''; $('gnote').value=''; $('gsave').textContent='Add to My Kitchen'; $('gcancel').className='del hide'; }
+  function showRotBox(){ var c=catOf($('gtype').value); $('grotWrap').className=(c==='Smoker'||c==='Grill')?'opt':'opt hide'; }
+  $('gtype').addEventListener('change',showRotBox); showRotBox();
+  function endGearEdit(){ editingGear=null; $('gname').value=''; $('gnote').value=''; $('grot').checked=false; showRotBox(); $('gsave').textContent='Add to My Kitchen'; $('gcancel').className='del hide'; }
   function startGearEdit(g){
     editingGear=g; var sl=$('gtype'), want=g.kind||g.type;
     var ok=Array.prototype.some.call(sl.options,function(o){ return o.value===want; });
     if(ok) sl.value=want; else Array.prototype.some.call(sl.options,function(o){ if(catOf(o.value)===g.type){ sl.value=o.value; return true; } return false; });
-    $('gname').value=g.name||''; $('gnote').value=g.note||''; $('gsave').textContent='Save changes'; $('gcancel').className='del';
+    $('gname').value=g.name||''; $('gnote').value=g.note||''; showRotBox(); $('grot').checked=!!g.rotisserie; $('gsave').textContent='Save changes'; $('gcancel').className='del';
     kitchenTab(1); $('g').scrollIntoView({behavior:'smooth',block:'start'});
   }
   $('gcancel').onclick=endGearEdit;
@@ -1138,7 +1160,7 @@ body.noNav #bkAsk{bottom:20px}
     ev.preventDefault();
     var n=$('gname').value.trim(); if(!n) return;
     var old=editingGear;
-    gear.put({id:old?old.id:uid(),created:old?old.created:Date.now(),name:n,type:catOf($('gtype').value),kind:$('gtype').value,note:$('gnote').value.trim()}).then(function(ok){
+    gear.put({id:old?old.id:uid(),created:old?old.created:Date.now(),name:n,type:catOf($('gtype').value),kind:$('gtype').value,note:$('gnote').value.trim(),rotisserie:(function(c){ return (c==='Smoker'||c==='Grill')&&$('grot').checked; })(catOf($('gtype').value))}).then(function(ok){
       if(ok===false) return;
       if(old&&old.name!==n){ // keep past cooks and live cooks pointing at the renamed item
         cooks.items.filter(function(e){ return e.cooker===old.name; }).forEach(function(e){ var c=Object.assign({},e); c.cooker=n; cooks.put(c); });
@@ -1154,8 +1176,8 @@ body.noNav #bkAsk{bottom:20px}
   // =====================================================================
   var finishing = null;           // id of the live cook being saved into the log
   var NOTICE = 'Reminders only work while EmberLog is open on your screen. For alerts on a locked phone, look for the EmberLog iPhone app.';
-  var DEFMIN = {'Brisket':720,'Beef Short Ribs':420,'Beef Chuck Roast':480,'Tri-Tip':90,'Ribeye / Steak':20,'Burgers':15,'Pork Butt / Shoulder':600,'Baby Back Ribs':300,'Spare Ribs':360,'St. Louis Ribs':360,'Pork Belly':360,'Pork Loin':120,'Whole Hog':900,'Whole Turkey':240,'Turkey Breast':150,'Whole Chicken':150,'Chicken Wings':75,'Chicken Thighs':90,'Lamb Shoulder':480,'Leg of Lamb':150,'Lamb Chops':20,'Sausage':60,'Hot Dogs':15,'Salmon':60,'Shrimp':15,'Pizza':45,'Other':120};
-  var DEFREST = {'Brisket':60,'Beef Short Ribs':30,'Beef Chuck Roast':30,'Tri-Tip':10,'Ribeye / Steak':8,'Burgers':3,'Pork Butt / Shoulder':45,'Baby Back Ribs':10,'Spare Ribs':10,'St. Louis Ribs':10,'Pork Belly':20,'Pork Loin':15,'Whole Hog':45,'Whole Turkey':30,'Turkey Breast':20,'Whole Chicken':15,'Chicken Wings':5,'Chicken Thighs':5,'Lamb Shoulder':30,'Leg of Lamb':20,'Lamb Chops':5,'Sausage':5,'Hot Dogs':0,'Salmon':5,'Shrimp':0,'Pizza':1,'Other':10};
+  var DEFMIN = {'Brisket':720,'Beef Short Ribs':420,'Beef Chuck Roast':480,'Tri-Tip':90,'Ribeye / Steak':20,'Burgers':15,'Pork Butt / Shoulder':600,'Baby Back Ribs':300,'Spare Ribs':360,'St. Louis Ribs':360,'Pork Belly':360,'Pork Loin':120,'Whole Hog':900,'Whole Turkey':240,'Turkey Breast':150,'Whole Chicken':150,'Chicken Wings':75,'Chicken Thighs':90,'Lamb Shoulder':480,'Leg of Lamb':150,'Lamb Chops':20,'Sausage':60,'Hot Dogs':15,'Salmon':60,'Shrimp':15,'Chicken Breasts':40,'Trout':120,'White Fish':12,'Swordfish / Tuna':10,'Whole Fish':18,'Vegetables':15,'Mushrooms':14,'Pizza':45,'Other':120};
+  var DEFREST = {'Brisket':60,'Beef Short Ribs':30,'Beef Chuck Roast':30,'Tri-Tip':10,'Ribeye / Steak':8,'Burgers':3,'Pork Butt / Shoulder':45,'Baby Back Ribs':10,'Spare Ribs':10,'St. Louis Ribs':10,'Pork Belly':20,'Pork Loin':15,'Whole Hog':45,'Whole Turkey':30,'Turkey Breast':20,'Whole Chicken':15,'Chicken Wings':5,'Chicken Thighs':5,'Lamb Shoulder':30,'Leg of Lamb':20,'Lamb Chops':5,'Sausage':5,'Hot Dogs':0,'Salmon':5,'Shrimp':0,'Chicken Breasts':10,'Trout':10,'White Fish':2,'Swordfish / Tuna':3,'Whole Fish':3,'Vegetables':0,'Mushrooms':2,'Pizza':1,'Other':10};
   var QUICK = ['Basted','Flipped','Rotated','Spritzed','Wrapped','Sauced','Added fuel'];
   var REMS = ['Check temp','Wrap','Baste','Flip','Add fuel','Spritz','Pull / probe test'];
   var REMACT = {'Check temp':'Temp check','Wrap':'Wrapped','Baste':'Basted','Flip':'Flipped','Add fuel':'Added fuel','Spritz':'Spritzed'};
@@ -1593,6 +1615,7 @@ body.noNav #bkAsk{bottom:20px}
     });
   }
   function triedOf(id){ return tried.items.filter(function(x){ return x.id===id; })[0]; }
+  function fitsGear(r,g){ if(!g||isProbe(g)||r.cookers.indexOf(g.type)<0) return false; return !r.needsRot||g.type==='Rotisserie'||!!g.rotisserie; }
   function adaptFor(r,type){
     if(!type||type===r.cookers[0]) return {note:'',tempF:r.tempF,mul:1};
     var a=(r.adapt||{})[type]||{}; return {note:a.note||'',tempF:a.tempF||r.tempF,mul:a.mul||1};
@@ -1627,7 +1650,7 @@ body.noNav #bkAsk{bottom:20px}
 
   // ---- recipe panels ----
   function cookPanel(r){
-    var p=el('div','panel'), opts=gear.items.filter(function(g){ return r.cookers.indexOf(g.type)>-1; });
+    var p=el('div','panel'), opts=gear.items.filter(function(g){ return fitsGear(r,g); });
     var cap=el('div','pcap','Cook this on…'); cap.style.marginTop='0'; p.appendChild(cap);
     var sel=el('select'), note=el('p','fine');
     opts.forEach(function(g){ var o=el('option',null,g.name+' ('+(g.kind||g.type)+')'); o.value=g.name; sel.appendChild(o); });
@@ -1637,7 +1660,7 @@ body.noNav #bkAsk{bottom:20px}
       note.textContent=a.note?('For your '+type.toLowerCase()+': '+a.note+(a.tempF?' Cook at '+a.tempF+'°F.':'')):(type===r.cookers[0]?'This is the recipe as written.':'');
     }
     if(opts.length){ p.appendChild(sel); sel.onchange=show; }
-    else p.appendChild(el('p','fine','Nothing in My Kitchen Setup matches this recipe yet ('+r.cookers.join(', ')+'). You can cook it as written, or add equipment under Settings, My Kitchen Setup first.'));
+    else p.appendChild(el('p','fine','Nothing in My Kitchen Setup matches this recipe yet ('+(r.needsRot?'a grill or smoker with a rotisserie, or a stand-alone rotisserie':r.cookers.join(', '))+'). You can cook it as written, or add equipment under Settings, My Kitchen Setup first.'));
     p.appendChild(note); show();
     p.appendChild(btn('Start live cook','go',function(){ recCook[r.id]=false; cookRecipe(r,opts.length?sel.value:'',cur()); }));
     return p;
@@ -1744,11 +1767,14 @@ body.noNav #bkAsk{bottom:20px}
     ['Beef',/beef|steak|roast|chuck|brisket|tri.?tip|ribeye|sirloin/],
     ['Pork',/pork|ribs?\b|butt|shoulder|bacon|ham\b/],
     ['Lamb',/lamb|mutton/],
-    ['Fish',/fish|salmon|trout|seafood/],
+    ['Fish',/fish|salmon|trout|seafood|shrimp|prawn|tuna|swordfish|cod\b|mahi|halibut|snapper|branzino|bass\b/],
     ['Burgers',/burger|ground beef|hamburger/],
+    ['Vegetarian',/vegetarian|veggie|vegetable|mushroom|portobello|portabella|zucchini|squash|asparagus|eggplant/],
     ['Pizza',/pizza|dough/]];
-  var WCM_MEATGROUP={'Brisket':'Beef','Tri-Tip':'Beef','Beef Chuck Roast':'Beef','Pork Butt / Shoulder':'Pork','St. Louis Ribs':'Pork','Whole Turkey':'Turkey','Whole Chicken':'Chicken','Chicken Wings':'Chicken','Burgers':'Burgers','Salmon':'Fish','Pizza':'Pizza'};
-  var WCM_GEAR=[['Pizza oven',/pizza oven|ooni|karu/],['Griddle',/griddle|blackstone|flat.?top/],['High butane burner',/butane|burner/],['Smoker',/smoker|pellet|offset|kamado|big green egg|drum/],['Grill',/grill|kettle|weber|charcoal|gas/],['Oven',/\boven\b/]];
+  var WCM_MEATGROUP={'Brisket':'Beef','Tri-Tip':'Beef','Beef Chuck Roast':'Beef','Pork Butt / Shoulder':'Pork','St. Louis Ribs':'Pork','Whole Turkey':'Turkey','Whole Chicken':'Chicken','Chicken Wings':'Chicken','Chicken Thighs':'Chicken','Chicken Breasts':'Chicken','Burgers':'Burgers','Salmon':'Fish','Shrimp':'Fish','Trout':'Fish','White Fish':'Fish','Swordfish / Tuna':'Fish','Whole Fish':'Fish','Vegetables':'Vegetarian','Mushrooms':'Vegetarian','Pizza':'Pizza'};
+  // specific cuts: word pattern -> recipe meat names it means
+  var WCM_CUTS=[[/breast/,['Chicken Breasts']],[/thigh|drumstick/,['Chicken Thighs']],[/wing/,['Chicken Wings']],[/whole chicken|rotisserie|whole bird/,['Whole Chicken']],[/brisket/,['Brisket']],[/tri.?tip/,['Tri-Tip']],[/chuck/,['Beef Chuck Roast']],[/burger/,['Burgers']],[/butt|shoulder|pulled pork/,['Pork Butt / Shoulder']],[/\bribs?\b/,['St. Louis Ribs','Baby Back Ribs','Spare Ribs']],[/salmon/,['Salmon']],[/shrimp|prawn/,['Shrimp']],[/trout/,['Trout']],[/tuna|swordfish/,['Swordfish / Tuna']],[/whole fish|snapper|branzino|sea bass/,['Whole Fish']],[/taco|\bcod\b|mahi|halibut|tilapia/,['White Fish']],[/mushroom|portobello|portabella/,['Mushrooms']],[/veggie|vegetable|zucchini|squash|asparagus|eggplant/,['Vegetables']]];
+  var WCM_GEAR=[['Rotisserie',/rotisserie|spit\b/],['Pizza oven',/pizza oven|ooni|karu/],['Griddle',/griddle|blackstone|flat.?top/],['High butane burner',/butane|burner/],['Smoker',/smoker|pellet|offset|kamado|big green egg|drum/],['Grill',/grill|kettle|weber|charcoal|gas/],['Oven',/\boven\b/]];
   function wcmMins(t){
     var m=t.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)\b(?:\s*(?:and\s*)?(\d+)\s*(?:m|min|mins|minutes)?)?/);
     if(m) return Math.round(parseFloat(m[1])*60+(m[2]?+m[2]:0));
@@ -1764,16 +1790,18 @@ body.noNav #bkAsk{bottom:20px}
     var foods=[]; WCM_FOODS.forEach(function(f){ if(f[1].test(t)) foods.push(f[0]); });
     var gearWanted=[]; WCM_GEAR.forEach(function(g){ if(g[1].test(t)&&gearWanted.indexOf(g[0])<0) gearWanted.push(g[0]); });
     var maxMin=wcmMins(t);
-    var mine=[]; gear.items.forEach(function(g){ if(!isProbe(g)&&mine.indexOf(g.type)<0) mine.push(g.type); });
+    var cutNames=[], cutWords=[]; WCM_CUTS.forEach(function(c){ var m=t.match(c[0]); if(m){ cutNames=cutNames.concat(c[1]); cutWords.push(m[0]); } });
+    var wantsSauce=/sauce|bbq|barbecue|dr\.? ?pebbles/.test(t);
     var words=t.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){ return w.length>2&&!/^(have|some|and|the|for|what|can|with|got|something|make|cook|using|use|minutes|hours|hour|mins)$/.test(w)&&!/^\d/.test(w); });
-    var list=officialList(), res=[];
+    var list=officialList(), res=[], exactAny=cutNames.length&&list.some(function(r){ return cutNames.indexOf(r.meat)>-1; });
     list.forEach(function(r){
       var grp=WCM_MEATGROUP[r.meat]||'', score=0, why=[];
       var hay=[r.title,r.meat,r.summary,(r.ingredients||[]).join(' ')].join(' ').toLowerCase();
-      if(foods.length){ if(foods.indexOf(grp)<0) return; score+=10; why.push('Matches '+grp.toLowerCase()); }
+      if(foods.length){ if(foods.indexOf(grp)<0) return; if(exactAny&&cutNames.indexOf(r.meat)<0) return; score+=10; if(cutNames.length&&cutNames.indexOf(r.meat)>-1){ score+=8; why.push('Matches '+r.meat.toLowerCase()); } else why.push('Matches '+grp.toLowerCase()); }
       else { var hit=words.filter(function(w){ return hay.indexOf(w)>-1; }); if(!hit.length) return; score+=hit.length*3; why.push('Mentions '+hit.slice(0,3).join(', ')); }
       if(gearWanted.length){ var ok=gearWanted.some(function(g){ return r.cookers.indexOf(g)>-1; }); if(!ok) return; score+=5; why.push('Works on '+gearWanted.filter(function(g){ return r.cookers.indexOf(g)>-1; })[0].toLowerCase()); }
-      else { var mk=mine.filter(function(g){ return r.cookers.indexOf(g)>-1; }); if(mk.length){ score+=3; why.push('Fits your '+mk[0].toLowerCase()); } }
+      else { var mk=[]; gear.items.forEach(function(g){ if(fitsGear(r,g)&&mk.indexOf(g.type)<0) mk.push(g.type); }); if(mk.length){ score+=3; why.push((r.needsRot?'Fits your '+mk[0].toLowerCase()+' with a rotisserie':'Fits your '+mk[0].toLowerCase())); } else if(r.needsRot) why.push('Needs a grill or smoker with a rotisserie'); }
+      if(wantsSauce&&r.drPebbles){ score+=4; why.push('Goes with Dr. Pebbles BBQ Sauce'); }
       var haveP=pantry.items.filter(function(i){ return i.have!==false&&i.name.length>2; });
       if(haveP.length&&(r.ingredients||[]).length){ var kk=r.ingredients.filter(function(g){ var lw=g.toLowerCase(); return haveP.some(function(h){ return lw.indexOf(h.name.toLowerCase())>-1; }); }).length; if(kk){ score+=kk; why.push('You have '+kk+' of '+r.ingredients.length+' ingredients'); } }
       var long=false; if(maxMin&&maxMin<9999&&(r.cookMin||0)>maxMin){ long=true; score-=20; why.push('Takes about '+fmtMin(r.cookMin)+', longer than your time'); }
@@ -1782,11 +1810,12 @@ body.noNav #bkAsk{bottom:20px}
     });
     res.sort(function(a,b){ return b.score-a.score||a.r.title.localeCompare(b.r.title); });
     if(!res.length){
-      out.appendChild(el('p','empty','We do not have '+(foods.length?'a '+foods.join(' or ').toLowerCase()+' recipe':'a recipe for that')+' yet. Try chicken, beef, pork, fish, turkey or pizza, or check Full Recipes below.'));
+      out.appendChild(el('p','empty','We do not have '+(foods.length?'a '+foods.join(' or ').toLowerCase()+' recipe':'a recipe for that')+' yet. Try chicken, beef, pork, fish, turkey, vegetables or pizza, or check Full Recipes below.'));
       var c=el('button','add','Suggest a recipe in Community'); c.type='button'; c.onclick=function(){ tab(5); window.scrollTo({top:0}); }; out.appendChild(c); return;
     }
     var fit=res.filter(function(x){ return !x.long; }).length;
-    var head=el('p','fine',(foods.length?foods.join(' and '):raw)+(maxMin&&maxMin<9999?' in about '+fmtMin(maxMin):'')+': '+res.length+(res.length===1?' idea':' ideas')+(maxMin&&maxMin<9999&&!fit?' (none fit that time, shortest first)':'')+'.'); head.style.margin='10px 0 6px'; out.appendChild(head);
+    var noExact=cutNames.length&&!exactAny;
+    var head=el('p','fine',(noExact?'We do not have a '+cutWords[0]+' recipe yet. Closest ideas for '+foods.join(' and ').toLowerCase():(foods.length?foods.join(' and '):raw))+(maxMin&&maxMin<9999?' in about '+fmtMin(maxMin):'')+': '+res.length+(res.length===1?' idea':' ideas')+(maxMin&&maxMin<9999&&!fit?' (none fit that time, shortest first)':'')+'.'); head.style.margin='10px 0 6px'; if(noExact) head.style.fontWeight='600'; out.appendChild(head);
     res.slice(0,5).forEach(function(x){ var w=el('div'); var rs=el('p','fine',x.why.join(' · ')); rs.style.cssText='margin:8px 0 2px;font-weight:600'; w.appendChild(rs); w.appendChild(recCard(x.r)); out.appendChild(w); });
     if(res.length>5) out.appendChild(el('p','fine','Plus '+(res.length-5)+' more in the list below. Use the search box to narrow them.'));
     var cl=el('button','del','Clear ideas'); cl.type='button'; cl.onclick=function(){ out.innerHTML=''; $('wcmq').value=''; }; out.appendChild(cl);
@@ -1870,23 +1899,20 @@ body.noNav #bkAsk{bottom:20px}
     if(isMobileDev()) steps.unshift({done:isStandalone(),t:'Add EmberLog to your Home Screen',d:'Opens like an app, full screen. Back up first, since the Home Screen app keeps its own copy of your journal.',go:'Show me how',fn:function(){ tab(6); setTimeout(function(){ var t=$('inst'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); },50); }});
     return steps;
   }
+  var gsOpen=false;
   function renderGS(){
     var box=$('gs'), home=$('gsHome'); if(!box) return;
     var st=gsSteps(), n=st.filter(function(x){ return x.done; }).length, all=n===st.length;
     box.innerHTML='';
-    var wrap=all?document.createElement('details'):el('div'); wrap.className='entry';
-    var head=all?document.createElement('summary'):el('div');
-    head.appendChild(el('b',null,all?'Getting started: all done':'Getting started')); head.firstChild.style.cssText='font:700 18px var(--font-ui);color:var(--ink)';
-    var pct=Math.round(n/st.length*100), lab=el('div','gshead'); lab.appendChild(el('span',null,n+' of '+st.length+' steps complete')); lab.appendChild(el('span',null,pct+'%'));
+    var wrap=document.createElement('details'); wrap.className='entry gsd'; wrap.open=gsOpen; wrap.addEventListener('toggle',function(){ gsOpen=wrap.open; });
+    var head=document.createElement('summary'); head.className='gssum';
+    var pct=Math.round(n/st.length*100), rowt=el('div','gsrowt'); rowt.appendChild(el('b',null,all?'Getting started: all done':'Getting started')); rowt.appendChild(el('span',null,n+' of '+st.length));
+    head.appendChild(rowt);
     var bar=el('div','gsbar'+(all?' full':'')), fill=document.createElement('i'); fill.style.width=pct+'%'; bar.appendChild(fill);
-    bar.setAttribute('role','progressbar'); bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax','100'); bar.setAttribute('aria-valuenow',String(pct)); bar.setAttribute('aria-label','Getting started progress');
-    if(all){ head.appendChild(lab); head.appendChild(bar); } else { head.appendChild(lab); head.appendChild(bar); }
-    wrap.appendChild(head);
-    var warn=el('div','tcard','Important: your journal is saved only in this browser, on this device. If you clear Safari\'s history and website data, delete the Home Screen app, or lose or reset your phone, your cooks, kitchen, rubs and photos are erased and cannot be recovered. Safari can also clear website data for sites you have not opened in a while, so add EmberLog to your Home Screen. Download a backup regularly.');
+    bar.setAttribute('role','progressbar'); bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax','100'); bar.setAttribute('aria-valuenow',String(pct)); bar.setAttribute('aria-label','Getting started progress: '+n+' of '+st.length+' steps');
+    head.appendChild(bar); wrap.appendChild(head);
+    var warn=el('div','tcard','Your journal lives only on this device. Clearing Safari history or deleting the app erases it, so back up often.');
     warn.style.fontWeight='600'; wrap.appendChild(warn);
-    if(!all){
-      wrap.appendChild(el('p','fine','None of this is required. You can log a cook right away and add things as you go. Setting up first just makes logging faster.'));
-    }
     st.forEach(function(x){
       var row=el('div','gsrow'), ck=el('span','gsck'+(x.done?' on':''),x.done?'✓':''); ck.setAttribute('aria-label',x.done?'Done':'Not done yet');
       var tx=el('div','gt'); tx.appendChild(el('b',null,x.t)); tx.appendChild(document.createTextNode(x.d));
@@ -1917,8 +1943,9 @@ body.noNav #bkAsk{bottom:20px}
 
 
   // ---- Version ----
-  var APP_VERSION='1.6', APP_BUILD='December 14, 2026';
+  var APP_VERSION='1.7', APP_BUILD='December 14, 2026';
   var CHANGELOG=[
+    ['1.7','Slimmer Getting started. Clearer tabs in My Kitchen Setup. Rotisserie option for grills and smokers, plus stand-alone rotisseries. Smarter What can I make? that understands cuts like chicken breast and BBQ sauce. More recipes, including rotisserie chicken, BBQ thighs and breasts, fish and vegetarian dishes.'],
     ['1.6','My Kitchen Setup now has three tabs (Kitchen gear, Target temps, On hand goods) with a pantry and shopping list. Edit kitchen items. Share EmberLog and your own recipes as a link, a picture card with a QR code, or text. Welcome card for new users. Tap the logo to go to the Log tab. Bigger doneness guide labels.'],
     ['1.5','What can I make? on Full Recipes: type what you have, your time and your equipment and get matching recipe ideas.'],
     ['1.4','Backup reminder after you save a cook, a progress bar on Getting started, version info, and an Add to Home Screen guide.'],
@@ -2023,7 +2050,7 @@ body.noNav #bkAsk{bottom:20px}
     var cfn=document.createElement('p'); cfn.className='fine'; cfn.textContent='EmberLog counts visits anonymously, with no cookies. Your journal never leaves your device.'; var ab=$('verText'); if(ab&&ab.parentNode) ab.parentNode.parentNode.insertBefore(cfn,ab.parentNode.nextSibling);
   }
   // ---- Kitchen tabs ----
-  function kitchenTab(n){ [1,2,3].forEach(function(i){ $('kp'+i).className=n===i?'':'hide'; $('kt'+i).className=n===i?'on':''; }); }
+  function kitchenTab(n){ [1,2,3].forEach(function(i){ $('kp'+i).className=n===i?'':'hide'; $('kt'+i).className=n===i?'on':''; $('kt'+i).setAttribute('aria-selected',n===i?'true':'false'); }); }
   [1,2,3].forEach(function(i){ $('kt'+i).onclick=function(){ kitchenTab(i); window.scrollTo({top:0}); }; });
   // ---- Logo takes you back to the Log tab ----
   (function(){
