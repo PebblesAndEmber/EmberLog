@@ -141,6 +141,9 @@ body.noNav #toast{bottom:20px}
 .setrow{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:var(--tap);position:relative}
 .setrow b{display:block;font:700 17px var(--font-ui);color:var(--ink)}
 .setrow span{display:block;font:13px/1.4 var(--font-ui);color:var(--mute);margin-top:2px;padding-right:20px}
+.setrow{border-left:4px solid var(--ember)}
+.setrow .sprev{display:block;font:600 13px/1.4 var(--font-ui);color:var(--primary);margin-top:6px;padding-right:20px}
+.linkbtn{background:none;border:0;color:var(--primary);font:600 14px var(--font-ui);text-decoration:underline;cursor:pointer;min-height:var(--tap);padding:0 8px}
 .setrow::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--mute)}
 .gsrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .gsrow:last-child{border-bottom:0}
@@ -322,6 +325,7 @@ body.noNav #bkAsk{bottom:20px}
 </div>
 <div id="list"></div>
 <button type="button" class="add" id="allBtn">See all past cooks →</button>
+<p style="text-align:center;margin:18px 0 0"><button type="button" class="linkbtn" id="fbLink">Report a bug or suggest a feature</button></p>
 </div>
 </section>
 
@@ -507,8 +511,22 @@ body.noNav #bkAsk{bottom:20px}
 <section id="v6" class="hide">
 <h2 class="stitle">Settings</h2>
 <div id="gs"></div>
-<button type="button" class="setrow" id="sgKitchen"><b>My Kitchen Setup</b><span>Smokers, grills, burners and probes, plus your target temps and the doneness guide</span></button>
-<button type="button" class="setrow" id="sgRubs"><b>My Rubs &amp; Sauces</b><span>Your own rub, sauce and marinade recipes</span></button>
+<button type="button" class="setrow" id="sgKitchen"><b>My Kitchen Setup</b><span>Smokers, grills, burners and probes, plus your target temps and the doneness guide</span><span class="sprev" id="prevKitchen"></span></button>
+<button type="button" class="setrow" id="sgRubs"><b>My Rubs &amp; Sauces</b><span>Your own rub, sauce and marinade recipes</span><span class="sprev" id="prevRubs"></span></button>
+<div class="h3" id="fbHead">Send feedback</div>
+<div class="entry" id="fbCard">
+  <p class="fine" style="margin-top:0">Found a bug or have an idea? Tell us. A screenshot helps a lot. Attach one in your email.</p>
+  <label for="fbType">What is it?</label>
+  <select id="fbType"><option>Bug</option><option>Feature idea</option><option>Other</option></select>
+  <label for="fbMsg">Tell us what happened or what you would like</label>
+  <textarea id="fbMsg" rows="5" placeholder="For a bug: what did you tap, and what happened?"></textarea>
+  <label for="fbMail">Your email (optional, if you want a reply)</label>
+  <input id="fbMail" type="email" inputmode="email" autocomplete="email">
+  <p class="fine">Your version and device are added for you. After you tap Send, your email app opens. Attach a screenshot there before you send.</p>
+  <button class="go" type="button" id="fbSend">Send feedback</button>
+  <button class="add" type="button" id="fbCopy">Copy it instead</button>
+  <p class="note" id="fbNote"></p>
+</div>
 <div class="h3">Share EmberLog</div>
 <div class="entry"><p class="fine" style="margin-top:0">Know someone who loves cooking outdoors? Send them the link. It is free.</p><button class="go" type="button" id="shareApp">Share EmberLog</button><p class="note" id="shareMsg"></p></div>
 <div class="h3">Add to your Home Screen</div>
@@ -544,7 +562,7 @@ body.noNav #bkAsk{bottom:20px}
 <div id="bkAsk" class="hide" role="dialog" aria-label="Back up your journal"></div>
 <div id="toast" class="hide"></div>
 
-<script src="recipes.js?v=1.8"></script>
+<script src="recipes.js?v=1.9"></script>
 <script>
 (function(){
   var claude={use:function(){return Promise.resolve(null);}};
@@ -684,7 +702,8 @@ body.noNav #bkAsk{bottom:20px}
   function uid(){ return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
   // ---- tabs ----
-  function tab(n){ for(var i=1;i<=6;i++){ $('v'+i).className=n==i?'':'hide'; } var hi=(n==2||n==3)?6:n; [1,4,5,6].forEach(function(i){ $('t'+i).className=hi==i?'on':''; }); }
+  function syncNav(){ var open=['f','lf','rf','mrf'].some(function(id){ var e=$(id); return e&&!e.classList.contains('hide')&&e.offsetParent!==null; }); document.body.classList.toggle('noNav',open); }
+  function tab(n){ for(var i=1;i<=6;i++){ $('v'+i).className=n==i?'':'hide'; } var hi=(n==2||n==3)?6:n; [1,4,5,6].forEach(function(i){ $('t'+i).className=hi==i?'on':''; }); syncNav(); }
   [1,4,5,6].forEach(function(i){ $('t'+i).onclick=function(){ tab(i); window.scrollTo({top:0}); }; });
 
   // ---- selects ----
@@ -1742,7 +1761,7 @@ body.noNav #bkAsk{bottom:20px}
     if(r.tempF) tg.appendChild(el('span','temp',r.tempF+'°F'));
     tg.appendChild(el('span',null,r.cookers.join(' · ')));
     if(r.community) tg.appendChild(el('span','gold','Community Pick by '+r.by));
-    else if(!r.mine) tg.appendChild(el('span',null,'Pebbles & Ember'));
+    else if(!r.mine) tg.appendChild(el('span','gold','Created by Pebbles & Ember'));
     if(r.drPebbles) tg.appendChild(el('span',null,'Dr. Pebbles BBQ Sauce'));
     if(!r.mine && !r.approved) tg.appendChild(el('span','draft','DRAFT: not published'));
     var t=triedOf(r.id); if(t) tg.appendChild(el('span','gold','Tried it: '+'★'.repeat(t.rating)));
@@ -1756,6 +1775,7 @@ body.noNav #bkAsk{bottom:20px}
     var other=r.cookers.slice(1).filter(function(k){ return r.adapt&&r.adapt[k]; });
     if(other.length){ c.appendChild(el('div','pcap','On other equipment')); other.forEach(function(k){ var d=el('p','notes'); d.appendChild(el('b',null,k+': ')); d.appendChild(document.createTextNode(r.adapt[k].note)); c.appendChild(d); }); }
     if(t&&t.note){ c.appendChild(el('div','pcap','My note')); c.appendChild(el('p','notes',t.note)); }
+    if(!r.mine&&!r.community){ var cr=el('p','fine','Recipe created by Pebbles & Ember.'); c.appendChild(cr); }
     var row=el('div','bar');
     row.appendChild(btn(recCook[r.id]?'Close':'Cook this','pri',function(){ recCook[r.id]=!recCook[r.id]; recTried[r.id]=false; recShop[r.id]=false; recShare[r.id]=false; renderAllRecipes(); }));
     row.appendChild(btn(t?'Update my rating':'Tried it!','emb',function(){ recTried[r.id]=!recTried[r.id]; recCook[r.id]=false; recShop[r.id]=false; recShare[r.id]=false; renderAllRecipes(); }));
@@ -1954,7 +1974,16 @@ body.noNav #bkAsk{bottom:20px}
     return steps;
   }
   var gsOpen=false;
+  function names(a,n){ var o=a.slice(0,n).join(', '); return a.length>n?o+' and '+(a.length-n)+' more':o; }
+  function renderSetPrev(){
+    var k=$('prevKitchen'), r=$('prevRubs'); if(!k||!r) return;
+    var g=gear.items.map(function(x){ return x.name; }).filter(Boolean).sort();
+    k.textContent=g.length?(g.length+' item'+(g.length===1?'':'s')+': '+names(g,3)):'Nothing added yet. Tap to add your smoker or grill.';
+    var ru=rubs.items.map(function(x){ return x.name||x.title; }).filter(Boolean).sort();
+    r.textContent=ru.length?(ru.length+' saved: '+names(ru,3)):'Nothing saved yet. Tap to add a rub or sauce.';
+  }
   function renderGS(){
+    renderSetPrev();
     var box=$('gs'), home=$('gsHome'); if(!box) return;
     var st=gsSteps(), n=st.filter(function(x){ return x.done; }).length, all=n===st.length;
     box.innerHTML='';
@@ -1997,8 +2026,9 @@ body.noNav #bkAsk{bottom:20px}
 
 
   // ---- Version ----
-  var APP_VERSION='1.8', APP_BUILD='December 14, 2026';
+  var APP_VERSION='1.9', APP_BUILD='December 14, 2026';
   var CHANGELOG=[
+    ['1.9','Send feedback (Settings, and a link on the Log page). Built-in recipes are credited Created by Pebbles & Ember. Tapping the EmberLog logo always brings the bottom tab bar back. Settings shows a preview of your kitchen and rubs. A tip for turning on Add to Home Screen in the iPhone Share sheet.'],
     ['1.8','Live cook: add photos while you cook, see the time and count on every button, a timeline that is always visible with editable times, and a Saved on this device note. A backup reminder on long cooks. 11 new recipes published (rotisserie chicken, BBQ thighs and breasts, fish and vegetarian), with cover and rest steps. Updates now load right away.'],
     ['1.7','Slimmer Getting started. Clearer tabs in My Kitchen Setup. Rotisserie option for grills and smokers, plus stand-alone rotisseries. Smarter What can I make? that understands cuts like chicken breast and BBQ sauce. More recipes, including rotisserie chicken, BBQ thighs and breasts, fish and vegetarian dishes.'],
     ['1.6','My Kitchen Setup now has three tabs (Kitchen gear, Target temps, On hand goods) with a pantry and shopping list. Edit kitchen items. Share EmberLog and your own recipes as a link, a picture card with a QR code, or text. Welcome card for new users. Tap the logo to go to the Log tab. Bigger doneness guide labels.'],
@@ -2042,7 +2072,7 @@ body.noNav #bkAsk{bottom:20px}
       b.appendChild(ib);
     } else if(isIOS()){
       var ol=el('ol'); ol.style.cssText='margin:8px 0 8px 20px;padding:0;font:14px/1.6 var(--font-ui)';
-      ['Open this page in Safari (it will not work from inside another app).','Tap the Share button, the square with an arrow pointing up, at the bottom of the screen.','Scroll down and tap Add to Home Screen.','Tap Add. The EmberLog icon appears on your Home Screen.'].forEach(function(t){ ol.appendChild(el('li',null,t)); });
+      ['Open this page in Safari (it will not work from inside another app).','Tap the Share button, the square with an arrow pointing up, at the bottom of the screen.','Scroll down and tap Add to Home Screen. If you do not see it, scroll to the bottom of the Share sheet, tap Edit Actions, and turn on Add to Home Screen.','Tap Add. The EmberLog icon appears on your Home Screen.'].forEach(function(t){ ol.appendChild(el('li',null,t)); });
       b.appendChild(ol);
     } else {
       b.appendChild(el('p','fine','On a computer: in Chrome or Edge, click the install icon at the right end of the address bar. In Safari on a Mac, choose File, then Add to Dock. On Android, open the browser menu and tap Install app or Add to Home screen.'));
@@ -2107,11 +2137,25 @@ body.noNav #bkAsk{bottom:20px}
   // ---- Kitchen tabs ----
   function kitchenTab(n){ [1,2,3].forEach(function(i){ $('kp'+i).className=n===i?'':'hide'; $('kt'+i).className=n===i?'on':''; $('kt'+i).setAttribute('aria-selected',n===i?'true':'false'); }); }
   [1,2,3].forEach(function(i){ $('kt'+i).onclick=function(){ kitchenTab(i); window.scrollTo({top:0}); }; });
+  // ---- Feedback ----
+  function fbText(){
+    var m=$('fbMsg').value.trim(), e=$('fbMail').value.trim();
+    return {type:$('fbType').value,msg:m,body:(m||'')+'\n\n---\nType: '+$('fbType').value+(e?'\nReply to: '+e:'')+'\nEmberLog version: '+APP_VERSION+'\nDevice: '+navigator.userAgent+'\nScreen: '+screen.width+'x'+screen.height+'\nHome Screen app: '+(isStandalone()?'yes':'no')+'\n\n(Please attach a screenshot if you can.)'};
+  }
+  $('fbSend').onclick=function(){
+    var f=fbText(), n=$('fbNote'); if(!f.msg){ n.textContent='Please write a few words first.'; $('fbMsg').focus(); return; }
+    if(!SUBMIT_EMAIL){ n.textContent='Feedback email is not set up yet. Use Copy it instead.'; return; }
+    location.href='mailto:'+SUBMIT_EMAIL+'?subject='+encodeURIComponent('EmberLog feedback: '+f.type)+'&body='+encodeURIComponent(f.body);
+    n.textContent='Your email app should open with your message ready. Attach a screenshot, then tap Send. If nothing opened, use Copy it instead and email '+SUBMIT_EMAIL+'.';
+  };
+  $('fbCopy').onclick=function(){ var f=fbText(), n=$('fbNote'); if(!f.msg){ n.textContent='Please write a few words first.'; $('fbMsg').focus(); return; }
+    copyTxt(f.type+': '+f.body).then(function(ok){ n.textContent=ok?'Copied. Paste it into an email to '+SUBMIT_EMAIL+' and attach a screenshot.':'Could not copy.'; }); };
+  $('fbLink').onclick=function(){ tab(6); setTimeout(function(){ $('fbHead').scrollIntoView({block:'start'}); $('fbMsg').focus(); },30); };
   // ---- Logo takes you back to the Log tab ----
   (function(){
     var lg=document.querySelector('img.brand'); if(!lg) return;
     lg.setAttribute('role','button'); lg.setAttribute('tabindex','0'); lg.setAttribute('aria-label','EmberLog, go to the Log tab');
-    function go(){ if(!$('f').classList.contains('hide')||!$('lf').classList.contains('hide')) return; tab(1); window.scrollTo({top:0,behavior:'smooth'}); }
+    function go(){ if(!$('f').classList.contains('hide')) $('backBtn').onclick(); if(!$('lf').classList.contains('hide')) showLiveForm(false); if(!$('rf').classList.contains('hide')) showRubForm(false); if(!$('mrf').classList.contains('hide')) showMrForm(false); tab(1); document.body.classList.remove('noNav'); syncNav(); window.scrollTo({top:0,behavior:'smooth'}); }
     lg.onclick=go; lg.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
   })();
   // ---- On hand goods and shopping list ----
